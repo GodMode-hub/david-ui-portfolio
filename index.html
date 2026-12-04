@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DAVID.UI — David Odemilin (@GodMode-hub) | Frontend Developer &amp; Web Designer</title>
+  <meta name="description" content="Portfolio of David Odemilin (@GodMode-hub) — Frontend Developer & Web Designer engineering sleek, responsive web interfaces with React, JavaScript, Tailwind CSS & Figma." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div class="workspace">
+  <!-- LEFT SIDEBAR PROFILE CARD -->
+  <aside class="sidebar" aria-label="Developer Profile">
+    <div class="sidebar-header">
+      <div class="avatar-box" aria-hidden="true">
+        <svg viewBox="0 0 80 80" fill="none">
+          <circle cx="40" cy="40" r="36" fill="#252529"/>
+          <path d="M18 68C21 55 30 50 40 50C50 50 59 55 62 68" fill="#f5b942"/>
+          <circle cx="40" cy="33" r="14" fill="#8D5524"/>
+          <path d="M26 30C26 21 32 16 40 16C48 16 54 21 54 30C51 25 46 23 40 23C34 23 29 25 26 30Z" fill="#18181B"/>
+          <rect x="30" y="30" width="8" height="6" rx="2" stroke="#f5b942" stroke-width="1.8"/>
+          <rect x="42" y="30" width="8" height="6" rx="2" stroke="#f5b942" stroke-width="1.8"/>
+          <line x1="38" y1="33" x2="42" y2="33" stroke="#f5b942" stroke-width="1.8"/>
+          <path d="M35 41C37 43 43 43 45 41" stroke="#18181B" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span class="online-dot" title="Open to Remote Opportunities"></span>
+      </div>
+
+      <div class="identity-info">
+        <span class="brand-tag">DAVID.UI &bull; @GodMode-hub</span>
+        <h1 class="profile-name">David Odemilin</h1>
+        <div class="role-pill">
+          <span class="role-pill-dot" aria-hidden="true"></span>
+          <span>Frontend Developer</span>
+        </div>
+        <div class="remote-badge">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          Open to Remote Opportunities
+        </div>
+      </div>
+
+      <button type="button" class="contacts-toggle-btn" id="contactsToggleBtn" aria-expanded="false" aria-controls="sidebarDetails" onclick="toggleContacts()">
+        <span id="contactsToggleText">Show Contacts</span>
+      </button>
+    </div>
+
+    <div class="sidebar-details" id="sidebarDetails">
+      <ul class="contact-list">
+        <li class="contact-item">
+          <div class="icon-box" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 7L2 7"/></svg>
+          </div>
+          <div class="contact-meta">
+            <div class="contact-label">Email</div>
+            <a class="contact-val" href="mailto:davidodemilin96@gmail.com" target="_blank" rel="noopener noreferrer">davidodemilin96@gmail.com</a>
+          </div>
+        </li>
+
+        <li class="contact-item">
+          <div class="icon-box" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <div class="contact-meta">
+            <div class="contact-label">Phone</div>
+            <a class="contact-val" href="tel:+2347071557633">+234 707 155 7633</a>
+          </div>
+        </li>
+
+        <li class="contact-item">
+          <div class="icon-box" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div class="contact-meta">
+            <div class="contact-label">Location</div>
+            <div class="contact-val">Abuja, Nigeria (Remote)</div>
+          </div>
+        </li>
+
+        <li class="contact-item">
+          <div class="icon-box" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          </div>
+          <div class="contact-meta">
+            <div class="contact-label">Education</div>
+            <div class="contact-val">B.Eng. Computer Engineering</div>
+          </div>
+        </li>
+      </ul>
+
+      <div class="quick-links-stack">
+        <a href="https://github.com/GodMode-hub" target="_blank" rel="noopener noreferrer" class="quick-link-pill">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+          <span>GitHub &bull; @GodMode-hub</span>
+        </a>
+        <a href="https://discordapp.com/users/1575450080473780360" target="_blank" rel="noopener noreferrer" class="quick-link-pill">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 9a5 5 0 0 0-5-5H9a5 5 0 0 0-5 5v6a5 5 0 0 0 5 5h4l4 2v-2.2A5 5 0 0 0 18 15Z"/><circle cx="9.5" cy="12" r="1"/><circle cx="14.5" cy="12" r="1"/></svg>
+          <span class="truncate">Discordapp/users/1575450080473780360</span>
+        </a>
+        <a href="mailto:davidodemilin96@gmail.com" target="_blank" rel="noopener noreferrer" class="quick-link-pill accent">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 7L2 7"/></svg>
+          <span>Email David Directly</span>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT WORKSPACE -->
+  <main class="main-card">
+    <!-- Desktop Top-Right Floating Nav -->
+    <nav class="desktop-nav" aria-label="Primary">
+      <button type="button" class="nav-btn active" data-tab="about" onclick="switchTab('about')">About</button>
+      <button type="button" class="nav-btn" data-tab="resume" onclick="switchTab('resume')">Resume</button>
+      <button type="button" class="nav-btn" data-tab="portfolio" onclick="switchTab('portfolio')">Portfolio</button>
+      <button type="button" class="nav-btn" data-tab="blog" onclick="switchTab('blog')">Blog</button>
+      <button type="button" class="nav-btn" data-tab="contact" onclick="switchTab('contact')">Contact</button>
+    </nav>
+
+    <!-- ABOUT TAB -->
+    <section class="tab-section active" id="tab-about">
+      <div class="hero-quickscan">
+        <div class="hero-kicker">FRONTEND DEVELOPER &amp; WEB DESIGNER</div>
+        <h2 class="section-title">About Me</h2>
+        <p class="lead-text">
+          <strong>Innovator and problem solver</strong>, engineering sleek, responsive web interfaces with <strong>React, JavaScript, Tailwind CSS &amp; Figma</strong>. Based in <strong>Abuja, Nigeria</strong> (Open to Remote Opportunities), I hold a <strong>B.Eng. in Computer Engineering</strong> and bring <strong>2 years of hands-on experience</strong>—including building production interfaces at <strong>Parci Limited</strong>.
+        </p>
+        <p class="lead-text">
+          My craft lives at the intersection of <strong>UI/UX visual polish</strong> and <strong>clean frontend engineering</strong>. From architecting component systems in React and Tailwind CSS to fine-tuning CSS Grid layouts, DOM interactions, and REST API integrations, I turn ambitious visual concepts into fast, pixel-accurate web experiences.
+        </p>
+
+        <div class="hero-cta-row">
+          <a href="https://github.com/GodMode-hub" target="_blank" rel="noopener noreferrer" class="gold-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+            GitHub (@GodMode-hub)
+          </a>
+          <a href="https://discordapp.com/users/1575450080473780360" target="_blank" rel="noopener noreferrer" class="ghost-btn">
+            Discordapp/users/1575450080473780360
+          </a>
+          <a href="mailto:davidodemilin96@gmail.com" target="_blank" rel="noopener noreferrer" class="ghost-btn">
+            davidodemilin96@gmail.com
+          </a>
+        </div>
+      </div>
+
+      <h3 class="sub-heading">What I'm Doing</h3>
+      <div class="services-grid">
+        <div class="lux-card service-card">
+          <div class="service-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/></svg>
+          </div>
+          <div>
+            <h4>UI/UX &amp; Web Design</h4>
+            <p>High-contrast wireframes, design systems, and interactive Figma prototypes tailored for modern brands.</p>
+          </div>
+        </div>
+
+        <div class="lux-card service-card">
+          <div class="service-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </div>
+          <div>
+            <h4>Frontend Development</h4>
+            <p>Modular React applications, semantic HTML5, modern ES6+ JavaScript, and responsive CSS architectures.</p>
+          </div>
+        </div>
+
+        <div class="lux-card service-card">
+          <div class="service-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          </div>
+          <div>
+            <h4>Responsive Systems</h4>
+            <p>Fluid mobile-first layouts engineered with CSS Grid and Flexbox so every viewport looks intentional.</p>
+          </div>
+        </div>
+
+        <div class="lux-card service-card">
+          <div class="service-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          </div>
+          <div>
+            <h4>API &amp; Workflow Integration</h4>
+            <p>Connecting frontends cleanly to REST APIs, state stores, and collaborative Git/GitHub CI pipelines.</p>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sub-heading">Frontend Tech Stack Matrix</h3>
+      <div class="stack-matrix">
+        <div class="lux-card stack-card">
+          <div class="stack-cat">UI Frameworks &amp; Logic</div>
+          <div class="stack-title">React &amp; JavaScript (ES6+)</div>
+          <p>Component architecture, state management, DOM manipulation, and accessible interactive flows.</p>
+        </div>
+        <div class="lux-card stack-card">
+          <div class="stack-cat">Styling &amp; Layout</div>
+          <div class="stack-title">Tailwind CSS, HTML5 &amp; CSS3</div>
+          <p>Utility-first design tokens, CSS Grid, Flexbox, and fluid mobile-to-desktop breakpoints.</p>
+        </div>
+        <div class="lux-card stack-card">
+          <div class="stack-cat">Design &amp; Tooling</div>
+          <div class="stack-title">Figma, Git &amp; GitHub</div>
+          <p>Auto Layout design systems, pixel-accurate handoff, REST API integration, and clean Git workflows.</p>
+        </div>
+      </div>
+
+      <h3 class="sub-heading">Endorsements</h3>
+      <div class="testimonials-grid">
+        <button type="button" class="lux-card testimonial-btn" onclick="openReviewModal('Tunde Adeyemi', 'Product Lead, Parci Limited', 'David consistently bridged the gap between our Figma prototypes and production React builds. His eye for spacing, typography, and responsive edge cases elevated every release we shipped together.')">
+          <div class="testimonial-avatar">TA</div>
+          <div class="testimonial-header">
+            <div>
+              <h4>Tunde Adeyemi</h4>
+              <span>Product Lead, Parci Limited</span>
+            </div>
+            <div class="stars" aria-label="4 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+          </div>
+          <p class="testimonial-quote">David consistently bridged the gap between our Figma prototypes and production React builds. His eye for spacing, typography, and responsive edge cases elevated every release.</p>
+        </button>
+
+        <button type="button" class="lux-card testimonial-btn" onclick="openReviewModal('Amaka Nwosu', 'Creative Director, Studio Kora', 'Working with David felt effortless. He took rough brand concepts and delivered a sleek, fast, and interactive web storefront ahead of schedule with zero handoff friction.')">
+          <div class="testimonial-avatar">AN</div>
+          <div class="testimonial-header">
+            <div>
+              <h4>Amaka Nwosu</h4>
+              <span>Creative Director, Studio Kora</span>
+            </div>
+            <div class="stars" aria-label="4 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+          </div>
+          <p class="testimonial-quote">Working with David felt effortless. He took rough brand concepts and delivered a sleek, fast, and interactive web storefront ahead of schedule with zero handoff friction.</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- RESUME TAB -->
+    <section class="tab-section" id="tab-resume">
+      <div class="resume-top">
+        <h2 class="section-title">Resume</h2>
+        <button type="button" class="gold-btn" onclick="printResume()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Print / Save PDF
+        </button>
+      </div>
+
+      <div class="timeline-block">
+        <div class="timeline-header">
+          <div class="icon-box" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          </div>
+          <h3 class="sub-heading" style="margin-bottom:0;">Experience</h3>
+        </div>
+        <div class="timeline-list">
+          <div class="lux-card timeline-entry">
+            <div class="entry-top">
+              <h4>Front End Developer &amp; Web Designer</h4>
+              <span class="date-badge">2 Years Experience</span>
+            </div>
+            <div class="entry-org">Parci Limited &bull; Abuja, Nigeria / Remote</div>
+            <ul class="entry-bullets">
+              <li>Designed and engineered responsive, cross-browser web interfaces using React, JavaScript (ES6+), Tailwind CSS, HTML5, and CSS3.</li>
+              <li>Translated high-fidelity Figma wireframes and design systems into reusable, accessible frontend component libraries.</li>
+              <li>Built adaptive layouts with CSS Grid and Flexbox to maintain visual precision across mobile, tablet, and desktop breakpoints.</li>
+              <li>Partnered with product and backend teams to integrate RESTful endpoints and maintain clean version control via Git and GitHub.</li>
+            </ul>
+          </div>
+
+          <div class="lux-card timeline-entry">
+            <div class="entry-top">
+              <h4>Freelance UI/UX Designer &amp; Frontend Builder</h4>
+              <span class="date-badge">Remote</span>
+            </div>
+            <div class="entry-org">Independent &amp; Client Projects</div>
+            <ul class="entry-bullets">
+              <li>Crafted custom e-commerce storefronts, fintech trading interfaces, and productivity web apps prioritizing visual polish and intuitive UX.</li>
+              <li>Optimized DOM rendering, asset loading, and interactive micro-states for fast perceived performance.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-block">
+        <div class="timeline-header">
+          <div class="icon-box" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          </div>
+          <h3 class="sub-heading" style="margin-bottom:0;">Education</h3>
+        </div>
+        <div class="timeline-list">
+          <div class="lux-card timeline-entry">
+            <div class="entry-top">
+              <h4>B.Eng. in Computer Engineering</h4>
+              <span class="date-badge">2019 — 2023</span>
+            </div>
+            <div class="entry-org">Ambrose Alli University</div>
+            <ul class="entry-bullets">
+              <li>Studied software engineering fundamentals, computer architecture, data structures, networking, and human-computer interaction.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sub-heading">Technical Proficiency</h3>
+      <div class="skills-grid">
+        <div class="lux-card skill-cat-card">
+          <h4>Core Frontend</h4>
+          <div class="skill-meter">
+            <div class="skill-label-row"><span>HTML5 / CSS3 / Grid</span><span>95%</span></div>
+            <div class="progress-track"><div class="progress-fill" style="width:95%;"></div></div>
+          </div>
+          <div class="skill-meter">
+            <div class="skill-label-row"><span>JavaScript (ES6+)</span><span>90%</span></div>
+            <div class="progress-track"><div class="progress-fill" style="width:90%;"></div></div>
+          </div>
+        </div>
+
+        <div class="lux-card skill-cat-card">
+          <h4>Frameworks &amp; Design</h4>
+          <div class="skill-meter">
+            <div class="skill-label-row"><span>React &amp; Tailwind CSS</span><span>88%</span></div>
+            <div class="progress-track"><div class="progress-fill" style="width:88%;"></div></div>
+          </div>
+          <div class="skill-meter">
+            <div class="skill-label-row"><span>Figma UI/UX</span><span>92%</span></div>
+            <div class="progress-track"><div class="progress-fill" style="width:92%;"></div></div>
+          </div>
+        </div>
+
+        <div class="lux-card skill-cat-card">
+          <h4>Workflow &amp; APIs</h4>
+          <div class="skill-meter">
+            <div class="skill-label-row"><span>Git &amp; GitHub</span><span>86%</span></div>
+            <div class="progress-track"><div class="progress-fill" style="width:86%;"></div></div>
+          </div>
+          <div class="skill-meter">
+            <div class="skill-label-row"><span>REST API Integration</span><span>84%</span></div>
+            <div class="progress-track"><div class="progress-fill" style="width:84%;"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO TAB -->
+    <section class="tab-section" id="tab-portfolio">
+      <h2 class="section-title">Portfolio</h2>
+      <p class="lead-text" style="margin-bottom:18px;">
+        Full-scale interactive frontend web applications built with modular architecture, responsive layouts, and rich UI state—each backed by its own dedicated GitHub repository.
+      </p>
+
+      <div class="filter-bar" role="tablist" aria-label="Filter projects by category">
+        <button type="button" class="filter-btn active" data-cat="all" onclick="filterProjects('all')">All Projects (3)</button>
+        <button type="button" class="filter-btn" data-cat="ecommerce" onclick="filterProjects('ecommerce')">E-Commerce UI</button>
+        <button type="button" class="filter-btn" data-cat="fintech" onclick="filterProjects('fintech')">Fintech Terminal</button>
+        <button type="button" class="filter-btn" data-cat="productivity" onclick="filterProjects('productivity')">Web App &amp; Design</button>
+      </div>
+
+      <div class="projects-grid">
+        <!-- VELOURA -->
+        <article class="lux-card project-card" data-category="ecommerce">
+          <div class="project-art">
+            <span class="project-tag">E-COMMERCE &bull; LIVE APP</span>
+            <svg viewBox="0 0 600 260" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <linearGradient id="velGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#2b193d"/>
+                  <stop offset="50%" stop-color="#17141f"/>
+                  <stop offset="100%" stop-color="#4a2518"/>
+                </linearGradient>
+              </defs>
+              <rect width="600" height="260" fill="url(#velGrad)"/>
+              <circle cx="470" cy="70" r="95" fill="#f5b942" fill-opacity="0.16"/>
+              <circle cx="120" cy="210" r="110" fill="#ec4899" fill-opacity="0.14"/>
+              <rect x="44" y="46" width="230" height="168" rx="16" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.14"/>
+              <text x="66" y="92" fill="#f5b942" font-size="12" font-weight="700" letter-spacing="3">AUTUMN / WINTER</text>
+              <text x="66" y="128" fill="#ffffff" font-size="30" font-weight="800" letter-spacing="2">VELOURA</text>
+              <text x="66" y="156" fill="#d4d4d8" font-size="13">Editorial Luxury Streetwear</text>
+              <rect x="66" y="174" width="110" height="26" rx="8" fill="#f5b942"/>
+              <text x="86" y="191" fill="#121212" font-size="11" font-weight="700">SHOP DROP 04</text>
+              <g transform="translate(325, 38)">
+                <rect x="0" y="0" width="105" height="184" rx="14" fill="#231f2e" stroke="#f5b942" stroke-opacity="0.35"/>
+                <path d="M26 52 L42 36 L63 36 L79 52 L72 64 L64 58 L64 118 L41 118 L41 58 L33 64 Z" fill="#f5b942" fill-opacity="0.85"/>
+                <text x="16" y="146" fill="#fff" font-size="11" font-weight="700">Noir Bomber</text>
+                <text x="16" y="164" fill="#f5b942" font-size="11">$240.00</text>
+              </g>
+              <g transform="translate(446, 56)">
+                <rect x="0" y="0" width="105" height="166" rx="14" fill="#231f2e" stroke="#ffffff" stroke-opacity="0.18"/>
+                <rect x="30" y="34" width="45" height="68" rx="10" fill="#f472b6" fill-opacity="0.85"/>
+                <text x="16" y="128" fill="#fff" font-size="11" font-weight="700">Silk Tote</text>
+                <text x="16" y="146" fill="#f5b942" font-size="11">$165.00</text>
+              </g>
+            </svg>
+          </div>
+          <div class="project-body">
+            <h3>VELOURA — Luxury Fashion Store</h3>
+            <p>Editorial e-commerce storefront with multi-view navigation, category &amp; search filtering, quick-view size/colorway modals, wishlist, promo codes, and a slide-in shopping bag.</p>
+            <div class="tech-tag-row">
+              <span class="tech-tag">React</span>
+              <span class="tech-tag">JavaScript</span>
+              <span class="tech-tag">Tailwind CSS</span>
+              <span class="tech-tag">HTML5</span>
+              <span class="tech-tag">Figma</span>
+            </div>
+            <div class="project-actions">
+              <a href="../veloura-atelier/index.html" target="_blank" rel="noopener noreferrer" class="launch-btn">Launch Live Showcase &rarr;</a>
+              <a href="https://github.com/GodMode-hub/veloura-atelier" target="_blank" rel="noopener noreferrer" class="repo-btn" title="View GitHub Repository">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+                Repo
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- VINCE TRADE -->
+        <article class="lux-card project-card" data-category="fintech">
+          <div class="project-art">
+            <span class="project-tag">FINTECH &bull; LIVE TERMINAL</span>
+            <svg viewBox="0 0 600 260" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <linearGradient id="vinceGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#091526"/>
+                  <stop offset="100%" stop-color="#0f293a"/>
+                </linearGradient>
+                <linearGradient id="chartArea" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#34d399" stop-opacity="0.4"/>
+                  <stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <rect width="600" height="260" fill="url(#vinceGrad)"/>
+              <g stroke="#1e293b" stroke-width="1">
+                <line x1="0" y1="65" x2="600" y2="65"/>
+                <line x1="0" y1="130" x2="600" y2="130"/>
+                <line x1="0" y1="195" x2="600" y2="195"/>
+              </g>
+              <path d="M30 210 L110 185 L180 192 L260 135 L340 148 L430 82 L510 95 L570 48 L570 240 L30 240 Z" fill="url(#chartArea)"/>
+              <path d="M30 210 L110 185 L180 192 L260 135 L340 148 L430 82 L510 95 L570 48" fill="none" stroke="#34d399" stroke-width="3.5" stroke-linecap="round"/>
+              <circle cx="570" cy="48" r="6" fill="#34d399"/>
+              <rect x="34" y="28" width="225" height="82" rx="12" fill="#0f172a" fill-opacity="0.88" stroke="#334155"/>
+              <text x="50" y="54" fill="#38bdf8" font-size="11" font-weight="700" letter-spacing="2">VINCE TERMINAL PRO</text>
+              <text x="50" y="82" fill="#ffffff" font-size="22" font-weight="800">$68,420.50</text>
+              <text x="184" y="82" fill="#34d399" font-size="12" font-weight="700">+6.84%</text>
+            </svg>
+          </div>
+          <div class="project-body">
+            <h3>VINCE TRADE — Multi-Asset Terminal</h3>
+            <p>Dark-mode crypto &amp; equities trading terminal with live price simulation, multi-timeframe SVG charts, interactive order book depth, portfolio PnL tracking, and Market/Limit order execution.</p>
+            <div class="tech-tag-row">
+              <span class="tech-tag">React</span>
+              <span class="tech-tag">JavaScript</span>
+              <span class="tech-tag">Tailwind CSS</span>
+              <span class="tech-tag">HTML5</span>
+              <span class="tech-tag">Figma</span>
+            </div>
+            <div class="project-actions">
+              <a href="../vince-trade-terminal/index.html" target="_blank" rel="noopener noreferrer" class="launch-btn">Launch Live Showcase &rarr;</a>
+              <a href="https://github.com/GodMode-hub/vince-trade-terminal" target="_blank" rel="noopener noreferrer" class="repo-btn" title="View GitHub Repository">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+                Repo
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- SOLACE JOURNAL -->
+        <article class="lux-card project-card" data-category="productivity">
+          <div class="project-art">
+            <span class="project-tag">WEB APP &bull; MINDFUL JOURNAL</span>
+            <svg viewBox="0 0 600 260" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <linearGradient id="solGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#2a241d"/>
+                  <stop offset="100%" stop-color="#181715"/>
+                </linearGradient>
+              </defs>
+              <rect width="600" height="260" fill="url(#solGrad)"/>
+              <circle cx="490" cy="190" r="115" fill="#f59e0b" fill-opacity="0.14"/>
+              <rect x="44" y="34" width="250" height="192" rx="16" fill="#26231e" stroke="#443d34"/>
+              <text x="66" y="68" fill="#fbbf24" font-size="11" font-weight="700" letter-spacing="2.5">DAILY SANCTUARY</text>
+              <text x="66" y="102" fill="#fafaf9" font-size="28" font-weight="800">SOLACE</text>
+              <line x1="66" y1="122" x2="262" y2="122" stroke="#3f3a32"/>
+              <line x1="66" y1="146" x2="245" y2="146" stroke="#3f3a32"/>
+              <line x1="66" y1="170" x2="210" y2="170" stroke="#3f3a32"/>
+              <rect x="66" y="188" width="84" height="22" rx="6" fill="#fbbf24" fill-opacity="0.2"/>
+              <text x="78" y="203" fill="#fbbf24" font-size="11" font-weight="700">14-Day Streak</text>
+              <rect x="322" y="54" width="232" height="68" rx="14" fill="#26231e" stroke="#443d34"/>
+              <text x="342" y="82" fill="#fafaf9" font-size="13" font-weight="700">Morning Clarity &amp; Focus</text>
+              <text x="342" y="104" fill="#a8a29e" font-size="11">Mood: Grateful &bull; 07:30 AM</text>
+              <rect x="322" y="138" width="232" height="68" rx="14" fill="#26231e" stroke="#443d34"/>
+              <text x="342" y="166" fill="#fafaf9" font-size="13" font-weight="700">Design Sprint Reflections</text>
+              <text x="342" y="188" fill="#a8a29e" font-size="11">Mood: Inspired &bull; Yesterday</text>
+            </svg>
+          </div>
+          <div class="project-body">
+            <h3>SOLACE — Mindful Daily Journal</h3>
+            <p>Warm editorial reflection space featuring mood analytics, writing streak tracking, daily prompt inspiration, live search &amp; filtering, LocalStorage persistence, and Markdown export.</p>
+            <div class="tech-tag-row">
+              <span class="tech-tag">React</span>
+              <span class="tech-tag">JavaScript</span>
+              <span class="tech-tag">Tailwind CSS</span>
+              <span class="tech-tag">HTML5</span>
+              <span class="tech-tag">Figma</span>
+            </div>
+            <div class="project-actions">
+              <a href="../solace-journal/index.html" target="_blank" rel="noopener noreferrer" class="launch-btn">Launch Live Showcase &rarr;</a>
+              <a href="https://github.com/GodMode-hub/solace-journal" target="_blank" rel="noopener noreferrer" class="repo-btn" title="View GitHub Repository">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+                Repo
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- BLOG TAB -->
+    <section class="tab-section" id="tab-blog">
+      <h2 class="section-title">Design &amp; Code Notes</h2>
+      <div class="blog-grid">
+        <button type="button" class="lux-card blog-card" onclick="openBlogModal(0)">
+          <span class="blog-meta">CSS Architecture &bull; 5 min read</span>
+          <h3>Why CSS Grid and Flexbox Still Beat Heavy Layout Libraries in 2026</h3>
+          <p>How combining two-dimensional CSS Grid templates with one-dimensional Flexbox alignment eliminates layout bloat and keeps responsive breakpoints predictable.</p>
+        </button>
+
+        <button type="button" class="lux-card blog-card" onclick="openBlogModal(1)">
+          <span class="blog-meta">UI/UX &amp; Figma &bull; 5 min read</span>
+          <h3>Figma to React: Closing the Handoff Gap Without Losing Soul</h3>
+          <p>A practical workflow for translating spacing tokens, typography scales, and micro-interactions from Figma frames into clean React and Tailwind components.</p>
+        </button>
+
+        <button type="button" class="lux-card blog-card" onclick="openBlogModal(2)">
+          <span class="blog-meta">Visual Craft &bull; 5 min read</span>
+          <h3>Designing Dark-Mode Interfaces That Actually Feel Premium</h3>
+          <p>Why pure #000000 backgrounds strain eyes, and how layered charcoal surfaces, subtle borders, and warm gold accents create depth.</p>
+        </button>
+
+        <button type="button" class="lux-card blog-card" onclick="openBlogModal(3)">
+          <span class="blog-meta">Performance &bull; 5 min read</span>
+          <h3>Optimizing Core Web Vitals on Media-Rich Storefronts</h3>
+          <p>Practical techniques for preventing layout shifts, lazy-loading lookbook visuals, and keeping interaction latency under 50ms.</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- CONTACT TAB -->
+    <section class="tab-section" id="tab-contact">
+      <h2 class="section-title">Contact &amp; Hiring</h2>
+      <p class="lead-text" style="margin-bottom:22px;">
+        Looking for a <strong>Frontend Developer &amp; Web Designer</strong> for a remote role or freelance build? Connect directly via Email, Discord, or GitHub—or send project details below.
+      </p>
+
+      <div class="direct-cta-grid">
+        <a href="mailto:davidodemilin96@gmail.com" target="_blank" rel="noopener noreferrer" class="lux-card cta-card">
+          <div class="cta-label">Direct Email</div>
+          <div class="cta-value">davidodemilin96@gmail.com</div>
+          <span class="cta-action">Send Email &rarr;</span>
+        </a>
+        <a href="https://discordapp.com/users/1575450080473780360" target="_blank" rel="noopener noreferrer" class="lux-card cta-card">
+          <div class="cta-label">Discord</div>
+          <div class="cta-value">Discordapp/users/1575450080473780360</div>
+          <span class="cta-action">Open Profile &rarr;</span>
+        </a>
+        <a href="https://github.com/GodMode-hub" target="_blank" rel="noopener noreferrer" class="lux-card cta-card">
+          <div class="cta-label">GitHub Code</div>
+          <div class="cta-value">github.com/GodMode-hub</div>
+          <span class="cta-action">Inspect Repos &rarr;</span>
+        </a>
+      </div>
+
+      <form id="contactForm" class="lux-card" onsubmit="handleContactSubmit(event)">
+        <div class="contact-grid">
+          <div class="field-group">
+            <label for="senderName">Your Name</label>
+            <input class="input-box" id="senderName" type="text" placeholder="Jane Doe" required />
+          </div>
+          <div class="field-group">
+            <label for="senderEmail">Email Address</label>
+            <input class="input-box" id="senderEmail" type="email" placeholder="jane@company.com" required />
+          </div>
+          <div class="field-group full">
+            <label for="senderMsg">Project or Role Details</label>
+            <textarea class="input-box" id="senderMsg" rows="5" placeholder="Tell me about your team, timeline, or design goals..." required></textarea>
+          </div>
+        </div>
+        <div style="margin-top:18px;">
+          <button type="submit" class="gold-btn">Send Message</button>
+        </div>
+        <div class="form-notice" id="contactNotice" role="status">Message queued for David Odemilin! You can also email davidodemilin96@gmail.com directly.</div>
+      </form>
+    </section>
+  </main>
+</div>
+
+<!-- MOBILE FIXED BOTTOM NAVIGATION -->
+<nav class="mobile-nav" aria-label="Mobile Primary">
+  <button type="button" class="nav-btn active" data-tab="about" onclick="switchTab('about')">About</button>
+  <button type="button" class="nav-btn" data-tab="resume" onclick="switchTab('resume')">Resume</button>
+  <button type="button" class="nav-btn" data-tab="portfolio" onclick="switchTab('portfolio')">Portfolio</button>
+  <button type="button" class="nav-btn" data-tab="blog" onclick="switchTab('blog')">Blog</button>
+  <button type="button" class="nav-btn" data-tab="contact" onclick="switchTab('contact')">Contact</button>
+</nav>
+
+<!-- REVIEW DETAIL MODAL -->
+<div class="modal-backdrop" id="reviewModal" role="dialog" aria-modal="true" aria-labelledby="revAuthor" onclick="if(event.target===this) closeModal('reviewModal')">
+  <div class="modal-shell narrow">
+    <div class="modal-topbar">
+      <strong style="color:var(--accent-gold);">Client &amp; Team Endorsement</strong>
+      <button type="button" class="back-pill" onclick="closeModal('reviewModal')">&larr; Back to Portfolio</button>
+    </div>
+    <div style="padding:26px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:14px;">
+        <div>
+          <h3 id="revAuthor" style="font-size:20px;"></h3>
+          <div id="revRole" style="font-size:13px; color:var(--text-muted);"></div>
+        </div>
+        <div class="stars" aria-label="4 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+      </div>
+      <p id="revQuote" style="color:#e4e4e7; font-size:15px; line-height:1.75;"></p>
+    </div>
+  </div>
+</div>
+
+<!-- BLOG READER MODAL -->
+<div class="modal-backdrop" id="blogModal" role="dialog" aria-modal="true" aria-labelledby="blogModalTitle" onscroll="updateBlogProgress()" onclick="if(event.target===this) closeModal('blogModal')">
+  <div class="modal-shell narrow">
+    <div class="modal-topbar">
+      <span id="blogModalMeta" style="font-size:12px; color:var(--accent-gold); font-weight:700;"></span>
+      <button type="button" class="back-pill" onclick="closeModal('blogModal')">&larr; Back to Articles</button>
+    </div>
+    <div class="read-progress-track">
+      <div class="read-progress-fill" id="blogProgressFill"></div>
+    </div>
+    <div class="article-body">
+      <h3 id="blogModalTitle" style="font-size:25px; line-height:1.3; margin-bottom:18px; color:#fafafa;"></h3>
+      <div id="blogModalBody"></div>
+      <div class="article-footer-nav">
+        <button type="button" class="back-pill" id="prevArticleBtn" onclick="stepBlog(-1)">&larr; Previous Article</button>
+        <button type="button" class="back-pill" id="nextArticleBtn" onclick="stepBlog(1)">Next Article &rarr;</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
