@@ -44,8 +44,8 @@ const commands = [
   { label: 'Launch VINCE TRADE Terminal', hint: 'New Tab', action: () => window.open('../vince-trade-terminal/index.html', '_blank', 'noopener') },
   { label: 'Launch SOLACE Mindful Journal', hint: 'New Tab', action: () => window.open('../solace-journal/index.html', '_blank', 'noopener') },
   { label: 'Download / Print Resume PDF', hint: 'PDF', action: () => { closeModal('cmdModal'); printResume(); } },
-  { label: 'Open GitHub (@GodMode-hub)', hint: 'External', action: () => window.open('https://github.com/GodMode-hub', '_blank', 'noopener') },
-  { label: 'Open Discord Profile', hint: 'External', action: () => window.open('https://discordapp.com/users/1575450080473780360', '_blank', 'noopener') }
+  { label: 'Open GitHub Profile', hint: 'External', action: () => window.open('https://github.com/GodMode-hub', '_blank', 'noopener') },
+  { label: 'Open Discord Profile', hint: 'External', action: () => window.open('https://discord.com/users/1575450080473780360', '_blank', 'noopener') }
 ];
 
 function openCmdPalette() {
