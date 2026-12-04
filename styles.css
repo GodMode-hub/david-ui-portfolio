@@ -792,9 +792,9 @@ a.contact-val:hover { color: var(--accent-gold); }
 
 .project-tag {
   position: absolute;
-  top: 12px;
-  left: 12px;
-  background: rgba(15, 15, 16, 0.85);
+  bottom: 12px;
+  right: 12px;
+  background: rgba(15, 15, 16, 0.88);
   border: 1px solid rgba(255, 255, 255, 0.14);
   color: var(--accent-gold);
   font-family: var(--font-mono);
