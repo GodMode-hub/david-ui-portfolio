@@ -7,25 +7,6 @@ document.querySelectorAll('.bento-tile').forEach((tile) => {
   });
 });
 
-/* Live Abuja Clock (WAT UTC+1) */
-function updateClock() {
-  const el = document.getElementById('abujaClock');
-  if (!el) return;
-  try {
-    el.textContent = new Intl.DateTimeFormat('en-GB', {
-      timeZone: 'Africa/Lagos',
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit',
-      hour12: false
-    }).format(new Date());
-  } catch (e) {
-    el.textContent = new Date().toLocaleTimeString();
-  }
-}
-updateClock();
-setInterval(updateClock, 1000);
-
 /* Project Category Filter */
 function filterProjects(category) {
   document.querySelectorAll('.filter-btn').forEach((btn) => {
@@ -79,27 +60,43 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-/* Modals & Blog */
+/* Modals & Blog (2-Min Reads) */
 const blogPosts = [
   {
-    meta: 'CSS Architecture • 5 min read',
-    title: 'Why CSS Grid and Flexbox Still Beat Heavy Layout Libraries in 2026',
-    html: `<p>Native CSS Grid and Flexbox handle responsive bento grids and intrinsic tracks without runtime overhead.</p><div class="article-code">.bento-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px; }</div><div class="article-callout"><strong>Rule of Thumb:</strong> Use Grid for macro 2D layout and Flexbox for 1D component internals.</div>`
+    meta: 'React & JavaScript (ES6+) • 2 min read',
+    title: 'How I Architect Modular React & ES6+ Interfaces',
+    html: `
+      <p>Across my production work at <strong>Parci Limited</strong> and my independent builds, I treat every interface as a system of small, predictable building blocks. Using <strong>React</strong> and modern <strong>JavaScript (ES6+)</strong>, I separate data state from presentational components so features like live filtering, shopping bags, and multi-asset order tickets stay fast and easy to maintain.</p>
+      <h4>My Daily React &amp; JS Workflow</h4>
+      <p>I lean on ES6+ destructuring, pure array transformations (<code>map</code>, <code>filter</code>, <code>reduce</code>), and targeted DOM updates to keep interaction latency low. Whether I am wiring a quick-view modal or persisting user state in <code>localStorage</code>, I keep side effects isolated and state transitions explicit.</p>
+      <div class="article-callout"><strong>Professional Principle:</strong> Write components that another frontend engineer can read in 30 seconds and extend without breaking layout or state.</div>`
   },
   {
-    meta: 'UI/UX & Figma • 5 min read',
-    title: 'Figma to React: Closing the Handoff Gap Without Losing Soul',
-    html: `<p>Structuring semantic tokens and Auto Layout in Figma makes translating designs into React and Tailwind mechanical and exact.</p><div class="article-callout"><strong>Handoff Checklist:</strong> Document Default, Hover/Focus, Loading/Empty, and Mobile Stack states.</div>`
+    meta: 'Tailwind CSS, HTML5, CSS3, Grid & Flexbox • 2 min read',
+    title: 'How I Build Responsive Layouts with Tailwind, Grid & Flexbox',
+    html: `
+      <p>Every great interface starts with semantic <strong>HTML5</strong>—proper landmarks, accessible buttons, and clean form labels. From there, I layer <strong>CSS3</strong> custom properties and <strong>Tailwind CSS</strong> utility tokens to keep spacing, color contrast, and typography consistent across every screen.</p>
+      <h4>Grid for Structure, Flexbox for Alignment</h4>
+      <p>I use <strong>CSS Grid</strong> (<code>minmax(0, 1fr)</code>, asymmetric bento spans, and <code>auto-fit</code> tracks) to own the macro page skeleton, and <strong>Flexbox</strong> for card headers, navigation pills, and button groups. This eliminates horizontal overflow bugs on 360px mobile screens while scaling cleanly to 1440px+ monitors.</p>
+      <div class="article-code">.bento-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px; }</div>`
   },
   {
-    meta: 'Visual Craft • 5 min read',
-    title: 'Designing Dark-Mode Interfaces That Actually Feel Premium',
-    html: `<p>Elevation in dark mode comes from layered translucent charcoal surfaces, hairline borders, and warm restrained accents like #f5b942.</p>`
+    meta: 'Figma UI/UX & Design Systems • 2 min read',
+    title: 'How I Translate Figma Prototypes Into Production Code',
+    html: `
+      <p>Working as both a <strong>Web Designer</strong> and <strong>Frontend Developer</strong> means I design in <strong>Figma</strong> the same way I code. I structure every frame with strict Auto Layout, an 8px spacing scale, and semantic color variables before writing a single line of CSS.</p>
+      <h4>Closing the Design-to-Code Gap</h4>
+      <p>Before moving from Figma to React or HTML/CSS, I define four states for every interactive component: Default, Hover/Focus, Empty/Loading, and Mobile Stack. That habit keeps my live builds faithful to the original visual polish with zero guesswork during implementation.</p>
+      <div class="article-callout"><strong>Handoff Rule:</strong> Design tokens in Figma should map 1-to-1 to your CSS custom properties and Tailwind theme.</div>`
   },
   {
-    meta: 'Performance • 5 min read',
-    title: 'Optimizing Core Web Vitals on Media-Rich Storefronts',
-    html: `<p>Reserving explicit aspect ratios prevents Cumulative Layout Shift while keeping Interaction to Next Paint under 50ms.</p>`
+    meta: 'Git, GitHub & REST API Integration • 2 min read',
+    title: 'How I Ship Clean Code with Git, GitHub & REST APIs',
+    html: `
+      <p>Great frontend craft also depends on reliable engineering hygiene. I use <strong>Git</strong> and <strong>GitHub</strong> with small, descriptive, incremental commits (<code>feat:</code>, <code>fix:</code>, <code>chore:</code>) so every milestone is traceable and easy to review.</p>
+      <h4>Connecting Frontends to Real Data</h4>
+      <p>When integrating <strong>REST APIs</strong>, I build defensive UI states—handling loading skeletons, empty responses, and network errors gracefully so the user is never left staring at a broken screen.</p>
+      <div class="article-callout"><strong>Shipping Standard:</strong> Every repository includes a clear README, clean commit history, and responsive verification before deployment.</div>`
   }
 ];
 let currentBlogIndex = 0;
