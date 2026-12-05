@@ -119,7 +119,7 @@ a { color: inherit; text-decoration: none; }
 /* HERO TILE */
 .hero-top-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 14px; margin-bottom: 18px; }
 .avatar-wrap { position: relative; width: 84px; height: 84px; }
-.avatar-wrap img { border-radius: 22px; display: block; border: 1px solid var(--border); }
+.avatar-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: center top; border-radius: 22px; display: block; border: 1px solid var(--border); }
 .online-dot { position: absolute; bottom: -2px; right: -2px; width: 14px; height: 14px; border-radius: 50%; background: var(--emerald); border: 3px solid #141417; }
 
 .hero-badges { display: flex; flex-wrap: wrap; gap: 8px; }
