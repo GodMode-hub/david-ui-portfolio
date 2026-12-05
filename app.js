@@ -148,24 +148,5 @@ function handleContactSubmit(e) {
 }
 
 function printResume() {
-  const resumeHtml = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>David Odemilin - Resume</title>
-    <style>body{font-family:Arial,Helvetica,sans-serif;color:#111;max-width:780px;margin:32px auto;padding:0 24px;line-height:1.5;}
-    h1{margin:0;font-size:26px;} .sub{color:#444;font-weight:600;margin:4px 0 8px;} .meta{font-size:13px;color:#333;border-bottom:2px solid #111;padding-bottom:12px;margin-bottom:18px;}
-    h2{font-size:15px;text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid #ccc;padding-bottom:4px;margin:18px 0 10px;}
-    .role{font-weight:700;font-size:14.5px;} .org{color:#444;font-size:13px;margin-bottom:6px;} ul{margin:6px 0 14px 18px;font-size:13.5px;}</style></head><body>
-    <h1>David Odemilin (@GodMode-hub)</h1>
-    <div class="sub">Frontend Developer &amp; Web Designer (Open to Remote Opportunities)</div>
-    <div class="meta">Abuja, Nigeria (Remote) &bull; +234 707 155 7633 &bull; davidodemilin96@gmail.com &bull; github.com/GodMode-hub</div>
-    <h2>Summary</h2><p>Innovator and problem solver, engineering sleek, responsive web interfaces with React, JavaScript (ES6+), Tailwind CSS &amp; Figma.</p>
-    <h2>Work Experience</h2><div class="role">Front End Developer &amp; Web Designer</div><div class="org">Parci Limited &bull; Abuja, Nigeria / Remote (2 Years Experience)</div>
-    <ul><li>Designed and engineered responsive web interfaces with React, JavaScript, Tailwind CSS, HTML5, and CSS3.</li><li>Translated Figma design systems into reusable frontend component libraries.</li></ul>
-    <h2>Education</h2><div class="role">B.Eng. in Computer Engineering</div><div class="org">Ambrose Alli University &bull; 2019 — 2023</div>
-    </body></html>`;
-  const win = window.open('', '_blank');
-  if (win) {
-    win.document.write(resumeHtml);
-    win.document.close();
-    win.focus();
-    setTimeout(() => { try { win.print(); } catch (err) {} }, 250);
-  }
+  window.open('resume.html', '_blank', 'noopener');
 }
