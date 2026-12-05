@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout — VELOURA Atelier</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="checkout">
+  <header class="v-header">
+    <div class="v-header-inner">
+      <a href="index.html" class="v-brand">VELOURA<span>ATELIER</span></a>
+      <nav class="v-nav" aria-label="Store Navigation">
+        <a href="index.html" class="v-nav-btn">Lookbook</a>
+        <a href="shop.html" class="v-nav-btn">Shop Drop 04</a>
+        <a href="atelier.html" class="v-nav-btn">Atelier</a>
+        <a href="checkout.html" class="v-nav-btn active">Checkout</a>
+        <a href="auth.html" class="v-nav-btn" id="navAuthLink">Sign In</a>
+        <a href="../../index.html" class="v-nav-btn">&larr; Portfolio</a>
+      </nav>
+      <div class="v-header-actions">
+        <button type="button" class="v-bag-btn" onclick="toggleBag(true)">
+          <span>Atelier Bag</span>
+          <span class="v-bag-badge" id="bagCount">1</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="v-main">
+    <span class="v-kicker">EXPRESS DISPATCH</span>
+    <h1 class="v-page-title" style="margin-bottom:24px;">Atelier Checkout</h1>
+    <div id="checkoutPageContainer" class="v-atelier-card"></div>
+  </main>
+
+  <div class="v-drawer-backdrop" id="bagDrawer" onclick="if(event.target===this) toggleBag(false)">
+    <aside class="v-drawer" aria-label="Shopping Bag">
+      <div class="v-drawer-head">
+        <h3>Atelier Bag</h3>
+        <button type="button" class="v-close-x static" onclick="toggleBag(false)" aria-label="Close Bag">&times;</button>
+      </div>
+      <div class="v-drawer-body" id="bagItemsContainer"></div>
+      <div class="v-drawer-foot" id="bagFooter"></div>
+    </aside>
+  </div>
+
+  <div class="v-toast" id="vToast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

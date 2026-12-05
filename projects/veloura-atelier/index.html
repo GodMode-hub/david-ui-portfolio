@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VELOURA — Luxury Streetwear &amp; Atelier</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="lookbook">
+  <div class="v-marquee" aria-hidden="true">
+    <span>DROP 04: TRAVERTINE ARCHIVE &bull; LIMITED 150 PCS PER SILHOUETTE &bull; USE CODE <strong>VELOURA10</strong> FOR 10% OFF &bull; COMPLIMENTARY GLOBAL DISPATCH</span>
+  </div>
+
+  <header class="v-header">
+    <div class="v-header-inner">
+      <a href="index.html" class="v-brand">VELOURA<span>ATELIER</span></a>
+      <nav class="v-nav" aria-label="Store Navigation">
+        <a href="index.html" class="v-nav-btn active">Lookbook</a>
+        <a href="shop.html" class="v-nav-btn">Shop Drop 04</a>
+        <a href="atelier.html" class="v-nav-btn">Atelier</a>
+        <a href="checkout.html" class="v-nav-btn">Checkout</a>
+        <a href="auth.html" class="v-nav-btn" id="navAuthLink">Sign In</a>
+        <a href="../../index.html" class="v-nav-btn">&larr; Portfolio</a>
+      </nav>
+      <div class="v-header-actions">
+        <button type="button" class="v-bag-btn" onclick="toggleBag(true)">
+          <span>Atelier Bag</span>
+          <span class="v-bag-badge" id="bagCount">1</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- STANDOUT INTERACTIVE BACKGROUND PHOTO HERO -->
+  <section class="v-bg-hero" id="parallaxHero">
+    <img id="heroLookImg" src="assets/hero-lookbook.jpg" alt="VELOURA Editorial Lookbook" class="v-bg-hero-img" />
+    <div class="v-bg-hero-scrim"></div>
+    <div class="v-bg-hero-content">
+      <div class="v-hero-text-col">
+        <span class="v-kicker" style="color:#f5b942;">04 / AUTUMN-WINTER 2026</span>
+        <h1>Sculpted Silhouettes<br/>for <em>Sunlit</em> Architecture.</h1>
+        <p>Heavyweight Japanese wool, raw silk tailoring, and warm travertine palettes crafted in small-batch numbered drops. Move your cursor to explore depth or switch editorial scenes.</p>
+        <div class="v-hero-btns">
+          <a href="shop.html" class="v-btn-primary">Shop Collection 04 &rarr;</a>
+          <button type="button" class="v-btn-glass" onclick="openQuickView(4)">Inspect Look 01</button>
+          <a href="auth.html" class="v-btn-glass">Member Access</a>
+        </div>
+        <div class="v-look-thumbs">
+          <button type="button" class="v-look-thumb active" onclick="setHeroLook(0, this)">
+            <img src="assets/hero-lookbook.jpg" alt="Look 01" />
+            <span>01 Travertine</span>
+          </button>
+          <button type="button" class="v-look-thumb" onclick="setHeroLook(1, this)">
+            <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=300&q=80" alt="Look 02" />
+            <span>02 Studio</span>
+          </button>
+          <button type="button" class="v-look-thumb" onclick="setHeroLook(2, this)">
+            <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=300&q=80" alt="Look 03" />
+            <span>03 Evening</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="v-hero-hotspots-stage">
+        <button type="button" class="v-hotspot" style="top:22%; left:42%;" onclick="openQuickView(4)" aria-label="Inspect Travertine Wool Overcoat">
+          <span>1</span><div class="v-hotspot-tip">Travertine Wool Overcoat &bull; $340</div>
+        </button>
+        <button type="button" class="v-hotspot" style="top:48%; left:62%;" onclick="openQuickView(3)" aria-label="Inspect Champagne Merino Knit">
+          <span>2</span><div class="v-hotspot-tip">Champagne Merino Knit &bull; $180</div>
+        </button>
+        <button type="button" class="v-hotspot" style="top:72%; left:36%;" onclick="openQuickView(2)" aria-label="Inspect Terracotta Pleated Trousers">
+          <span>3</span><div class="v-hotspot-tip">Terracotta Trousers &bull; $195</div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <main class="v-main">
+    <!-- FEATURED BENTO ARCHIVE -->
+    <section class="reveal">
+      <div class="v-section-head">
+        <div>
+          <span class="v-kicker">CURATED BENTO ARCHIVE</span>
+          <h2>Featured Silhouettes</h2>
+        </div>
+        <a href="shop.html" class="v-link-btn">View Full Catalog (9) &rarr;</a>
+      </div>
+      <div class="v-bento-grid" id="featuredGrid"></div>
+    </section>
+
+    <!-- MAISON STORY & FABRIC SPECS -->
+    <section class="v-story-grid reveal">
+      <div class="v-story-card">
+        <span class="v-kicker">RUNWAY NOTES</span>
+        <h3>Warm Travertine Palette</h3>
+        <p>Collection 04 draws from sunlit limestone courtyards and brutalist concrete—pairing raw ivory wool with terracotta and espresso accents designed for effortless layering.</p>
+      </div>
+      <div class="v-story-card">
+        <span class="v-kicker">FABRIC ARCHIVE</span>
+        <h3>480gsm Japanese Twill</h3>
+        <p>Every outer layer is woven in Okayama and finished with matte gunmetal hardware for structured architectural drape without unnecessary bulk.</p>
+      </div>
+      <div class="v-story-card">
+        <span class="v-kicker">EDITION CONTROL</span>
+        <h3>150 Numbered Pieces</h3>
+        <p>Each garment carries an interior woven serial label denoting its production batch across our Abuja, London, and Tokyo studios.</p>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE ATELIER FAQ ACCORDION -->
+    <section class="v-faq-section reveal">
+      <div class="v-section-head">
+        <div>
+          <span class="v-kicker">CLIENT CONCIERGE</span>
+          <h2>Sizing, Dispatch &amp; Care</h2>
+        </div>
+      </div>
+      <div class="v-faq-list">
+        <div class="v-faq-item">
+          <button type="button" class="v-faq-q" onclick="toggleFaq(this)">How does Drop 04 outerwear fit? <span>+</span></button>
+          <div class="v-faq-a">All Drop 04 coats and bombers feature a relaxed, architectural shoulder. Take your true size for the editorial lookbook drape, or size down one for a closer tailored silhouette.</div>
+        </div>
+        <div class="v-faq-item">
+          <button type="button" class="v-faq-q" onclick="toggleFaq(this)">How fast is global express dispatch? <span>+</span></button>
+          <div class="v-faq-a">Orders ship within 24 hours from our Abuja, London, or Tokyo hubs via DHL Express (2–4 business days worldwide) in a complimentary breathable linen garment bag.</div>
+        </div>
+        <div class="v-faq-item">
+          <button type="button" class="v-faq-q" onclick="toggleFaq(this)">How do I apply my member promo code? <span>+</span></button>
+          <div class="v-faq-a">Proceed to Checkout and enter <strong>VELOURA10</strong> to receive 10% off your Drop 04 order.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLLECTOR REVIEWS & NEWSLETTER -->
+    <section class="v-manifesto-band reveal">
+      <div>
+        <span class="v-kicker" style="color:#f5b942;">PRIVATE MAISON DISPATCH</span>
+        <h3>Receive early access to Drop 05 &amp; private studio fittings.</h3>
+      </div>
+      <form onsubmit="subscribeNewsletter(event)" class="v-news-form">
+        <input type="email" class="v-input" placeholder="Enter your email..." required />
+        <button type="submit" class="v-btn-primary">Join List</button>
+      </form>
+    </section>
+  </main>
+
+  <div class="v-modal-backdrop" id="quickViewModal" role="dialog" aria-modal="true" onclick="if(event.target===this) closeQuickView()">
+    <div class="v-modal">
+      <button type="button" class="v-close-x" onclick="closeQuickView()" aria-label="Close">&times;</button>
+      <div class="v-qv-grid" id="quickViewBody"></div>
+    </div>
+  </div>
+
+  <div class="v-modal-backdrop" id="lightboxModal" role="dialog" aria-modal="true" onclick="if(event.target===this) closeLightbox()">
+    <div class="v-lightbox">
+      <button type="button" class="v-close-x" onclick="closeLightbox()" aria-label="Close Lightbox">&times;</button>
+      <img id="lightboxImg" src="" alt="" />
+      <p id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <div class="v-drawer-backdrop" id="bagDrawer" onclick="if(event.target===this) toggleBag(false)">
+    <aside class="v-drawer" aria-label="Shopping Bag">
+      <div class="v-drawer-head">
+        <h3>Atelier Bag</h3>
+        <button type="button" class="v-close-x static" onclick="toggleBag(false)" aria-label="Close Bag">&times;</button>
+      </div>
+      <div class="v-drawer-body" id="bagItemsContainer"></div>
+      <div class="v-drawer-foot" id="bagFooter"></div>
+    </aside>
+  </div>
+
+  <div class="v-toast" id="vToast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

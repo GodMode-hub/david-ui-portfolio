@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Atelier — VELOURA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="atelier">
+  <header class="v-header">
+    <div class="v-header-inner">
+      <a href="index.html" class="v-brand">VELOURA<span>ATELIER</span></a>
+      <nav class="v-nav" aria-label="Store Navigation">
+        <a href="index.html" class="v-nav-btn">Lookbook</a>
+        <a href="shop.html" class="v-nav-btn">Shop Drop 04</a>
+        <a href="atelier.html" class="v-nav-btn active">Atelier</a>
+        <a href="checkout.html" class="v-nav-btn">Checkout</a>
+        <a href="auth.html" class="v-nav-btn" id="navAuthLink">Sign In</a>
+        <a href="../../index.html" class="v-nav-btn">&larr; Portfolio</a>
+      </nav>
+      <div class="v-header-actions">
+        <button type="button" class="v-bag-btn" onclick="toggleBag(true)">
+          <span>Atelier Bag</span>
+          <span class="v-bag-badge" id="bagCount">1</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="v-main">
+    <span class="v-kicker">CRAFTSMANSHIP &amp; PROVENANCE</span>
+    <h1 class="v-page-title" style="margin-bottom:24px;">The VELOURA Atelier</h1>
+    <div class="v-atelier-grid" style="margin-bottom:32px;">
+      <div class="v-atelier-card">
+        <h3>01. Japanese Heavyweight Textiles</h3>
+        <p>Every outerwear silhouette is cut from 480gsm brushed cotton twill and Japanese wool blends milled for structure and longevity.</p>
+      </div>
+      <div class="v-atelier-card">
+        <h3>02. Small-Batch Numbered Drops</h3>
+        <p>We produce in limited runs of 150 pieces per colorway to eliminate overproduction and preserve tailoring precision.</p>
+      </div>
+      <div class="v-atelier-card">
+        <h3>03. Global Studio Dispatch</h3>
+        <p>Express tracked delivery from our Abuja, London, and Tokyo fulfillment partners with complimentary linen garment bags.</p>
+      </div>
+    </div>
+
+    <div class="v-atelier-card" style="margin-bottom:32px;">
+      <span class="v-kicker">FIT &amp; MEASUREMENTS</span>
+      <h2 style="font-family:'Cormorant Garamond',serif; font-size:1.7rem; margin-bottom:12px;">Atelier Sizing &amp; Care Guide</h2>
+      <p style="margin-bottom:14px;">All Drop 04 outerwear and shirting are cut with a relaxed, architectural shoulder. Take your true size for the intended editorial drape, or size down one for a closer tailored fit.</p>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); gap:12px; font-size:13px;">
+        <div style="background:#faf7f2; padding:12px; border-radius:10px; border:1px solid #e2d9cb;"><strong>Size S</strong><br/>Chest 36–38" &bull; Waist 29–30"</div>
+        <div style="background:#faf7f2; padding:12px; border-radius:10px; border:1px solid #e2d9cb;"><strong>Size M</strong><br/>Chest 39–41" &bull; Waist 31–32"</div>
+        <div style="background:#faf7f2; padding:12px; border-radius:10px; border:1px solid #e2d9cb;"><strong>Size L</strong><br/>Chest 42–44" &bull; Waist 33–34"</div>
+        <div style="background:#faf7f2; padding:12px; border-radius:10px; border:1px solid #e2d9cb;"><strong>Size XL</strong><br/>Chest 45–47" &bull; Waist 35–37"</div>
+      </div>
+    </div>
+
+    <div class="v-manifesto-band">
+      <div>
+        <span class="v-kicker">READY TO EXPLORE?</span>
+        <h3>Browse Collection 04 or proceed to Express Checkout.</h3>
+      </div>
+      <a href="shop.html" class="v-btn-primary">Shop Drop 04 &rarr;</a>
+    </div>
+  </main>
+
+  <div class="v-drawer-backdrop" id="bagDrawer" onclick="if(event.target===this) toggleBag(false)">
+    <aside class="v-drawer" aria-label="Shopping Bag">
+      <div class="v-drawer-head">
+        <h3>Atelier Bag</h3>
+        <button type="button" class="v-close-x static" onclick="toggleBag(false)" aria-label="Close Bag">&times;</button>
+      </div>
+      <div class="v-drawer-body" id="bagItemsContainer"></div>
+      <div class="v-drawer-foot" id="bagFooter"></div>
+    </aside>
+  </div>
+
+  <div class="v-toast" id="vToast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

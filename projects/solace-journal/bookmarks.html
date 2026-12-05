@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bookmarks — SOLACE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="s-shell">
+    <aside class="s-rail" aria-label="Sanctuary Navigation">
+      <div class="s-rail-top">
+        <a href="index.html" class="s-brand">SOLACE<span>SANCTUARY</span></a>
+        <span class="s-streak">14-Day Streak</span>
+      </div>
+      <div class="s-rail-photo">
+        <img id="sanctuaryHeroImg" src="assets/sanctuary-hero.jpg" alt="SOLACE Sunlit Studio Desk" />
+      </div>
+      <nav class="s-nav">
+        <a href="index.html" class="s-nav-btn">Journal Stream</a>
+        <a href="insights.html" class="s-nav-btn">Emotional Rhythm</a>
+        <a href="prompts.html" class="s-nav-btn">Guided Prompts</a>
+        <a href="bookmarks.html" class="s-nav-btn active">Saved Passages</a>
+        <a href="auth.html" class="s-nav-btn" id="sAuthNav">Sign In</a>
+        <a href="../../index.html" class="s-nav-btn">&larr; Back to Portfolio</a>
+      </nav>
+      <div class="s-rail-foot">
+        <button type="button" class="s-export-btn" onclick="exportMarkdown()">Export Journal (.md)</button>
+      </div>
+    </aside>
+
+    <main class="s-canvas">
+      <header class="s-canvas-banner">
+        <span class="s-kicker">SAVED ARCHIVE</span>
+        <h1>Bookmarked Pages</h1>
+      </header>
+      <div class="s-masonry-grid" id="bookmarksContainer"></div>
+    </main>
+  </div>
+
+  <div class="s-toast" id="sToast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

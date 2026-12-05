@@ -21,9 +21,9 @@ function filterProjects(category) {
 const commands = [
   { label: 'Jump to Overview', hint: '#overview', action: () => { location.hash = '#overview'; closeModal('cmdModal'); } },
   { label: 'Jump to Featured Projects', hint: '#work', action: () => { location.hash = '#work'; closeModal('cmdModal'); } },
-  { label: 'Launch VELOURA Multi-Page Store', hint: 'New Tab', action: () => window.open('../veloura-atelier/index.html', '_blank', 'noopener') },
-  { label: 'Launch VINCE TRADE Terminal', hint: 'New Tab', action: () => window.open('../vince-trade-terminal/index.html', '_blank', 'noopener') },
-  { label: 'Launch SOLACE Mindful Journal', hint: 'New Tab', action: () => window.open('../solace-journal/index.html', '_blank', 'noopener') },
+  { label: 'Launch VELOURA Multi-Page Store', hint: 'New Tab', action: () => window.open('./projects/veloura-atelier/index.html', '_blank', 'noopener') },
+  { label: 'Launch VINCE TRADE Terminal', hint: 'New Tab', action: () => window.open('./projects/vince-trade-terminal/index.html', '_blank', 'noopener') },
+  { label: 'Launch SOLACE Mindful Journal', hint: 'New Tab', action: () => window.open('./projects/solace-journal/index.html', '_blank', 'noopener') },
   { label: 'Download / Print Resume PDF', hint: 'PDF', action: () => { closeModal('cmdModal'); printResume(); } },
   { label: 'Open GitHub Profile', hint: 'External', action: () => window.open('https://github.com/GodMode-hub', '_blank', 'noopener') },
   { label: 'Open Discord Profile', hint: 'External', action: () => window.open('https://discord.com/users/1575450080473780360', '_blank', 'noopener') }

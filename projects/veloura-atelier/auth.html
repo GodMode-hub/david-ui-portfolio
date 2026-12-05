@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Member Access — VELOURA Atelier</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="auth">
+  <header class="v-header">
+    <div class="v-header-inner">
+      <a href="index.html" class="v-brand">VELOURA<span>ATELIER</span></a>
+      <nav class="v-nav" aria-label="Store Navigation">
+        <a href="index.html" class="v-nav-btn">Lookbook</a>
+        <a href="shop.html" class="v-nav-btn">Shop Drop 04</a>
+        <a href="atelier.html" class="v-nav-btn">Atelier</a>
+        <a href="checkout.html" class="v-nav-btn">Checkout</a>
+        <a href="auth.html" class="v-nav-btn active">Account</a>
+        <a href="../../index.html" class="v-nav-btn">&larr; Portfolio</a>
+      </nav>
+      <div class="v-header-actions">
+        <button type="button" class="v-bag-btn" onclick="toggleBag(true)">
+          <span>Atelier Bag</span>
+          <span class="v-bag-badge" id="bagCount">1</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="v-auth-shell">
+    <div class="v-auth-visual">
+      <img src="assets/hero-lookbook.jpg" alt="VELOURA Private Archive" />
+      <div class="v-auth-overlay">
+        <span class="v-kicker" style="color:#f5b942;">PRIVATE CLIENT ACCESS</span>
+        <h2>Unlock Numbered Drops &amp; Early Archive Releases.</h2>
+        <p>Join the VELOURA Maison registry for priority Drop 04 sizing, private Abuja/London/Tokyo fitting invites, and saved wishlist sync.</p>
+      </div>
+    </div>
+
+    <div class="v-auth-card">
+      <div class="v-auth-tabs">
+        <button type="button" class="v-auth-tab active" id="tabSignIn" onclick="switchAuthTab('signin')">Sign In</button>
+        <button type="button" class="v-auth-tab" id="tabSignUp" onclick="switchAuthTab('signup')">Create Account</button>
+      </div>
+
+      <form id="authForm" onsubmit="handleAuthSubmit(event)">
+        <div id="authNameWrap" style="display:none; margin-bottom:14px;">
+          <label class="v-field-label" for="authName">Full Name</label>
+          <input id="authName" class="v-input full" type="text" placeholder="David Odemilin" />
+        </div>
+        <div style="margin-bottom:14px;">
+          <label class="v-field-label" for="authEmail">Email Address</label>
+          <input id="authEmail" class="v-input full" type="email" placeholder="client@veloura.studio" required />
+        </div>
+        <div style="margin-bottom:18px;">
+          <label class="v-field-label" for="authPass">Password</label>
+          <div class="v-pass-wrap">
+            <input id="authPass" class="v-input full" type="password" placeholder="••••••••" minlength="6" required />
+            <button type="button" class="v-eye-btn" onclick="togglePassVisibility()">Show</button>
+          </div>
+        </div>
+        <button type="submit" class="v-btn-primary full-w" id="authSubmitBtn">Sign In to Atelier</button>
+        <button type="button" class="v-btn-ghost full-w" style="margin-top:10px;" onclick="demoQuickLogin()">Demo Instant Sign In</button>
+      </form>
+      <div id="authStatusMsg" class="v-auth-status"></div>
+    </div>
+  </main>
+
+  <div class="v-toast" id="vToast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

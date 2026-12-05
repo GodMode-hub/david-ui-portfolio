@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOLACE — Mindful Daily Journal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="s-shell">
+    <aside class="s-rail" aria-label="Sanctuary Navigation">
+      <div class="s-rail-top">
+        <a href="index.html" class="s-brand">SOLACE<span>SANCTUARY</span></a>
+        <span class="s-streak">14-Day Streak</span>
+      </div>
+
+      <div class="s-rail-photo">
+        <img id="sanctuaryHeroImg" src="assets/sanctuary-hero.jpg" alt="SOLACE Sunlit Studio Desk" />
+        <div class="s-ambient-overlay">
+          <button type="button" class="s-ambient-btn active" onclick="setSanctuaryCover(0, this)">Studio</button>
+          <button type="button" class="s-ambient-btn" onclick="setSanctuaryCover(1, this)">Lake</button>
+          <button type="button" class="s-ambient-btn" onclick="setSanctuaryCover(2, this)">Forest</button>
+        </div>
+      </div>
+
+      <nav class="s-nav">
+        <a href="index.html" class="s-nav-btn active">Journal Stream</a>
+        <a href="insights.html" class="s-nav-btn">Emotional Rhythm</a>
+        <a href="prompts.html" class="s-nav-btn">Guided Prompts</a>
+        <a href="bookmarks.html" class="s-nav-btn">Saved Passages</a>
+        <a href="auth.html" class="s-nav-btn" id="sAuthNav">Sign In</a>
+        <a href="../../index.html" class="s-nav-btn">&larr; Back to Portfolio</a>
+      </nav>
+
+      <div class="s-rail-foot">
+        <button type="button" class="s-export-btn" onclick="exportMarkdown()">Export Journal (.md)</button>
+      </div>
+    </aside>
+
+    <main class="s-canvas">
+      <!-- STANDOUT INTERACTIVE BACKGROUND PHOTO HERO -->
+      <header class="s-bg-hero" id="sParallaxHero">
+        <img id="sCanvasBgImg" src="assets/sanctuary-hero.jpg" alt="SOLACE Morning Studio" class="s-bg-hero-img" />
+        <div class="s-bg-hero-scrim"></div>
+        <div class="s-bg-hero-content">
+          <span class="s-kicker" style="color:#fbbf24;">THE QUIET SANCTUARY</span>
+          <h1>A Quiet Room for <em>Clear</em> Thinking.</h1>
+          <p>Capture morning clarity, explore philosophical mood wisdom, and practice intentional stillness.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:14px;">
+            <a href="#composer" class="s-primary-btn">Write Reflection &darr;</a>
+            <a href="auth.html" class="s-hero-ghost-btn">Sanctuary Account</a>
+          </div>
+        </div>
+      </header>
+
+      <div id="composer" class="s-panel s-composer-card">
+        <div class="s-panel-head">
+          <h2>Today's Entry</h2>
+          <button type="button" class="s-prompt-btn" onclick="insertRandomPrompt()">Inspire Prompt</button>
+        </div>
+        <form onsubmit="publishEntry(event)">
+          <div class="s-form-row">
+            <input id="entryTitle" class="s-input" type="text" placeholder="Entry headline..." required />
+            <select id="entryMood" class="s-input" onchange="updateMoodCompanion()">
+              <option value="Grateful">Mood: Grateful</option>
+              <option value="Focused">Mood: Focused</option>
+              <option value="Inspired">Mood: Inspired</option>
+              <option value="Calm">Mood: Calm</option>
+            </select>
+          </div>
+          <div id="moodCompanionBox" class="s-mood-companion"></div>
+          <textarea id="entryBody" class="s-input" rows="3" placeholder="Write what stood out today..." oninput="updateWordCount()" required></textarea>
+
+          <div class="s-composer-bottom">
+            <div class="s-photo-picker" id="photoPicker">
+              <button type="button" class="s-pick-thumb active" data-img="assets/sanctuary-hero.jpg" onclick="selectEntryPhoto(this)">
+                <img src="assets/sanctuary-hero.jpg" alt="Studio Desk" />
+              </button>
+              <button type="button" class="s-pick-thumb" data-img="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80" onclick="selectEntryPhoto(this)">
+                <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80" alt="Calm Lake" />
+              </button>
+              <button type="button" class="s-pick-thumb" data-img="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=800&q=80" onclick="selectEntryPhoto(this)">
+                <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=400&q=80" alt="Forest Mist" />
+              </button>
+              <button type="button" class="s-pick-thumb" data-img="" onclick="selectEntryPhoto(this)">
+                <span>No Photo</span>
+              </button>
+            </div>
+            <div class="s-composer-actions">
+              <span id="wordCount" class="s-wc">0 words</span>
+              <button type="submit" class="s-primary-btn">Save Entry</button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div class="s-feed-bar">
+        <input id="searchInput" class="s-input s-search" type="search" placeholder="Search reflections..." oninput="renderFeed()" />
+        <div class="s-mood-chips" id="moodFilterBar">
+          <button type="button" class="s-chip active" data-mood="All" onclick="setMoodFilter('All')">All</button>
+          <button type="button" class="s-chip" data-mood="Grateful" onclick="setMoodFilter('Grateful')">Grateful</button>
+          <button type="button" class="s-chip" data-mood="Focused" onclick="setMoodFilter('Focused')">Focused</button>
+          <button type="button" class="s-chip" data-mood="Inspired" onclick="setMoodFilter('Inspired')">Inspired</button>
+          <button type="button" class="s-chip" data-mood="Calm" onclick="setMoodFilter('Calm')">Calm</button>
+        </div>
+      </div>
+
+      <div class="s-masonry-grid" id="entriesContainer"></div>
+
+      <!-- INTERACTIVE BREATHING PACER & RITUALS -->
+      <section class="s-panel s-breath-section">
+        <div>
+          <span class="s-kicker">EVENING WIND-DOWN</span>
+          <h2>4-7-8 Breathwork Studio</h2>
+          <p style="font-size:13.5px; color:#646b65; max-width:460px; margin:6px 0 14px;">Follow the live countdown through 4 seconds of inhalation, 7 seconds of calm retention, and 8 seconds of slow release.</p>
+          <button type="button" class="s-primary-btn" id="breathBtn" onclick="toggleBreathPacer()">Start Breathing Cycle</button>
+        </div>
+        <div class="s-breath-stage">
+          <div class="s-breath-orb" id="breathOrb">
+            <span id="breathLabel">Ready</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="s-toast" id="sToast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

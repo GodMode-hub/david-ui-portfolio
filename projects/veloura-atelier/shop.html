@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop Drop 04 — VELOURA Atelier</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="shop">
+  <div class="v-marquee" aria-hidden="true">
+    <span>DROP 04: TRAVERTINE ARCHIVE &bull; LIMITED 150 PCS PER SILHOUETTE &bull; USE CODE <strong>VELOURA10</strong> FOR 10% OFF</span>
+  </div>
+
+  <header class="v-header">
+    <div class="v-header-inner">
+      <a href="index.html" class="v-brand">VELOURA<span>ATELIER</span></a>
+      <nav class="v-nav" aria-label="Store Navigation">
+        <a href="index.html" class="v-nav-btn">Lookbook</a>
+        <a href="shop.html" class="v-nav-btn active">Shop Drop 04</a>
+        <a href="atelier.html" class="v-nav-btn">Atelier</a>
+        <a href="checkout.html" class="v-nav-btn">Checkout</a>
+        <a href="auth.html" class="v-nav-btn" id="navAuthLink">Sign In</a>
+        <a href="../../index.html" class="v-nav-btn">&larr; Portfolio</a>
+      </nav>
+      <div class="v-header-actions">
+        <button type="button" class="v-bag-btn" onclick="toggleBag(true)">
+          <span>Atelier Bag</span>
+          <span class="v-bag-badge" id="bagCount">1</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="v-main">
+    <div class="v-shop-controls">
+      <div>
+        <span class="v-kicker">AUTUMN / WINTER 2026</span>
+        <h1 class="v-page-title">Drop 04 Catalog</h1>
+      </div>
+      <div class="v-controls-right">
+        <input type="search" id="shopSearch" class="v-input" placeholder="Search garments..." oninput="renderShop()" />
+        <select id="shopSort" class="v-input" onchange="renderShop()">
+          <option value="featured">Sort: Featured</option>
+          <option value="asc">Price: Low to High</option>
+          <option value="desc">Price: High to Low</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="v-filter-row" id="shopFilters">
+      <button type="button" class="v-chip active" data-cat="all" onclick="setCategory('all')">All Pieces</button>
+      <button type="button" class="v-chip" data-cat="outerwear" onclick="setCategory('outerwear')">Outerwear</button>
+      <button type="button" class="v-chip" data-cat="tailoring" onclick="setCategory('tailoring')">Tailoring</button>
+      <button type="button" class="v-chip" data-cat="bags" onclick="setCategory('bags')">Bags</button>
+      <button type="button" class="v-chip" data-cat="knitwear" onclick="setCategory('knitwear')">Knitwear</button>
+      <button type="button" class="v-chip" data-cat="wishlist" onclick="setCategory('wishlist')">Wishlist (<span id="wishCount">1</span>)</button>
+    </div>
+
+    <div class="v-grid" id="shopGrid"></div>
+  </main>
+
+  <div class="v-modal-backdrop" id="quickViewModal" role="dialog" aria-modal="true" onclick="if(event.target===this) closeQuickView()">
+    <div class="v-modal">
+      <button type="button" class="v-close-x" onclick="closeQuickView()" aria-label="Close">&times;</button>
+      <div class="v-qv-grid" id="quickViewBody"></div>
+    </div>
+  </div>
+
+  <div class="v-modal-backdrop" id="lightboxModal" role="dialog" aria-modal="true" onclick="if(event.target===this) closeLightbox()">
+    <div class="v-lightbox">
+      <button type="button" class="v-close-x" onclick="closeLightbox()" aria-label="Close Lightbox">&times;</button>
+      <img id="lightboxImg" src="" alt="" />
+      <p id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <div class="v-drawer-backdrop" id="bagDrawer" onclick="if(event.target===this) toggleBag(false)">
+    <aside class="v-drawer" aria-label="Shopping Bag">
+      <div class="v-drawer-head">
+        <h3>Atelier Bag</h3>
+        <button type="button" class="v-close-x static" onclick="toggleBag(false)" aria-label="Close Bag">&times;</button>
+      </div>
+      <div class="v-drawer-body" id="bagItemsContainer"></div>
+      <div class="v-drawer-foot" id="bagFooter"></div>
+    </aside>
+  </div>
+
+  <div class="v-toast" id="vToast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

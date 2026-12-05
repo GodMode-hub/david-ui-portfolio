@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sanctuary Access — SOLACE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="s-auth-shell">
+    <div class="s-auth-visual">
+      <img src="assets/sanctuary-hero.jpg" alt="SOLACE Sunlit Studio" />
+      <div class="s-auth-overlay">
+        <span class="s-kicker" style="color:#fbbf24;">PRIVATE JOURNAL SPACE</span>
+        <h2>Return to Your Quiet Pages Anytime.</h2>
+        <p>Sync your daily reflections, mood insights, and bookmarked passages in your personal sanctuary.</p>
+      </div>
+    </div>
+
+    <div class="s-panel s-auth-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
+        <a href="index.html" class="s-brand">SOLACE<span>SANCTUARY</span></a>
+        <div style="display:flex; gap:12px;">
+          <a href="index.html" style="font-size:12.5px; color:#646b65; font-weight:600;">&larr; Journal</a>
+          <a href="../../index.html" style="font-size:12.5px; color:#233d2c; font-weight:600;">Portfolio</a>
+        </div>
+      </div>
+
+      <div class="s-auth-tabs">
+        <button type="button" class="s-auth-tab active" id="sTabIn" onclick="switchSolAuth('signin')">Sign In</button>
+        <button type="button" class="s-auth-tab" id="sTabUp" onclick="switchSolAuth('signup')">Create Journal</button>
+      </div>
+
+      <form onsubmit="handleSolAuth(event)">
+        <div id="sNameWrap" style="display:none;">
+          <input id="sAuthName" class="s-input" type="text" placeholder="Your Name" />
+        </div>
+        <input id="sAuthEmail" class="s-input" type="email" placeholder="Email Address" required />
+        <input id="sAuthPass" class="s-input" type="password" placeholder="Password (min 6 chars)" minlength="6" required />
+        <button type="submit" class="s-primary-btn" style="width:100%;" id="sAuthBtn">Enter Sanctuary</button>
+        <button type="button" class="s-export-btn" style="margin-top:10px;" onclick="solDemoLogin()">Demo Instant Sign In</button>
+      </form>
+      <div id="sAuthMsg" style="margin-top:12px; font-size:13px; color:#233d2c; font-weight:600;"></div>
+    </div>
+  </div>
+  <div class="s-toast" id="sToast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
