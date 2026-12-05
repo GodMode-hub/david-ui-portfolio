@@ -16,14 +16,14 @@
     .tb-btn.primary { background: #111827; color: #fff; border-color: #111827; }
     .sheet { max-width: 860px; margin: 0 auto; background: #fff; border-radius: 14px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08); padding: 42px 46px; }
     @media (max-width: 640px) { .sheet { padding: 26px 20px; } }
-    .r-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; border-bottom: 2px solid var(--ink); padding-bottom: 18px; margin-bottom: 22px; }
+    .r-head { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; border-bottom: 2px solid var(--ink); padding-bottom: 18px; margin-bottom: 22px; }
     .r-head h1 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; }
     .r-role { color: var(--accent); font-weight: 700; font-size: 14.5px; margin-top: 2px; }
-    .r-contact { font-size: 12.5px; color: var(--muted); display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
-    .r-contact-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; }
-    @media (max-width: 640px) { .r-contact { align-items: flex-start; } .r-contact-links { justify-content: flex-start; } }
-    .r-contact a { color: var(--ink); text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 5px; }
-    .r-contact a:hover { color: var(--accent); }
+    .r-contact { font-size: 13px; color: var(--muted); display: flex; flex-direction: column; align-items: flex-start; gap: 4px; width: 100%; }
+    .r-contact-row { display: flex; align-items: baseline; gap: 8px; }
+    .r-contact-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; color: var(--ink); min-width: 74px; text-transform: uppercase; }
+    .r-contact a { color: var(--ink); text-decoration: none; font-weight: 500; }
+    .r-contact a:hover { color: var(--accent); text-decoration: underline; }
     .r-grid { display: grid; grid-template-columns: 1fr; gap: 28px; }
     @media (min-width: 720px) { .r-grid { grid-template-columns: 1.55fr 0.9fr; } }
     h2 { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); border-bottom: 1px solid var(--line); padding-bottom: 6px; margin-bottom: 12px; }
@@ -60,12 +60,11 @@
         <div class="r-role">Frontend Developer &amp; Web Designer &bull; Open to Remote Opportunities</div>
       </div>
       <div class="r-contact">
-        <div>Abuja, Nigeria (Remote) &bull; +234 707 155 7633</div>
-        <div class="r-contact-links">
-          <a href="mailto:davidodemilin96@gmail.com">Email</a>
-          <a href="https://github.com/GodMode-hub" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="https://discord.com/users/1575450080473780360" target="_blank" rel="noopener noreferrer">Discord</a>
-        </div>
+        <div class="r-contact-row"><span class="r-contact-label">Location</span><span>Abuja, Nigeria (Open to Remote)</span></div>
+        <div class="r-contact-row"><span class="r-contact-label">Phone</span><a href="tel:+2347071557633">+234 707 155 7633</a></div>
+        <div class="r-contact-row"><span class="r-contact-label">Email</span><a href="mailto:davidodemilin96@gmail.com">davidodemilin96@gmail.com</a></div>
+        <div class="r-contact-row"><span class="r-contact-label">GitHub</span><a href="https://github.com/GodMode-hub" target="_blank" rel="noopener noreferrer">github.com/GodMode-hub</a></div>
+        <div class="r-contact-row"><span class="r-contact-label">Discord</span><a href="https://discord.com/users/1575450080473780360" target="_blank" rel="noopener noreferrer">discord.com/users/1575450080473780360</a></div>
       </div>
     </header>
 
