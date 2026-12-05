@@ -16,12 +16,14 @@
     .tb-btn.primary { background: #111827; color: #fff; border-color: #111827; }
     .sheet { max-width: 860px; margin: 0 auto; background: #fff; border-radius: 14px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08); padding: 42px 46px; }
     @media (max-width: 640px) { .sheet { padding: 26px 20px; } }
-    .r-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; border-bottom: 2px solid var(--ink); padding-bottom: 18px; margin-bottom: 22px; }
+    .r-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; border-bottom: 2px solid var(--ink); padding-bottom: 18px; margin-bottom: 22px; }
     .r-head h1 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; }
     .r-role { color: var(--accent); font-weight: 700; font-size: 14.5px; margin-top: 2px; }
-    .r-contact { font-size: 12.5px; color: var(--muted); text-align: right; line-height: 1.7; }
-    @media (max-width: 640px) { .r-contact { text-align: left; } }
-    .r-contact a { color: var(--ink); text-decoration: none; font-weight: 500; }
+    .r-contact { font-size: 12.5px; color: var(--muted); display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+    .r-contact-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; }
+    @media (max-width: 640px) { .r-contact { align-items: flex-start; } .r-contact-links { justify-content: flex-start; } }
+    .r-contact a { color: var(--ink); text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 5px; }
+    .r-contact a:hover { color: var(--accent); }
     .r-grid { display: grid; grid-template-columns: 1fr; gap: 28px; }
     @media (min-width: 720px) { .r-grid { grid-template-columns: 1.55fr 0.9fr; } }
     h2 { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); border-bottom: 1px solid var(--line); padding-bottom: 6px; margin-bottom: 12px; }
@@ -59,8 +61,11 @@
       </div>
       <div class="r-contact">
         <div>Abuja, Nigeria (Remote) &bull; +234 707 155 7633</div>
-        <div><a href="mailto:davidodemilin96@gmail.com">davidodemilin96@gmail.com</a></div>
-        <div><a href="https://github.com/GodMode-hub" target="_blank" rel="noopener">github.com/GodMode-hub</a></div>
+        <div class="r-contact-links">
+          <a href="mailto:davidodemilin96@gmail.com">Email</a>
+          <a href="https://github.com/GodMode-hub" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://discord.com/users/1575450080473780360" target="_blank" rel="noopener noreferrer">Discord</a>
+        </div>
       </div>
     </header>
 
