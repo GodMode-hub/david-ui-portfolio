@@ -42,10 +42,16 @@
     .r-proj a { color: var(--accent); font-size: 12px; text-decoration: none; font-weight: 600; }
     .r-pills { display: flex; flex-wrap: wrap; gap: 6px; }
     .r-pill { font-family: 'JetBrains Mono', monospace; font-size: 11px; background: #f3f4f6; border: 1px solid var(--line); padding: 4px 9px; border-radius: 6px; }
+    @page { size: A4; margin: 10mm; }
     @media print {
-      body { background: #fff; padding: 0; }
+      body { background: #fff; padding: 0; font-size: 12px; line-height: 1.42; }
       .toolbar { display: none !important; }
-      .sheet { box-shadow: none; padding: 0; border-radius: 0; }
+      .sheet { box-shadow: none; padding: 0; border-radius: 0; max-width: 100%; }
+      .r-head { padding-bottom: 10px; margin-bottom: 12px; gap: 8px; }
+      .r-photo { width: 62px; height: 62px; }
+      .r-section { margin-bottom: 12px; }
+      .r-exp { margin-bottom: 10px; }
+      .r-grid { gap: 18px; }
     }
   </style>
 </head>
@@ -112,21 +118,13 @@
         </section>
 
         <section class="r-section">
-          <h2>Featured Multi-Page Projects</h2>
-          <div class="r-proj">
-            <strong>VELOURA — Luxury Streetwear &amp; Atelier</strong>
-            Multi-page e-commerce storefront with interactive lookbook hotspots, quick-view modals, wishlist, and persistent bag checkout.
-            <div><a href="https://godmode-hub.github.io/veloura-atelier/" target="_blank" rel="noopener">godmode-hub.github.io/veloura-atelier</a></div>
-          </div>
-          <div class="r-proj">
-            <strong>VINCE TRADE — Multi-Asset Quant Terminal</strong>
-            3-pane institutional trading desk with Area/Candlestick charts, clickable order book depth, fee tier simulator, and execution ledger.
-            <div><a href="https://godmode-hub.github.io/vince-trade-terminal/" target="_blank" rel="noopener">godmode-hub.github.io/vince-trade-terminal</a></div>
-          </div>
-          <div class="r-proj">
-            <strong>SOLACE — Mindful Daily Journal</strong>
-            Botanical multi-page sanctuary featuring live mood wisdom quotes, photo-attached reflections, 4-7-8 breathwork timer, and Markdown export.
-            <div><a href="https://godmode-hub.github.io/solace-journal/" target="_blank" rel="noopener">godmode-hub.github.io/solace-journal</a></div>
+          <h2>Portfolio &amp; Projects</h2>
+          <p class="r-summary">
+            Explore all live interactive multi-page web applications, UI/UX case studies, and production source code on my portfolio and GitHub:
+          </p>
+          <div style="margin-top:8px; display:flex; flex-direction:column; gap:4px; font-size:12.5px;">
+            <div><strong>Live Portfolio:</strong> <a href="https://godmode-hub.github.io/david-ui-portfolio/" target="_blank" rel="noopener noreferrer" style="color:var(--accent); font-weight:600; text-decoration:none;">godmode-hub.github.io/david-ui-portfolio</a></div>
+            <div><strong>GitHub Repositories:</strong> <a href="https://github.com/GodMode-hub" target="_blank" rel="noopener noreferrer" style="color:var(--accent); font-weight:600; text-decoration:none;">github.com/GodMode-hub</a></div>
           </div>
         </section>
       </div>
