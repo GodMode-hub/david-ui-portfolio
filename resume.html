@@ -3,167 +3,364 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>David Odemilin — Frontend Developer &amp; Web Designer Resume</title>
+  <title>David Odemilin — Frontend Developer &amp; UI/UX Designer CV</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    :root { --ink: #111827; --muted: #4b5563; --line: #e5e7eb; --accent: #b45309; --bg: #f3f4f6; }
+    :root {
+      --ink: #0f172a;
+      --body: #1f2937;
+      --muted: #64748b;
+      --blue: #2563eb;
+      --line: #cbd5e1;
+      --bg: #f1f5f9;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { background: var(--bg); color: var(--ink); font-family: 'Inter', -apple-system, sans-serif; line-height: 1.55; padding: 24px 16px 56px; }
-    .toolbar { max-width: 860px; margin: 0 auto 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-    .tb-btn { background: #fff; border: 1px solid #d1d5db; padding: 8px 16px; border-radius: 9px; font-size: 13px; font-weight: 600; color: var(--ink); text-decoration: none; cursor: pointer; }
-    .tb-btn.primary { background: #111827; color: #fff; border-color: #111827; }
-    .sheet { max-width: 860px; margin: 0 auto; background: #fff; border-radius: 14px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08); padding: 42px 46px; }
+    body {
+      background: var(--bg);
+      color: var(--body);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 13.5px;
+      line-height: 1.58;
+      padding: 24px 16px 60px;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:hover { color: var(--blue); text-decoration: underline; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+    .toolbar {
+      max-width: 840px;
+      margin: 0 auto 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .tb-btn {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      padding: 8px 16px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      transition: border-color 0.18s, transform 0.18s;
+    }
+    .tb-btn:hover { border-color: var(--blue); color: var(--blue); transform: translateY(-1px); text-decoration: none; }
+    .tb-btn.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .tb-btn.primary:hover { background: #1e293b; color: #fff; }
+
+    .sheet {
+      max-width: 840px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+      padding: 44px 48px;
+    }
     @media (max-width: 640px) { .sheet { padding: 26px 20px; } }
-    .r-head { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; border-bottom: 2px solid var(--ink); padding-bottom: 18px; margin-bottom: 22px; }
-    .r-identity { display: flex; align-items: center; gap: 16px; }
-    .r-photo { width: 76px; height: 76px; border-radius: 14px; object-fit: cover; object-position: center top; border: 1px solid var(--line); flex-shrink: 0; }
-    .r-head h1 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; }
-    .r-role { color: var(--accent); font-weight: 700; font-size: 14.5px; margin-top: 2px; }
-    .r-contact { font-size: 13px; color: var(--muted); display: flex; flex-direction: column; align-items: flex-start; gap: 4px; width: 100%; }
-    .r-contact-row { display: flex; align-items: baseline; gap: 8px; }
-    .r-contact-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; color: var(--ink); min-width: 74px; text-transform: uppercase; }
-    .r-contact a { color: var(--ink); text-decoration: none; font-weight: 500; }
-    .r-contact a:hover { color: var(--accent); text-decoration: underline; }
-    .r-grid { display: grid; grid-template-columns: 1fr; gap: 28px; }
-    @media (min-width: 720px) { .r-grid { grid-template-columns: 1.55fr 0.9fr; } }
-    h2 { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); border-bottom: 1px solid var(--line); padding-bottom: 6px; margin-bottom: 12px; }
-    .r-section { margin-bottom: 22px; }
-    .r-summary { font-size: 13.5px; color: #374151; }
-    .r-exp { margin-bottom: 16px; }
-    .r-exp-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
-    .r-exp-top strong { font-size: 14.5px; }
-    .r-exp-top span { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--muted); }
-    .r-org { font-size: 13px; color: var(--muted); font-weight: 500; margin-bottom: 6px; }
-    ul { padding-left: 18px; font-size: 13px; color: #374151; display: flex; flex-direction: column; gap: 5px; }
-    .r-proj { margin-bottom: 12px; font-size: 13px; }
-    .r-proj strong { display: block; font-size: 13.5px; }
-    .r-proj a { color: var(--accent); font-size: 12px; text-decoration: none; font-weight: 600; }
-    .r-pills { display: flex; flex-wrap: wrap; gap: 6px; }
-    .r-pill { font-family: 'JetBrains Mono', monospace; font-size: 11px; background: #f3f4f6; border: 1px solid var(--line); padding: 4px 9px; border-radius: 6px; }
-    @page { size: A4; margin: 0; }
+
+    .cv-header { margin-bottom: 22px; }
+    .cv-name {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+    .cv-subtitle {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--blue);
+      margin-top: 6px;
+    }
+    .cv-meta {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12.8px;
+      color: #475569;
+    }
+    .cv-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+    .cv-meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .cv-meta-item svg { color: var(--blue); flex-shrink: 0; }
+
+    .cv-section { margin-top: 22px; }
+    .cv-section h2 {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+      border-bottom: 1.5px solid var(--line);
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+
+    .summary-p { color: #1f2937; text-align: left; }
+    .summary-p strong { color: var(--ink); }
+
+    .skills-table {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 7px;
+    }
+    .skill-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2px;
+    }
+    @media (min-width: 640px) {
+      .skill-row { grid-template-columns: 205px 1fr; gap: 12px; }
+    }
+    .skill-label { font-weight: 700; color: var(--ink); }
+
+    .exp-block { margin-bottom: 18px; }
+    .exp-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .exp-title { font-size: 14.2px; font-weight: 700; color: var(--ink); }
+    .exp-company { color: var(--blue); font-weight: 700; }
+    .exp-date { font-size: 12.5px; color: var(--muted); font-weight: 500; }
+    .exp-loc { font-size: 12.5px; color: var(--muted); margin: 2px 0 8px; }
+
+    ul.cv-list {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    ul.cv-list li strong { color: var(--ink); }
+
+    .proj-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .proj-item {
+      border-left: 2.5px solid var(--blue);
+      padding-left: 12px;
+    }
+    .proj-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+    .proj-head strong { color: var(--ink); font-size: 13.8px; }
+    .proj-link { color: var(--blue); font-size: 12px; font-weight: 600; }
+    .proj-item p { font-size: 13px; color: #334155; }
+
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px 28px;
+    }
+    @media (min-width: 600px) { .two-col-grid { grid-template-columns: 1fr 1fr; } }
+    .comp-item strong { display: block; color: var(--ink); font-size: 13.5px; }
+    .comp-item span { font-size: 12.5px; color: var(--muted); }
+
+    .page-break { page-break-before: always; break-before: page; }
+
+    @page { size: A4; margin: 13mm 14mm; }
     @media print {
-      body { background: #fff; padding: 11mm 13mm; font-size: 12px; line-height: 1.42; }
+      body { background: #fff; padding: 0; font-size: 12.5px; line-height: 1.5; }
       .toolbar { display: none !important; }
       .sheet { box-shadow: none; padding: 0; border-radius: 0; max-width: 100%; }
-      .r-head { padding-bottom: 10px; margin-bottom: 12px; gap: 8px; }
-      .r-photo { width: 62px; height: 62px; }
-      .r-section { margin-bottom: 12px; }
-      .r-exp { margin-bottom: 10px; }
-      .r-grid { gap: 18px; }
+      .cv-section { margin-top: 16px; }
+      .exp-block { margin-bottom: 14px; }
+      a { color: inherit; }
     }
   </style>
 </head>
 <body>
   <div class="toolbar">
     <a href="index.html" class="tb-btn">&larr; Back to Portfolio</a>
-    <button type="button" class="tb-btn primary" onclick="window.print()">Print / Save as PDF</button>
+    <button type="button" class="tb-btn primary" onclick="window.print()">Print / Save 2-Page PDF</button>
   </div>
 
   <article class="sheet">
-    <header class="r-head">
-      <div class="r-identity">
-        <img src="images/profile.jpg" alt="David Odemilin" class="r-photo" />
-        <div>
-          <h1>David Odemilin</h1>
-          <div class="r-role">Frontend Developer &amp; Web Designer &bull; Open to Remote Opportunities</div>
+    <!-- PAGE 1 -->
+    <header class="cv-header">
+      <h1 class="cv-name">DAVID ODEMILIN</h1>
+      <div class="cv-subtitle">Frontend Software Engineer &mdash; UI/UX Designer and Product Engineer</div>
+      <div class="cv-meta">
+        <div class="cv-meta-row">
+          <span class="cv-meta-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Abuja, Nigeria &bull; Open to Remote &amp; Relocation
+          </span>
+          <a href="https://wa.me/2347042387220" target="_blank" rel="noopener noreferrer" class="cv-meta-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            +234 704 238 7220 (WhatsApp)
+          </a>
+          <a href="mailto:davidodemilin96@gmail.com" class="cv-meta-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 7L2 7"/></svg>
+            davidodemilin96@gmail.com
+          </a>
         </div>
-      </div>
-      <div class="r-contact">
-        <div class="r-contact-row"><span class="r-contact-label">Location</span><span>Abuja, Nigeria (Open to Remote)</span></div>
-        <div class="r-contact-row"><span class="r-contact-label">Phone</span><a href="tel:+2347071557633">+234 707 155 7633</a></div>
-        <div class="r-contact-row"><span class="r-contact-label">Email</span><a href="mailto:davidodemilin96@gmail.com">davidodemilin96@gmail.com</a></div>
-        <div class="r-contact-row"><span class="r-contact-label">GitHub</span><a href="https://github.com/GodMode-hub" target="_blank" rel="noopener noreferrer">github.com/GodMode-hub</a></div>
-        <div class="r-contact-row"><span class="r-contact-label">Discord</span><a href="https://discord.com/users/1575450080473780360" target="_blank" rel="noopener noreferrer">discord.com/users/1575450080473780360</a></div>
+        <div class="cv-meta-row">
+          <a href="https://david-ui-portfolio.vercel.app/" target="_blank" rel="noopener noreferrer" class="cv-meta-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            david-ui-portfolio.vercel.app
+          </a>
+          <a href="https://github.com/GodMode-hub" target="_blank" rel="noopener noreferrer" class="cv-meta-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            github.com/GodMode-hub
+          </a>
+        </div>
       </div>
     </header>
 
-    <section class="r-section">
-      <h2>Executive Summary</h2>
-      <p class="r-summary">
-        Innovator and problem solver, engineering sleek, responsive web interfaces with <strong>React, JavaScript (ES6+), Tailwind CSS &amp; Figma</strong>. Backed by a <strong>B.Eng. in Computer Engineering</strong> and <strong>2 years of production experience</strong> at Parci Limited and independent studio builds, I specialize in turning high-contrast Figma systems into fast, accessible, pixel-accurate web applications.
+    <section class="cv-section">
+      <h2>Professional Summary</h2>
+      <p class="summary-p">
+        Results-driven <strong>Frontend Developer &amp; UI/UX Designer</strong> with <strong>4+ years of hands-on experience</strong> designing, architecting, and shipping responsive web applications, multi-tenant SaaS dashboards, and interactive customer portals using <strong>React, JavaScript (ES6+), Tailwind CSS, HTML5, CSS3, and Figma</strong>. Backed by a <strong>B.Eng. in Computer Engineering</strong>, I bridge visual design systems and production frontend engineering—translating Figma Auto Layout specifications into reusable component libraries, intrinsic CSS Grid/Flexbox architectures (360px mobile to 1440px+ desktop), accessible keyboard-friendly UIs, and resilient REST API integrations with sub-50ms interaction responsiveness.
       </p>
     </section>
 
-    <div class="r-grid">
-      <div>
-        <section class="r-section">
-          <h2>Work Experience</h2>
-          <div class="r-exp">
-            <div class="r-exp-top">
-              <strong>Front End Developer &amp; Web Designer</strong>
-              <span>2 Years Experience</span>
-            </div>
-            <div class="r-org">Parci Limited &bull; Abuja, Nigeria / Remote</div>
-            <ul>
-              <li>Engineered responsive, cross-browser web interfaces using React, JavaScript (ES6+), Tailwind CSS, HTML5, and CSS3.</li>
-              <li>Translated high-fidelity Figma wireframes and design systems into reusable, accessible frontend component libraries.</li>
-              <li>Built adaptive layouts with CSS Grid and Flexbox to maintain visual precision across 360px mobile to 1440px+ desktop viewports.</li>
-              <li>Partnered with product and backend teams to integrate RESTful APIs and maintain clean version control via Git and GitHub.</li>
-            </ul>
-          </div>
+    <section class="cv-section">
+      <h2>Core Technical Skills</h2>
+      <div class="skills-table">
+        <div class="skill-row"><span class="skill-label">Frontend &amp; Languages:</span><span>React.js, JavaScript (ES6+), HTML5 (Semantic Markup), CSS3, DOM Manipulation, Client-Side State</span></div>
+        <div class="skill-row"><span class="skill-label">Styling &amp; Layout Systems:</span><span>Tailwind CSS, CSS Grid, CSS Flexbox, Bootstrap, CSS Custom Properties, Responsive &amp; Mobile-First Design</span></div>
+        <div class="skill-row"><span class="skill-label">UI/UX &amp; Design Systems:</span><span>Figma (Auto Layout, Tokens, Component Libraries, Prototyping), Wireframing, User Flows, Visual Hierarchy</span></div>
+        <div class="skill-row"><span class="skill-label">APIs, Data &amp; Quality:</span><span>RESTful API Integration, Async/Fetch Patterns, Loading/Error/Empty States, Web Accessibility (WCAG), Cross-Browser QA</span></div>
+        <div class="skill-row"><span class="skill-label">Version Control &amp; Delivery:</span><span>Git, GitHub (Branching, PR Workflows, Atomic Commits), Vercel Deployment, Performance Optimization</span></div>
+      </div>
+    </section>
 
-          <div class="r-exp">
-            <div class="r-exp-top">
-              <strong>Freelance UI/UX Designer &amp; Frontend Builder</strong>
-              <span>Remote</span>
-            </div>
-            <div class="r-org">Independent &amp; Client Projects</div>
-            <ul>
-              <li>Designed and shipped custom multi-page e-commerce storefronts, fintech trading terminals, and productivity web apps.</li>
-              <li>Optimized DOM rendering, asset loading, and interactive micro-states for sub-50ms interaction responsiveness.</li>
-            </ul>
-          </div>
-        </section>
+    <section class="cv-section">
+      <h2>Professional Experience</h2>
 
-        <section class="r-section">
-          <h2>Portfolio &amp; Projects</h2>
-          <p class="r-summary">
-            Explore all live interactive multi-page web applications, UI/UX case studies, and production source code on my portfolio and GitHub:
-          </p>
-          <div style="margin-top:8px; display:flex; flex-direction:column; gap:4px; font-size:12.5px;">
-            <div><strong>Live Portfolio:</strong> <a href="https://godmode-hub.github.io/david-ui-portfolio/" target="_blank" rel="noopener noreferrer" style="color:var(--accent); font-weight:600; text-decoration:none;">godmode-hub.github.io/david-ui-portfolio</a></div>
-            <div><strong>GitHub Repositories:</strong> <a href="https://github.com/GodMode-hub" target="_blank" rel="noopener noreferrer" style="color:var(--accent); font-weight:600; text-decoration:none;">github.com/GodMode-hub</a></div>
-          </div>
-        </section>
+      <div class="exp-block">
+        <div class="exp-top">
+          <div class="exp-title">Frontend Developer &amp; Web Designer &mdash; <span class="exp-company">Praci Limited</span></div>
+          <span class="exp-date">May 2025 &ndash; Present</span>
+        </div>
+        <div class="exp-loc">London, UK (Remote)</div>
+        <ul class="cv-list">
+          <li>Architected and shipped responsive, multi-tenant worker management SaaS interfaces using <strong>React, JavaScript (ES6+), Tailwind CSS, HTML5, and CSS3</strong>, supporting end-to-end onboarding, scheduling, and live status tracking.</li>
+          <li>Engineered intuitive, validation-hardened client-side document upload workflows for worker identity and compliance portals with clear progress, retry, and error states.</li>
+          <li>Implemented role-based UI views (<strong>RBAC</strong>) and integrated <strong>RESTful API</strong> endpoints with defensive loading, empty, and authorization states.</li>
+          <li>Optimized frontend rendering, asset loading, and intrinsic <strong>CSS Grid &amp; Flexbox</strong> layouts across 360px mobile to 1440px+ desktop viewports.</li>
+        </ul>
       </div>
 
-      <aside>
-        <section class="r-section">
-          <h2>Education</h2>
-          <div class="r-exp">
-            <div class="r-exp-top"><strong>B.Eng. Computer Engineering</strong></div>
-            <div class="r-org">Ambrose Alli University &bull; 2019 — 2023</div>
-            <p style="font-size:12.5px; color:#4b5563;">Software engineering fundamentals, computer architecture, data structures, networking, and human-computer interaction.</p>
-          </div>
-        </section>
+      <div class="exp-block">
+        <div class="exp-top">
+          <div class="exp-title">Lead Frontend Developer &mdash; <span class="exp-company">Homadil Realtor</span></div>
+          <span class="exp-date">Sep 2024 &ndash; Apr 2025</span>
+        </div>
+        <div class="exp-loc">Abuja, Nigeria</div>
+        <ul class="cv-list">
+          <li>Led frontend architecture and UI/UX delivery within an Agile team of 5 engineers, enforcing component standards, code reviews, and sprint cadences.</li>
+          <li>Translated high-fidelity <strong>Figma</strong> designs into responsive real-estate search portals, interactive listing grids, and reusable React/Tailwind component libraries.</li>
+          <li>Improved frontend page speed and interaction responsiveness by streamlining DOM updates, lazy-loading media assets, and optimizing API consumption.</li>
+        </ul>
+      </div>
 
-        <section class="r-section">
-          <h2>Core Tech Stack</h2>
-          <div class="r-pills">
-            <span class="r-pill">React</span>
-            <span class="r-pill">JavaScript (ES6+)</span>
-            <span class="r-pill">Tailwind CSS</span>
-            <span class="r-pill">HTML5</span>
-            <span class="r-pill">CSS3</span>
-            <span class="r-pill">CSS Grid</span>
-            <span class="r-pill">CSS Flexbox</span>
-            <span class="r-pill">Figma UI/UX</span>
-            <span class="r-pill">DOM Manipulation</span>
-            <span class="r-pill">REST APIs</span>
-            <span class="r-pill">Git &amp; GitHub</span>
-            <span class="r-pill">Responsive Design</span>
-          </div>
-        </section>
+      <div class="exp-block">
+        <div class="exp-top">
+          <div class="exp-title">Frontend Software Engineer &mdash; <span class="exp-company">Torbita Limited</span></div>
+          <span class="exp-date">Jan 2024 &ndash; Sep 2024</span>
+        </div>
+        <div class="exp-loc">Abuja, Nigeria</div>
+        <ul class="cv-list">
+          <li>Modernized legacy web interfaces into modular, reusable <strong>React and Tailwind CSS</strong> component architectures, improving maintainability and cross-browser consistency.</li>
+          <li>Standardized frontend-to-REST API integration contracts and collaborated with product and backend teams to define UI scope and deliver features on schedule.</li>
+        </ul>
+      </div>
 
-        <section class="r-section">
-          <h2>Endorsements</h2>
-          <p style="font-size:12.5px; color:#374151; margin-bottom:8px;"><strong>Tunde Adeyemi</strong> (Product Lead, Parci Limited): <em>"Elevated every release with pixel-accurate React &amp; Figma execution."</em></p>
-          <p style="font-size:12.5px; color:#374151;"><strong>Amaka Nwosu</strong> (Creative Director, Studio Kora): <em>"Delivered a sleek, fast, interactive storefront ahead of schedule."</em></p>
-        </section>
-      </aside>
-    </div>
+      <div class="exp-block">
+        <div class="exp-top">
+          <div class="exp-title">Technical Instructor (Frontend &amp; Web Design) &mdash; <span class="exp-company">Aptech Computer Education</span></div>
+          <span class="exp-date">Apr 2023 &ndash; Jan 2024</span>
+        </div>
+        <div class="exp-loc">Abuja, Nigeria</div>
+        <ul class="cv-list">
+          <li>Instructed and mentored <strong>400+ students</strong> across <strong>HTML5, CSS3, JavaScript (ES6+), React, Responsive Web Design, Figma UI/UX, and Git/GitHub</strong>.</li>
+          <li>Delivered hands-on project labs covering CSS Grid &amp; Flexbox architectures, DOM manipulation, accessibility, and REST API frontend integration.</li>
+        </ul>
+      </div>
+
+      <div class="exp-block">
+        <div class="exp-top">
+          <div class="exp-title">Freelance UI/UX Designer &amp; Junior Frontend Developer &mdash; <span class="exp-company">Independent / Client Projects</span></div>
+          <span class="exp-date">2021 &ndash; 2023</span>
+        </div>
+        <div class="exp-loc">Nigeria</div>
+        <ul class="cv-list">
+          <li>Designed and built custom responsive websites, dashboards, and interactive web applications (<strong>React, JavaScript, HTML5, CSS3, Tailwind CSS, Figma</strong>) for clients and small businesses alongside completing a <strong>B.Eng. in Computer Engineering</strong>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PAGE 2 -->
+    <section class="cv-section page-break">
+      <h2>Education &amp; Specialized Training</h2>
+      <div class="exp-block">
+        <div class="exp-top">
+          <div class="exp-title">Ambrose Alli University</div>
+          <span class="exp-date">2019 &ndash; 2023</span>
+        </div>
+        <div class="exp-loc">B.Eng. in Computer Engineering &mdash; Software Engineering, Data Structures, Computer Architecture, Networking &amp; HCI</div>
+      </div>
+      <div class="exp-block" style="margin-bottom:0;">
+        <div class="exp-top">
+          <div class="exp-title">Aptech Education Center</div>
+          <span class="exp-date">Apr 2023 &ndash; Jan 2024</span>
+        </div>
+        <div class="exp-loc">Specialized Technical Training: <strong>Frontend Engineering, Responsive Web Design, JavaScript &amp; UI/UX Systems</strong></div>
+      </div>
+    </section>
+
+    <section class="cv-section">
+      <h2>Certifications</h2>
+      <div class="two-col-grid">
+        <div class="comp-item">
+          <strong>Web Development</strong>
+          <span>ALX Africa</span>
+        </div>
+        <div class="comp-item">
+          <strong>Frontend Engineering &amp; React</strong>
+          <span>Aptech Education</span>
+        </div>
+        <div class="comp-item">
+          <strong>UI/UX &amp; Responsive Web Design</strong>
+          <span>Aptech Education</span>
+        </div>
+        <div class="comp-item">
+          <strong>Mobile &amp; Cross-Platform UI Development</strong>
+          <span>Aptech Education</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="cv-section">
+      <h2>Languages</h2>
+      <p><strong>English:</strong> Fluent</p>
+    </section>
   </article>
 </body>
 </html>
