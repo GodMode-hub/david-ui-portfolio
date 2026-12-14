@@ -1,0 +1,24 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <rect width="640" height="360" fill="#f0fdfa"/>
+  <rect x="0" y="0" width="640" height="54" fill="#ffffff"/>
+  <rect x="24" y="13" width="28" height="28" rx="8" fill="#0d9488"/>
+  <text x="62" y="34" fill="#0f172a" font-family="sans-serif" font-weight="800" font-size="18">VERVE <tspan fill="#0d9488">CARE</tspan></text>
+  <rect x="24" y="76" width="184" height="76" rx="14" fill="#ffffff" stroke="#99f6e4"/>
+  <text x="42" y="126" fill="#0d9488" font-family="sans-serif" font-weight="800" font-size="22">68 bpm</text>
+  <rect x="224" y="76" width="184" height="76" rx="14" fill="#ffffff" stroke="#99f6e4"/>
+  <text x="242" y="126" fill="#0284c7" font-family="sans-serif" font-weight="800" font-size="22">118/76</text>
+  <rect x="424" y="76" width="192" height="76" rx="14" fill="#ffffff" stroke="#99f6e4"/>
+  <text x="442" y="126" fill="#0d9488" font-family="sans-serif" font-weight="800" font-size="18">Video Ready</text>
+  <rect x="24" y="172" width="288" height="162" rx="18" fill="#ffffff" stroke="#cbd5e1"/>
+  <rect x="44" y="192" width="44" height="44" rx="12" fill="#0d9488"/>
+  <text x="102" y="212" fill="#0f172a" font-family="sans-serif" font-weight="700" font-size="15">Dr. Zainab Musa</text>
+  <text x="102" y="232" fill="#0d9488" font-family="sans-serif" font-weight="600" font-size="12">Cardiology &#8226; 4.99</text>
+  <rect x="44" y="268" width="110" height="32" rx="9" fill="#0d9488"/>
+  <rect x="164" y="268" width="110" height="32" rx="9" fill="#ccfbf1"/>
+  <rect x="328" y="172" width="288" height="162" rx="18" fill="#ffffff" stroke="#cbd5e1"/>
+  <rect x="348" y="192" width="44" height="44" rx="12" fill="#0284c7"/>
+  <text x="406" y="212" fill="#0f172a" font-family="sans-serif" font-weight="700" font-size="15">Dr. Emeka Obi</text>
+  <text x="406" y="232" fill="#0284c7" font-family="sans-serif" font-weight="600" font-size="12">General Care &#8226; 4.96</text>
+  <rect x="348" y="268" width="110" height="32" rx="9" fill="#0d9488"/>
+  <rect x="468" y="268" width="110" height="32" rx="9" fill="#ccfbf1"/>
+</svg>

@@ -1,0 +1,25 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <rect width="640" height="360" fill="#f4f6fb"/>
+  <rect x="0" y="0" width="640" height="54" fill="#ffffff"/>
+  <rect x="24" y="13" width="28" height="28" rx="8" fill="#4f46e5"/>
+  <text x="62" y="33" fill="#0f172a" font-family="sans-serif" font-weight="800" font-size="16">KINETIX <tspan fill="#4f46e5" font-size="11">FREIGHT OS</tspan></text>
+  <rect x="494" y="13" width="120" height="28" rx="8" fill="#4f46e5"/>
+  <rect x="24" y="72" width="142" height="66" rx="14" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="40" y="114" fill="#4f46e5" font-family="sans-serif" font-weight="800" font-size="22">99.2%</text>
+  <rect x="180" y="72" width="142" height="66" rx="14" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="196" y="114" fill="#059669" font-family="sans-serif" font-weight="800" font-size="22">18 Hubs</text>
+  <rect x="336" y="72" width="278" height="262" rx="16" fill="#ffffff" stroke="#4f46e5" stroke-width="2"/>
+  <text x="358" y="110" fill="#4f46e5" font-family="monospace" font-weight="700" font-size="12">KX-8841 &#8226; AIR EXPRESS</text>
+  <text x="358" y="142" fill="#0f172a" font-family="sans-serif" font-weight="800" font-size="19">Lagos &#8594; London</text>
+  <rect x="358" y="168" width="234" height="10" rx="5" fill="#e2e8f0"/>
+  <rect x="358" y="168" width="174" height="10" rx="5" fill="#4f46e5"/>
+  <rect x="358" y="266" width="234" height="40" rx="10" fill="#4f46e5"/>
+  <rect x="24" y="156" width="298" height="82" rx="14" fill="#ffffff" stroke="#4f46e5"/>
+  <text x="42" y="190" fill="#0f172a" font-family="sans-serif" font-weight="700" font-size="14">Rotterdam &#8594; New York</text>
+  <rect x="42" y="208" width="260" height="8" rx="4" fill="#e2e8f0"/>
+  <rect x="42" y="208" width="130" height="8" rx="4" fill="#06b6d4"/>
+  <rect x="24" y="252" width="298" height="82" rx="14" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="42" y="286" fill="#0f172a" font-family="sans-serif" font-weight="700" font-size="14">Abuja &#8594; Frankfurt (Cold Chain)</text>
+  <rect x="42" y="304" width="260" height="8" rx="4" fill="#e2e8f0"/>
+  <rect x="42" y="304" width="224" height="8" rx="4" fill="#ea580c"/>
+</svg>

@@ -1,0 +1,19 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <defs>
+    <linearGradient id="n1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0ea5e9"/><stop offset="100%" stop-color="#0f766e"/></linearGradient>
+    <linearGradient id="n2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f97316"/><stop offset="100%" stop-color="#e1553c"/></linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="#fdf8f3"/>
+  <text x="26" y="38" fill="#1c1917" font-family="Georgia,serif" font-weight="700" font-size="22">NOMADIC <tspan fill="#e1553c" font-family="sans-serif" font-size="11">STAYS</tspan></text>
+  <text x="150" y="92" fill="#1c1917" font-family="Georgia,serif" font-weight="700" font-size="28">Stay Somewhere Unforgettable.</text>
+  <rect x="26" y="122" width="286" height="214" rx="20" fill="#ffffff" stroke="#e7dfd5"/>
+  <rect x="26" y="122" width="286" height="118" rx="18" fill="url(#n1)"/>
+  <text x="44" y="266" fill="#1c1917" font-family="Georgia,serif" font-weight="700" font-size="18">Caldera Cliff Villa</text>
+  <text x="44" y="288" fill="#0f766e" font-family="sans-serif" font-weight="700" font-size="13">Santorini &#8226; $340 / night</text>
+  <rect x="44" y="300" width="250" height="24" rx="8" fill="#e1553c"/>
+  <rect x="328" y="122" width="286" height="214" rx="20" fill="#ffffff" stroke="#e7dfd5"/>
+  <rect x="328" y="122" width="286" height="118" rx="18" fill="url(#n2)"/>
+  <text x="346" y="266" fill="#1c1917" font-family="Georgia,serif" font-weight="700" font-size="18">Arashiyama Pavilion</text>
+  <text x="346" y="288" fill="#0f766e" font-family="sans-serif" font-weight="700" font-size="13">Kyoto &#8226; $290 / night</text>
+  <rect x="346" y="300" width="250" height="24" rx="8" fill="#e1553c"/>
+</svg>

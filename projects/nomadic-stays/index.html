@@ -1,0 +1,131 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOMADIC HOMES â€” Verified Rentals, Short-Lets &amp; Direct Agent Chat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="nm-nav">
+    <div class="nm-nav-inner">
+      <a href="index.html" class="nm-brand">NOMADIC<span>HOMES</span></a>
+      <div class="nm-modes" role="tablist" aria-label="Listing type">
+        <button type="button" class="nm-mode active" onclick="setListingMode('Rent', this)">Rent</button>
+        <button type="button" class="nm-mode" onclick="setListingMode('Short-Let', this)">Short-Let</button>
+        <button type="button" class="nm-mode" onclick="setListingMode('Buy', this)">Buy</button>
+      </div>
+      <div class="nm-right">
+        <button type="button" class="nm-saved" id="savedToggle" onclick="toggleSavedOnly()">Saved: <strong id="savedCount">2</strong></button>
+        <button type="button" class="nm-list-btn" onclick="openListModal()">+ List Property</button>
+        <a href="../../index.html" onclick="if(window.opener&&!window.opener.closed){event.preventDefault();window.opener.focus();window.close();}" class="nm-back">&larr; Portfolio</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="nm-main">
+    <section class="nm-hero">
+      <span class="nm-kicker">DIRECT RENTER-TO-AGENT HOUSING MARKETPLACE</span>
+      <h1>Find Your Next Home. Chat With the Agent. <em>Book Directly</em>.</h1>
+      <p>Connecting verified landlords and leasing agents directly with rentersâ€”inspect transparent pricing, message the assigned agent live, agree on terms, and lock in your booking.</p>
+
+      <div class="nm-search-bar">
+        <input type="search" id="nmSearch" placeholder="Search city, district, or amenity (e.g. Abuja, Lagos, London, Pool, Starlink)..." oninput="renderStays()" />
+        <select id="nmCat" onchange="renderStays()" aria-label="Category">
+          <option value="All">All Home Types</option>
+          <option value="Villas">Villas &amp; Houses</option>
+          <option value="City Lofts">Apartments &amp; Lofts</option>
+          <option value="Beachfront">Waterfront</option>
+          <option value="Mountain">Retreats</option>
+        </select>
+        <select id="nmDuration" onchange="renderStays()" aria-label="Duration">
+          <option value="1">1 Month / Short Stay</option>
+          <option value="6">6 Months Lease</option>
+          <option value="12" selected>12 Months Lease</option>
+        </select>
+        <select id="nmSort" onchange="renderStays()" aria-label="Sort by">
+          <option value="rec">Sort: Featured</option>
+          <option value="low">Price: Low to High</option>
+          <option value="high">Price: High to Low</option>
+          <option value="rating">Top Rated</option>
+        </select>
+      </div>
+
+      <div class="nm-trust">
+        <span>&#10003; Verified Property Agents</span>
+        <span>&#10003; Direct Live Chat Before Booking</span>
+        <span>&#10003; Escrow Rent Protection</span>
+        <span id="staysCount" style="margin-left:auto; font-weight:700; color:#1c1917;">Showing 12 homes</span>
+      </div>
+    </section>
+
+    <section class="nm-grid" id="staysGrid"></section>
+  </main>
+
+  <!-- INSPECT, AGREE PRICE & BOOK MODAL -->
+  <div class="nm-modal-bg" id="bookModal" onclick="if(event.target===this) closeBook()">
+    <div class="nm-modal">
+      <span class="nm-kicker">PRICE AGREEMENT &amp; BOOKING</span>
+      <h2 id="bookTitle" style="font-family:'Cormorant Garamond',serif; font-size:1.75rem; margin-top:4px;">Book Property</h2>
+      <p id="bookLocation" style="font-size:13px; color:#78716c; margin-bottom:10px;"></p>
+      <div id="bookAgentRow" style="display:flex; justify-content:space-between; align-items:center; background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:10px 12px; margin-bottom:12px; font-size:12.5px;"></div>
+      <div id="bookBreakdown" style="background:#fdf8f3; border:1px solid #e7dfd5; border-radius:12px; padding:12px 14px; font-size:13px; margin-bottom:12px; display:flex; flex-direction:column; gap:6px;"></div>
+      <form onsubmit="confirmBook(event)" class="nm-form">
+        <input type="text" required placeholder="Your full name" />
+        <input type="email" required placeholder="Your email address" />
+        <input type="tel" required placeholder="Phone / WhatsApp number" />
+        <label style="display:flex; align-items:flex-start; gap:8px; font-size:12.5px; color:#44403c; cursor:pointer;">
+          <input type="checkbox" required style="margin-top:3px; accent-color:#0f766e;" />
+          <span>I agree to the stated rental price, refundable inspection deposit, and verified agent dispatch terms.</span>
+        </label>
+        <button type="submit" class="nm-btn">Agree Price &amp; Confirm Booking</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- LIVE AGENT CHAT DRAWER -->
+  <aside class="nm-chat-drawer" id="chatDrawer" aria-label="Agent Chat">
+    <div class="nm-chat-head">
+      <div>
+        <strong id="chatAgentName">Verified Leasing Agent</strong>
+        <span id="chatPropName">Online &bull; Replies in &lt;2 mins</span>
+      </div>
+      <button type="button" class="nm-chat-close" onclick="closeChat()">&times;</button>
+    </div>
+    <div class="nm-chat-body" id="chatMessages"></div>
+    <div class="nm-chat-quick">
+      <button type="button" onclick="sendQuickMsg('Is this house still available for immediate move-in?')">Still available?</button>
+      <button type="button" onclick="sendQuickMsg('Can we schedule a physical inspection this week?')">Schedule inspection</button>
+      <button type="button" onclick="sendQuickMsg('Is the stated price slightly negotiable?')">Negotiate price</button>
+    </div>
+    <form class="nm-chat-form" onsubmit="sendChat(event)">
+      <input type="text" id="chatInput" placeholder="Message the housing agent..." required />
+      <button type="submit">Send</button>
+    </form>
+    <div style="padding:10px 14px; border-top:1px solid #e7dfd5; background:#fdf8f3;">
+      <button type="button" class="nm-btn" style="padding:9px;" onclick="bookFromChat()">Agree on Price &amp; Book This House &rarr;</button>
+    </div>
+  </aside>
+
+  <!-- LIST A PROPERTY MODAL (LANDLORD / AGENT) -->
+  <div class="nm-modal-bg" id="listModal" onclick="if(event.target===this) closeListModal()">
+    <div class="nm-modal">
+      <span class="nm-kicker">FOR LANDLORDS &amp; AGENTS</span>
+      <h2 style="font-family:'Cormorant Garamond',serif; font-size:1.7rem; margin:4px 0 12px;">List Your Property Live</h2>
+      <form onsubmit="submitListing(event)" class="nm-form">
+        <input type="text" id="lName" required placeholder="Property title (e.g. Wuse II Executive 3-Bed)" />
+        <input type="text" id="lLoc" required placeholder="City & District (e.g. Abuja, Nigeria)" />
+        <input type="number" id="lPrice" required min="100" placeholder="Monthly rent in USD (e.g. 1200)" />
+        <input type="text" id="lAgent" required placeholder="Agent / Landlord name" />
+        <button type="submit" class="nm-btn" style="background:#0f766e;">Publish to Marketplace</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="nm-toast" id="nmToast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

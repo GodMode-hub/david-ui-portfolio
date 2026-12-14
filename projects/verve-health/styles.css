@@ -1,0 +1,89 @@
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --ink: #0f172a;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --teal: #0d9488;
+  --teal-dark: #0f766e;
+  --sky: #0284c7;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--ink); font-family: 'Inter', -apple-system, sans-serif; line-height: 1.55; min-height: 100vh; }
+button { cursor: pointer; border: none; background: none; font: inherit; color: inherit; }
+a { color: inherit; text-decoration: none; }
+
+.vv-nav { position: sticky; top: 0; z-index: 30; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+.vv-nav-inner { max-width: 1220px; margin: 0 auto; padding: 13px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
+.vv-brand { display: flex; align-items: center; gap: 8px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.25rem; }
+.vv-plus { width: 30px; height: 30px; border-radius: 9px; background: var(--teal); color: #fff; display: grid; place-items: center; font-size: 20px; }
+.vv-brand span:last-child { color: var(--teal); }
+.vv-links { display: flex; flex-wrap: wrap; gap: 18px; font-size: 13.5px; font-weight: 600; color: var(--muted); }
+.vv-links a:hover { color: var(--teal); }
+.vv-back { font-size: 13px; font-weight: 700; color: var(--teal-dark); background: #ccfbf1; padding: 7px 14px; border-radius: 999px; }
+
+.vv-hero-wrap { background: linear-gradient(135deg, #f0fdfa 0%, #e0f2fe 100%); border-bottom: 1px solid #cbd5e1; padding: 42px 20px 36px; }
+.vv-hero { max-width: 1220px; margin: 0 auto; }
+.vv-kicker { font-size: 11px; font-weight: 800; letter-spacing: 0.14em; color: var(--teal-dark); display: inline-block; }
+.vv-hero h1 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.08; max-width: 760px; margin: 8px 0 12px; }
+.vv-hero p { color: #334155; font-size: 15px; max-width: 680px; margin-bottom: 22px; }
+
+.vv-search-dock { display: grid; grid-template-columns: 1fr; gap: 10px; background: #fff; padding: 10px; border-radius: 16px; border: 1px solid #cbd5e1; box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08); }
+@media (min-width: 820px) { .vv-search-dock { grid-template-columns: 1.8fr 1fr 0.8fr; } }
+.vv-search-dock input, .vv-search-dock select { border: 1px solid var(--border); border-radius: 11px; padding: 12px 14px; font: inherit; font-size: 14px; color: var(--ink); outline: none; background: #f8fafc; }
+.vv-search-dock input:focus, .vv-search-dock select:focus { border-color: var(--teal); background: #fff; }
+
+.vv-trust-bar { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 20px; font-size: 13px; color: #334155; }
+.vv-trust-bar strong { color: var(--teal-dark); }
+
+.vv-main { max-width: 1220px; margin: 0 auto; padding: 30px 20px 64px; }
+.vv-booked-panel { background: #fff; border: 1.5px solid var(--teal); border-radius: 18px; padding: 20px; margin-bottom: 28px; }
+.vv-booked-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+
+.vv-dir-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 10px; margin-bottom: 14px; }
+.vv-dir-head h2, .vv-section-box h2, .vv-ins-strip h2 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.55rem; margin-top: 4px; }
+
+.vv-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.vv-chip { padding: 7px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 600; background: #fff; border: 1px solid #cbd5e1; color: var(--muted); }
+.vv-chip.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+
+.vv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; }
+.vv-card { background: #fff; border: 1px solid var(--border); border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.04); }
+.vv-doc-top { display: flex; align-items: flex-start; gap: 13px; }
+.vv-avatar { width: 52px; height: 52px; border-radius: 15px; background: linear-gradient(135deg, var(--teal), var(--sky)); color: #fff; font-weight: 800; display: grid; place-items: center; flex-shrink: 0; font-size: 16px; }
+.vv-doc-top strong { display: block; font-size: 16px; }
+.vv-doc-spec { font-size: 12.5px; color: var(--teal-dark); font-weight: 700; }
+.vv-doc-hosp { font-size: 12px; color: var(--muted); }
+.vv-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+.vv-badge { font-size: 11px; background: #f1f5f9; border: 1px solid #e2e8f0; color: #334155; padding: 3px 8px; border-radius: 999px; font-weight: 600; }
+.vv-slots { display: flex; flex-wrap: wrap; gap: 7px; }
+.vv-slot { padding: 7px 12px; border-radius: 9px; font-size: 12px; font-weight: 700; background: #f0fdfa; border: 1px solid #99f6e4; color: var(--teal-dark); transition: 0.18s; }
+.vv-slot:hover { background: var(--teal); color: #fff; }
+
+.vv-section-box { margin-top: 44px; background: #fff; border: 1px solid var(--border); border-radius: 22px; padding: 28px; }
+.vv-steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin-top: 18px; }
+.vv-step { background: #f8fafc; border: 1px solid var(--border); border-radius: 16px; padding: 18px; }
+.vv-step span { font-size: 12px; font-weight: 800; color: var(--teal); }
+.vv-step h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15.5px; margin: 6px 0; }
+.vv-step p { font-size: 13px; color: var(--muted); }
+
+.vv-ins-strip { margin-top: 32px; background: #0f172a; color: #fff; border-radius: 22px; padding: 26px 28px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px; }
+.vv-ins-strip .vv-kicker { color: #5eead4; }
+.vv-ins-logos { display: flex; flex-wrap: wrap; gap: 10px; }
+.vv-ins-logos span { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.15); padding: 8px 14px; border-radius: 10px; font-size: 12.5px; font-weight: 600; }
+
+.vv-footer { max-width: 1220px; margin: 0 auto; padding: 20px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--muted); }
+.vv-footer a { color: var(--teal-dark); font-weight: 600; }
+
+.vv-modal-bg { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.72); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
+.vv-modal-bg.open { display: flex; }
+.vv-modal { width: 100%; max-width: 430px; background: #fff; border-radius: 20px; padding: 24px; }
+.vv-form { display: flex; flex-direction: column; gap: 11px; }
+.vv-form label { display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; font-weight: 600; color: #475569; }
+.vv-form input, .vv-form select { border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px 12px; font: inherit; font-size: 14px; }
+.vv-btn-primary { width: 100%; background: var(--teal); color: #fff; font-weight: 700; font-size: 14px; padding: 11px; border-radius: 11px; }
+
+.vv-toast { position: fixed; bottom: 20px; right: 20px; background: var(--teal-dark); color: #fff; font-weight: 700; font-size: 13px; padding: 11px 16px; border-radius: 10px; display: none; z-index: 60; }
+.vv-toast.show { display: block; }

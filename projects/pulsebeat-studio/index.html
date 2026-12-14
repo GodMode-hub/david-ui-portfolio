@@ -1,0 +1,121 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PULSEBEAT â€” Music &amp; Podcast Streaming Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="pb-shell">
+    <!-- LEFT SIDEBAR -->
+    <aside class="pb-sidebar" aria-label="Library Navigation">
+      <a href="index.html" class="pb-brand">PULSE<span>BEAT</span></a>
+      <nav class="pb-side-nav">
+        <button type="button" class="pb-side-btn active" data-view="discover" onclick="setView('discover', this)">Discover &amp; Browse</button>
+        <button type="button" class="pb-side-btn" data-view="liked" onclick="setView('liked', this)">Liked Tracks (<span id="likedCount">3</span>)</button>
+        <button type="button" class="pb-side-btn" data-view="podcasts" onclick="setView('podcasts', this)">Tech Podcasts</button>
+      </nav>
+
+      <div class="pb-playlists">
+        <div class="pb-kicker">CURATED PLAYLISTS</div>
+        <button type="button" class="pb-pl-btn" onclick="filterPlaylist('Afrobeats')">&#9835; Afro-Fusion Nights</button>
+        <button type="button" class="pb-pl-btn" onclick="filterPlaylist('Focus')">&#9835; Deep Code Flow</button>
+        <button type="button" class="pb-pl-btn" onclick="filterPlaylist('Electronic')">&#9835; Neon Synthwave</button>
+        <button type="button" class="pb-pl-btn" onclick="filterPlaylist('Podcast')">&#9835; Frontend Talks</button>
+      </div>
+
+      <a href="../../index.html" onclick="if(window.opener&&!window.opener.closed){event.preventDefault();window.opener.focus();window.close();}" class="pb-back-link" style="display:none;">&larr; Back to Portfolio</a>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="pb-main">
+      <header class="pb-topbar">
+        <input type="search" id="pbSearch" class="pb-search" placeholder="Search songs, artists, albums, or podcasts..." oninput="renderAll()" />
+        <div class="pb-genres">
+          <button type="button" class="pb-pill active" onclick="filterGenre('All', this)">All (12)</button>
+          <button type="button" class="pb-pill" onclick="filterGenre('Afrobeats', this)">Afrobeats</button>
+          <button type="button" class="pb-pill" onclick="filterGenre('Focus', this)">Deep Focus</button>
+          <button type="button" class="pb-pill" onclick="filterGenre('Electronic', this)">Electronic</button>
+          <button type="button" class="pb-pill" onclick="filterGenre('Podcast', this)">Podcasts</button>
+          <a href="../../index.html" onclick="if(window.opener&&!window.opener.closed){event.preventDefault();window.opener.focus();window.close();}" class="pb-top-back">&larr; Portfolio</a>
+        </div>
+      </header>
+
+      <!-- FEATURED BANNER -->
+      <section class="pb-banner" id="featuredBanner">
+        <div>
+          <span class="pb-kicker">FEATURED STUDIO RELEASE &bull; SPATIAL AUDIO</span>
+          <h1>Lagos Midnight Sessions (Deluxe)</h1>
+          <p>Stream 12 curated Afro-fusion, deep-focus coding instrumentals, electronic mixes, and frontend engineering podcasts with real-time Web Audio synth playback and custom queueing.</p>
+          <div class="pb-banner-actions">
+            <button type="button" class="pb-btn-lime" onclick="selectTrack(0)">&#9654; Play Featured</button>
+            <button type="button" class="pb-btn-ghost" onclick="shufflePlay()">&#8645; Shuffle Mix</button>
+          </div>
+        </div>
+        <div class="pb-eq-box">
+          <div class="pb-eq" id="eqBars"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <small id="eqLabel">READY TO STREAM</small>
+        </div>
+      </section>
+
+      <!-- TRACKS & QUEUE -->
+      <section class="pb-content-grid">
+        <div>
+          <div class="pb-sec-head">
+            <h2 id="sectionHeading">Trending Tracks &amp; Episodes</h2>
+            <span id="resultCount" class="pb-muted">12 tracks</span>
+          </div>
+          <div class="pb-grid" id="trackGrid"></div>
+        </div>
+
+        <aside class="pb-queue-panel">
+          <div class="pb-sec-head">
+            <h2>Up Next Queue</h2>
+            <button type="button" class="pb-clear" onclick="resetQueue()">Reset</button>
+          </div>
+          <div class="pb-queue" id="queueList"></div>
+        </aside>
+      </section>
+    </main>
+  </div>
+
+  <!-- STICKY AUDIO PLAYER -->
+  <footer class="pb-player">
+    <div class="pb-player-inner">
+      <div class="pb-now">
+        <div class="pb-art-mini" id="nowArt"></div>
+        <div>
+          <strong id="nowTitle">Lagos Midnight Groove</strong>
+          <span id="nowArtist">Kora Collective &bull; Afrobeats</span>
+        </div>
+        <button type="button" class="pb-like-now" id="likeNowBtn" onclick="toggleLikeCurrent()" aria-label="Like current track">&#9829;</button>
+      </div>
+      <div class="pb-center">
+        <div class="pb-controls">
+          <button type="button" class="pb-ctrl" id="shufBtn" onclick="toggleShuffle()" title="Shuffle">&#8645;</button>
+          <button type="button" class="pb-ctrl" onclick="stepTrack(-1)" title="Previous">&#9664;&#9664;</button>
+          <button type="button" class="pb-play" id="playBtn" onclick="togglePlay()">&#9654;</button>
+          <button type="button" class="pb-ctrl" onclick="stepTrack(1)" title="Next">&#9654;&#9654;</button>
+          <button type="button" class="pb-ctrl" id="repBtn" onclick="toggleRepeat()" title="Repeat">&#8635;</button>
+        </div>
+        <div class="pb-scrubber">
+          <span id="curTime">0:00</span>
+          <input type="range" id="seekBar" min="0" max="100" value="0" oninput="seekTo(this.value)" />
+          <span id="totTime">3:42</span>
+        </div>
+      </div>
+      <div class="pb-vol">
+        <span>Vol</span>
+        <input type="range" id="volBar" min="0" max="100" value="40" oninput="setVolume(this.value)" />
+      </div>
+    </div>
+  </footer>
+
+  <div class="pb-toast" id="pbToast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

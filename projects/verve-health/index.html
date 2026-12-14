@@ -1,0 +1,166 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VERVE CARE â€” Book Verified Doctors &amp; Video Consultations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="vv-nav">
+    <div class="vv-nav-inner">
+      <a href="index.html" class="vv-brand"><span class="vv-plus">+</span>VERVE<span>CARE</span></a>
+      <nav class="vv-links" aria-label="Primary">
+        <a href="#directory">Find a Doctor</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#insurance">Insurance</a>
+        <a href="#my-visits">My Visits (<span id="navVisitCount">0</span>)</a>
+      </nav>
+      <div class="vv-nav-right">
+        <a href="../../index.html" onclick="if(window.opener&&!window.opener.closed){event.preventDefault();window.opener.focus();window.close();}" class="vv-back">&larr; Portfolio</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="vv-hero-wrap">
+    <div class="vv-hero">
+      <div class="vv-kicker">TRUSTED DIGITAL CLINIC &bull; SAME-DAY CARE</div>
+      <h1>Book Local &amp; Online Doctors Who Take Your Insurance.</h1>
+      <p>Search board-certified physicians by condition, specialty, or HMO plan. Compare real patient reviews, transparent consultation fees, and verified same-day video or clinic slots.</p>
+
+      <!-- ZOCDOC-STYLE UNIFIED SEARCH BAR -->
+      <div class="vv-search-dock">
+        <input type="search" id="docSearch" placeholder="Condition, doctor, or specialty (e.g. heart, skin, anxiety, child)..." oninput="renderDoctors()" />
+        <select id="insFilter" onchange="renderDoctors()" aria-label="Insurance plan">
+          <option value="All">All Insurance / Self-Pay</option>
+          <option value="AXA Mansard">AXA Mansard HMO</option>
+          <option value="Hygeia HMO">Hygeia HMO</option>
+          <option value="Reliance HMO">Reliance HMO</option>
+          <option value="Bupa Global">Bupa Global</option>
+        </select>
+        <select id="modeFilter" onchange="renderDoctors()" aria-label="Visit mode">
+          <option value="All">Video &amp; In-Clinic</option>
+          <option value="Video">Video Visit</option>
+          <option value="In-Clinic">In-Clinic</option>
+        </select>
+      </div>
+
+      <div class="vv-trust-bar">
+        <span><strong>4.95&#9733;</strong> Verified Patient Rating</span>
+        <span><strong>15 min</strong> Avg. Video Wait Time</span>
+        <span><strong>120+</strong> Licensed MDs &amp; Specialists</span>
+        <span><strong>Encrypted</strong> Clinical Records</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="vv-main">
+    <!-- MY BOOKED VISITS -->
+    <section id="my-visits" class="vv-booked-panel" style="display:none;">
+      <div class="vv-sec-head">
+        <div>
+          <span class="vv-kicker">PATIENT PORTAL</span>
+          <h2>Your Upcoming Appointments</h2>
+        </div>
+      </div>
+      <div id="bookedList" class="vv-booked-list"></div>
+    </section>
+
+    <!-- SPECIALTY FILTER & DOCTOR DIRECTORY -->
+    <section id="directory">
+      <div class="vv-dir-head">
+        <div>
+          <span class="vv-kicker">VERIFIED SPECIALISTS</span>
+          <h2>Available Doctors &amp; Real-Time Slots</h2>
+        </div>
+        <span id="docCount" style="font-size:13px; color:#64748b; font-weight:600;">Showing 9 doctors</span>
+      </div>
+
+      <div class="vv-chips" style="margin-bottom:20px;">
+        <button type="button" class="vv-chip active" onclick="setSpec('All', this)">All Specialties (9)</button>
+        <button type="button" class="vv-chip" onclick="setSpec('Cardiology', this)">Cardiology</button>
+        <button type="button" class="vv-chip" onclick="setSpec('Dermatology', this)">Dermatology</button>
+        <button type="button" class="vv-chip" onclick="setSpec('Mental Health', this)">Mental Health</button>
+        <button type="button" class="vv-chip" onclick="setSpec('Pediatrics', this)">Pediatrics</button>
+        <button type="button" class="vv-chip" onclick="setSpec('General Care', this)">General Care</button>
+      </div>
+
+      <div class="vv-grid" id="doctorGrid"></div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="how-it-works" class="vv-section-box">
+      <span class="vv-kicker">HOW VERVE CARE WORKS</span>
+      <h2>From Symptoms to Prescription in 3 Simple Steps</h2>
+      <div class="vv-steps-grid">
+        <article class="vv-step"><span>01</span><h3>Filter by Specialty &amp; HMO</h3><p>Search by symptom or doctor name and verify whether your insurance plan is accepted before booking.</p></article>
+        <article class="vv-step"><span>02</span><h3>Pick a Real-Time Slot</h3><p>Reserve a same-day HD video visit or in-clinic appointment with upfront consultation pricing.</p></article>
+        <article class="vv-step"><span>03</span><h3>Consult &amp; Receive Care Plan</h3><p>Join your encrypted video room directly in the browser and get digital prescriptions sent to your pharmacy.</p></article>
+      </div>
+    </section>
+
+    <!-- ACCEPTED INSURANCE -->
+    <section id="insurance" class="vv-ins-strip">
+      <div>
+        <span class="vv-kicker">ACCEPTED INSURANCE &amp; HMO NETWORKS</span>
+        <h2>Covered by Leading Health Plans</h2>
+      </div>
+      <div class="vv-ins-logos">
+        <span>AXA Mansard</span>
+        <span>Hygeia HMO</span>
+        <span>Reliance HMO</span>
+        <span>Bupa Global</span>
+        <span>Leadway Health</span>
+        <span>Self-Pay Transparent</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="vv-footer">
+    <span>&copy; 2026 Verve Care Digital Health &bull; Encrypted Patient Portal</span>
+    <a href="../../index.html" onclick="if(window.opener&&!window.opener.closed){event.preventDefault();window.opener.focus();window.close();}">&larr; Back to David Odemilin Portfolio</a>
+  </footer>
+
+  <!-- BOOKING CONFIRMATION MODAL -->
+  <div class="vv-modal-bg" id="bookModal" onclick="if(event.target===this) closeBookModal()">
+    <div class="vv-modal">
+      <span class="vv-kicker">CONFIRM CLINICAL APPOINTMENT</span>
+      <h2 id="bmDoctor" style="margin:4px 0;">Dr. Name</h2>
+      <p id="bmMeta" style="font-size:13px; color:#64748b; margin-bottom:14px;"></p>
+      <form onsubmit="confirmAppointment(event)" class="vv-form">
+        <label>Patient Full Name<input type="text" id="pName" required placeholder="e.g. David Odemilin" /></label>
+        <label>Reason for Visit<input type="text" id="pReason" required placeholder="e.g. Routine checkup, skin consultation, blood pressure..." /></label>
+        <label>Payment / HMO Plan
+          <select id="pIns">
+            <option>Self-Pay (Upfront Fee)</option>
+            <option>AXA Mansard HMO</option>
+            <option>Hygeia HMO</option>
+            <option>Reliance HMO</option>
+            <option>Bupa Global</option>
+          </select>
+        </label>
+        <button type="submit" class="vv-btn-primary">Confirm Appointment</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- VIDEO CONSULTATION ROOM MODAL -->
+  <div class="vv-modal-bg" id="videoModal" onclick="if(event.target===this) closeVideoRoom()">
+    <div class="vv-modal" style="background:#0f172a; color:#fff; max-width:460px;">
+      <span class="vv-kicker" style="color:#5eead4;">ENCRYPTED HD TELEHEALTH ROOM</span>
+      <h2 id="vrTitle" style="margin:6px 0;">Connecting...</h2>
+      <div style="background:#1e293b; border-radius:14px; padding:36px 20px; text-align:center; margin:14px 0;">
+        <div style="width:62px; height:62px; border-radius:50%; background:#0d9488; margin:0 auto 12px; display:grid; place-items:center; font-size:24px; font-weight:800;">MD</div>
+        <p style="font-size:13.5px; color:#cbd5e1;">Your camera &amp; audio are ready. Your physician will join within 2 minutes.</p>
+      </div>
+      <button type="button" class="vv-btn-primary" style="background:#dc2626;" onclick="closeVideoRoom()">Leave Waiting Room</button>
+    </div>
+  </div>
+
+  <div class="vv-toast" id="vvToast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

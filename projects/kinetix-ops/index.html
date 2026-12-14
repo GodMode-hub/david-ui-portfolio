@@ -1,0 +1,102 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KINETIX â€” Global Logistics &amp; Fleet Dispatch Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="kx-nav">
+    <div class="kx-nav-inner">
+      <a href="index.html" class="kx-brand"><span class="kx-logo">K</span>KINETIX<span>FREIGHT OS</span></a>
+      <div class="kx-nav-actions">
+        <span class="kx-live"><i class="kx-pulse"></i> 10 Active Corridors</span>
+        <button type="button" class="kx-back" onclick="exportCSV()">Export CSV</button>
+        <button type="button" class="kx-btn-primary" onclick="openDispatch()">+ New Dispatch</button>
+        <a href="../../index.html" onclick="if(window.opener&&!window.opener.closed){event.preventDefault();window.opener.focus();window.close();}" class="kx-back">&larr; Portfolio</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="kx-main">
+    <!-- FLEXPORT-STYLE INSTANT FREIGHT QUOTE BAR -->
+    <section class="kx-quote-bar">
+      <div>
+        <span class="kx-kicker" style="color:#a5b4fc;">INSTANT FREIGHT QUOTE &amp; TRANSIT ESTIMATOR</span>
+        <h2 style="font-family:'Plus Jakarta Sans',sans-serif; font-size:1.35rem; margin-top:3px;">Estimate Global Air, Ocean &amp; Cold-Chain Rates</h2>
+      </div>
+      <div class="kx-quote-controls">
+        <select id="qLane" onchange="calcQuote()">
+          <option value="1.0">Lagos &rarr; London</option>
+          <option value="1.25">Rotterdam &rarr; New York</option>
+          <option value="1.15">Abuja &rarr; Frankfurt</option>
+          <option value="1.4">Shenzhen &rarr; Los Angeles</option>
+        </select>
+        <select id="qMode" onchange="calcQuote()">
+          <option value="4.8">Air Express (2â€“3 days)</option>
+          <option value="1.6">Ocean Container (14â€“18 days)</option>
+          <option value="6.2">Cold Chain Priority (1â€“2 days)</option>
+        </select>
+        <input type="number" id="qWeight" value="500" min="50" step="50" oninput="calcQuote()" aria-label="Weight in kg" />
+        <div class="kx-quote-out"><span>Est. Rate</span><strong id="qResult">$2,400</strong></div>
+      </div>
+    </section>
+
+    <section class="kx-kpis">
+      <article class="kx-kpi"><span>Active Shipments</span><strong id="kTotal">4</strong><small class="kx-up">99.2% On-Time SLA</small></article>
+      <article class="kx-kpi"><span>In Transit</span><strong id="kTransit">2</strong><small>Air &amp; Ocean Freight</small></article>
+      <article class="kx-kpi"><span>Customs Cleared</span><strong id="kCleared">1</strong><small class="kx-up">Zero holds</small></article>
+      <article class="kx-kpi"><span>Fleet Utilization</span><strong>94.6%</strong><small style="color:#ea580c;">Peak Q4 Volume</small></article>
+    </section>
+
+    <section class="kx-grid">
+      <article class="kx-panel">
+        <div class="kx-head">
+          <div>
+            <span class="kx-kicker">LIVE GLOBAL MANIFEST</span>
+            <h1>Active Freight Corridors</h1>
+          </div>
+          <div class="kx-filters">
+            <input type="search" id="kxSearch" class="kx-input" placeholder="Search ID, city, carrier..." oninput="renderShipments()" />
+            <select id="kxStatus" class="kx-input" onchange="renderShipments()">
+              <option value="All">All Statuses</option>
+              <option value="In Transit">In Transit</option>
+              <option value="Customs">Customs</option>
+              <option value="Delivered">Delivered</option>
+            </select>
+          </div>
+        </div>
+        <div class="kx-list" id="shipmentList"></div>
+      </article>
+
+      <aside class="kx-panel kx-detail" id="detailPane"></aside>
+    </section>
+  </main>
+
+  <div class="kx-modal-bg" id="dispatchModal" onclick="if(event.target===this) closeDispatch()">
+    <div class="kx-modal">
+      <h2>Create Freight Dispatch</h2>
+      <form onsubmit="createDispatch(event)" class="kx-form">
+        <label>Origin Hub<input type="text" id="dOrigin" class="kx-input" required placeholder="e.g. Lagos (LOS)" /></label>
+        <label>Destination Hub<input type="text" id="dDest" class="kx-input" required placeholder="e.g. London (LHR)" /></label>
+        <label>Cargo Type<input type="text" id="dCargo" class="kx-input" required placeholder="e.g. Medical Electronics" /></label>
+        <label>Mode
+          <select id="dMode" class="kx-input">
+            <option>Air Express</option>
+            <option>Ocean Container</option>
+            <option>Cold Chain Road</option>
+          </select>
+        </label>
+        <button type="submit" class="kx-btn-primary">Launch Shipment</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="kx-toast" id="kxToast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
