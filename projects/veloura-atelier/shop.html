@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shop Drop 04 — VELOURA Atelier</title>
+  <title>Shop Drop 04 â€” VELOURA Atelier</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
@@ -23,7 +23,7 @@
         <a href="atelier.html" class="v-nav-btn">Atelier</a>
         <a href="checkout.html" class="v-nav-btn">Checkout</a>
         <a href="auth.html" class="v-nav-btn" id="navAuthLink">Sign In</a>
-        <a href="../../index.html" class="v-nav-btn">&larr; Portfolio</a>
+        <a href="../../index.html" onclick="if(window.opener&&!window.opener.closed){event.preventDefault();window.opener.focus();window.close();}" class="v-nav-btn">&larr; Portfolio</a>
       </nav>
       <div class="v-header-actions">
         <button type="button" class="v-bag-btn" onclick="toggleBag(true)">

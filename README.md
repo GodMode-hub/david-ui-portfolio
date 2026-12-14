@@ -2,11 +2,13 @@
 
 A modern, responsive Frontend Developer & Web Designer portfolio for **David Odemilin (`@GodMode-hub`)**, engineered with 2026 UI/UX aesthetics, obsidian-and-gold visual hierarchy, and interactive case studies.
 
+**Live Portfolio:** [https://david-ui-portfolio.vercel.app/](https://david-ui-portfolio.vercel.app/)
+
 ## Highlights
 - **Recruiter Quick-Scan Sidebar & Hero**: Features role positioning, *Open to Remote Opportunities* status, and direct clickable links for GitHub, Discord, and Email.
-- **About & Frontend Tech Stack Matrix**: Highlights 2 years of experience including **Parci Limited**, B.Eng. in Computer Engineering, client/team endorsements, and core frontend stack.
-- **Interactive Resume**: Experience timeline, education, technical proficiency meters, and one-click **Print / Save PDF** export.
-- **Portfolio Case Studies**: Category-filtered showcase cards linking directly to the standalone **VELOURA**, **VINCE TRADE**, and **SOLACE** interactive web applications and their GitHub repositories.
+- **About & Frontend Tech Stack Matrix**: Highlights 3+ years of experience including **Praci Limited**, B.Eng. in Computer Engineering, interactive impact cards, and core frontend stack.
+- **Interactive Resume**: 2-page ATS-friendly CV with one-click **Print / Save PDF** export.
+- **Portfolio Case Studies**: Category-filtered showcase linking to 7 live interactive web applications (**KINETIX**, **NOMADIC**, **PULSEBEAT**, **VERVE**, **VELOURA**, **VINCE TRADE**, and **SOLACE**).
 - **Design & Code Notes**: Full-length technical articles with a live scroll reading-progress bar and article navigation.
 - **Direct Contact & Hiring CTA**: Validated inquiry form plus instant email, Discord, and GitHub actions.
 

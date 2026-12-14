@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Trader Access — VINCE TRADE</title>
+  <title>Trader Access â€” VINCE TRADE</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -18,7 +18,7 @@
         <a href="markets.html" class="vt-nav-btn">Markets</a>
         <a href="portfolio.html" class="vt-nav-btn">Portfolio</a>
         <a href="auth.html" class="vt-nav-btn active">Trader Login</a>
-        <a href="../../index.html" class="vt-nav-btn">&larr; Portfolio</a>
+        <a href="../../index.html" onclick="if(window.opener&&!window.opener.closed){event.preventDefault();window.opener.focus();window.close();}" class="vt-nav-btn">&larr; Portfolio</a>
       </nav>
       <div class="vt-status">
         <div class="vt-bal-pill">USDT: <strong id="headerBalance">$14,250.00</strong></div>
@@ -52,7 +52,7 @@
         </div>
         <div style="margin-bottom:16px;">
           <label class="vt-label" for="vtPass">Passkey / Password</label>
-          <input id="vtPass" class="vt-input" type="password" placeholder="••••••••" minlength="6" required />
+          <input id="vtPass" class="vt-input" type="password" placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" minlength="6" required />
         </div>
         <button type="submit" class="vt-buy-btn" style="width:100%;" id="vtAuthBtn">Sign In to Terminal</button>
         <button type="button" class="vt-tf-btn" style="width:100%; margin-top:10px; padding:10px;" onclick="vtDemoLogin()">Instant Demo Trader Login</button>

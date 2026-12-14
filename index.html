@@ -1,10 +1,15 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DAVID.UI — David Odemilin (@GodMode-hub) | Frontend Developer &amp; Web Designer</title>
-  <meta name="description" content="Portfolio of David Odemilin (@GodMode-hub) — Frontend Developer & Web Designer engineering sleek, responsive web interfaces with React, JavaScript, Tailwind CSS & Figma." />
+  <title>DAVID.UI â€” David Odemilin (@GodMode-hub) | Frontend Developer &amp; Web Designer</title>
+  <meta name="description" content="Portfolio of David Odemilin (@GodMode-hub) â€” Frontend Developer & Web Designer engineering sleek, responsive web interfaces with React, JavaScript, Tailwind CSS & Figma." />
+  <link rel="canonical" href="https://david-ui-portfolio.vercel.app/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://david-ui-portfolio.vercel.app/" />
+  <meta property="og:title" content="DAVID.UI â€” David Odemilin (@GodMode-hub) | Frontend Developer &amp; Web Designer" />
+  <meta property="og:description" content="Portfolio of David Odemilin (@GodMode-hub) â€” Frontend Developer & Web Designer engineering sleek, responsive web interfaces with React, JavaScript, Tailwind CSS & Figma." />
   <link rel="icon" type="image/svg+xml" href="images/logo-david.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -20,11 +25,11 @@
         <span>DAVID.UI</span>
       </a>
       <nav class="top-nav" aria-label="Primary Navigation">
-        <a href="#overview">Overview</a>
-        <a href="#work">Projects</a>
-        <a href="#experience">Experience</a>
-        <a href="#notes">Notes</a>
-        <a href="#contact">Contact</a>
+        <a href="#overview" class="active" data-section="overview">Overview</a>
+        <a href="#work" data-section="work">Projects</a>
+        <a href="#experience" data-section="experience">Experience</a>
+        <a href="#notes" data-section="notes">Notes</a>
+        <a href="#contact" data-section="contact">Contact</a>
       </nav>
       <div class="top-actions">
         <button type="button" class="cmd-trigger" onclick="openCmdPalette()" aria-label="Open Command Menu">
@@ -33,6 +38,13 @@
         </button>
       </div>
     </div>
+    <nav class="mobile-nav-strip" aria-label="Mobile Section Navigation">
+      <a href="#overview" class="active" data-section="overview">Overview</a>
+      <a href="#work" data-section="work">Projects</a>
+      <a href="#experience" data-section="experience">Experience</a>
+      <a href="#notes" data-section="notes">Notes</a>
+      <a href="#contact" data-section="contact">Contact</a>
+    </nav>
   </header>
 
   <main id="top" class="bento-shell">
@@ -54,13 +66,17 @@
         <h1 class="hero-title">David Odemilin</h1>
         <p class="hero-role">Frontend Developer &amp; Web Designer &bull; Abuja, Nigeria (Remote)</p>
         <p class="hero-bio">
-          <strong>Innovator and problem solver</strong>, engineering sleek, responsive web interfaces with <strong>React, JavaScript, Tailwind CSS &amp; Figma</strong>. With a <strong>B.Eng. in Computer Engineering</strong> and <strong>2 years of hands-on experience</strong>—including building production interfaces at <strong>Parci Limited</strong>—I turn ambitious visual concepts into fast, pixel-accurate web experiences.
+          <strong>Innovator and problem solver</strong>, engineering sleek, responsive web interfaces with <strong>React, JavaScript, Tailwind CSS &amp; Figma</strong>. With a <strong>B.Eng. in Computer Engineering</strong> and <strong>3+ years of hands-on experience</strong>â€”including building production interfaces at <strong>Praci Limited</strong>â€”I turn ambitious visual concepts into fast, pixel-accurate web experiences.
         </p>
 
         <div class="hero-cta-row">
           <a href="mailto:davidodemilin96@gmail.com" target="_blank" rel="noopener noreferrer" class="btn-gold">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 7L2 7"/></svg>
             Email
+          </a>
+          <a href="https://wa.me/2347042387220?text=Hi%20David%2C%20I%20saw%20your%20portfolio%20and%20would%20love%20to%20connect%20about%20a%20Frontend%20%2F%20UI%20role." target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.04 0C5.47 0 .12 5.35.12 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.86 11.86 0 0 0 5.75 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.45-8.42ZM12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.73.98.99-3.64-.24-.37a9.86 9.86 0 0 1-1.52-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.89 7c0 5.45-4.44 9.87-9.89 9.87Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/></svg>
+            WhatsApp
           </a>
           <a href="https://github.com/GodMode-hub" target="_blank" rel="noopener noreferrer" class="btn-glass">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.4-5.25 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
@@ -78,12 +94,12 @@
         <div class="tile-kicker">AT A GLANCE &bull; ABUJA (REMOTE)</div>
         <div class="stat-grid" style="margin-top:8px;">
           <div class="stat-box">
-            <strong>2+ Yrs</strong>
-            <span>Parci Limited &amp; Studio</span>
+            <strong>3+ Yrs</strong>
+            <span>Praci Limited &amp; Studio</span>
           </div>
           <div class="stat-box">
-            <strong>3 Apps</strong>
-            <span>Multi-Page Live Demos</span>
+            <strong>7 Apps</strong>
+            <span>Live Interactive Demos</span>
           </div>
           <div class="stat-box">
             <strong>B.Eng.</strong>
@@ -110,16 +126,32 @@
         </div>
         <div class="capabilities-row">
           <div class="cap-item">
-            <h4>UI/UX &amp; Figma Systems</h4>
-            <p>High-contrast wireframes, design tokens, and interactive prototypes tailored for modern brands.</p>
+            <div class="cap-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 3v18M3 9h18"/></svg></div>
+            <div>
+              <h4>UI/UX &amp; Figma Design Systems</h4>
+              <p>High-contrast wireframes, Auto Layout component tokens, and interactive prototypes built for clean handoff.</p>
+            </div>
           </div>
           <div class="cap-item">
-            <h4>Frontend Engineering</h4>
-            <p>Modular React components, ES6+ JavaScript, DOM state, and clean REST API integration.</p>
+            <div class="cap-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+            <div>
+              <h4>Frontend Engineering (React &amp; ES6+)</h4>
+              <p>Composable React architectures, predictable client state, DOM performance, and resilient REST API integration.</p>
+            </div>
           </div>
           <div class="cap-item">
-            <h4>Advanced Grid &amp; Flexbox</h4>
-            <p>Intrinsic responsive systems engineered so every mobile, tablet, and desktop viewport feels intentional.</p>
+            <div class="cap-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+            <div>
+              <h4>SaaS Dashboards &amp; Customer Portals</h4>
+              <p>High-density multi-pane workspaces, real-time data tables, charts, RBAC views, and validated onboarding flows.</p>
+            </div>
+          </div>
+          <div class="cap-item">
+            <div class="cap-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+            <div>
+              <h4>Intrinsic Grid, Flexbox &amp; Speed</h4>
+              <p>Mobile-first responsive layouts (360px to 1440px+), keyboard accessibility, and sub-50ms interaction feel.</p>
+            </div>
           </div>
         </div>
       </article>
@@ -133,14 +165,91 @@
           <h2>Featured Showcase Projects</h2>
         </div>
         <div class="filter-bar" role="tablist" aria-label="Filter projects">
-          <button type="button" class="filter-btn active" data-cat="all" onclick="filterProjects('all')">All (3)</button>
-          <button type="button" class="filter-btn" data-cat="ecommerce" onclick="filterProjects('ecommerce')">E-Commerce</button>
+          <button type="button" class="filter-btn active" data-cat="all" onclick="filterProjects('all')">All (7)</button>
+          <button type="button" class="filter-btn" data-cat="saas" onclick="filterProjects('saas')">Enterprise &amp; Health</button>
+          <button type="button" class="filter-btn" data-cat="consumer" onclick="filterProjects('consumer')">Travel &amp; Media</button>
           <button type="button" class="filter-btn" data-cat="fintech" onclick="filterProjects('fintech')">Fintech</button>
-          <button type="button" class="filter-btn" data-cat="productivity" onclick="filterProjects('productivity')">Productivity</button>
+          <button type="button" class="filter-btn" data-cat="ecommerce" onclick="filterProjects('ecommerce')">E-Commerce</button>
         </div>
       </div>
 
       <div class="bento-grid projects-bento">
+        <!-- KINETIX -->
+        <article class="bento-tile span-4 project-card" data-category="saas">
+          <div class="project-media">
+            <img src="images/kinetix-preview.svg" alt="KINETIX Global Logistics Platform Preview" loading="lazy" />
+            <div class="project-logo-chip"><span>LOGISTICS &bull; SAAS</span></div>
+          </div>
+          <div class="project-body">
+            <h3>KINETIX â€” Global Freight &amp; Fleet OS</h3>
+            <p>Light-mode enterprise logistics command center with multi-corridor shipment tracking, live telemetry inspector, status checkpoint progression, search/filtering, and dispatch creation.</p>
+            <div class="tech-tag-row">
+              <span>React</span><span>JavaScript</span><span>CSS Grid</span><span>Enterprise UI</span>
+            </div>
+            <div class="project-actions">
+              <a href="./projects/kinetix-ops/index.html" target="_blank" rel="opener" class="btn-gold">Launch Live App &rarr;</a>
+              <a href="https://github.com/GodMode-hub/david-ui-portfolio" target="_blank" rel="noopener noreferrer" class="btn-glass">Code</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- NOMADIC -->
+        <article class="bento-tile span-4 project-card" data-category="consumer">
+          <div class="project-media">
+            <img src="images/nomadic-preview.svg" alt="NOMADIC Boutique Travel Booking Preview" loading="lazy" />
+            <div class="project-logo-chip"><span>TRAVEL &bull; BOOKING</span></div>
+          </div>
+          <div class="project-body">
+            <h3>NOMADIC â€” Boutique Stays &amp; Travel</h3>
+            <p>Sunlit editorial booking platform featuring global destination cards, live multi-night price calculation, category &amp; search filtering, wishlist persistence, and reservation checkout.</p>
+            <div class="tech-tag-row">
+              <span>JavaScript</span><span>HTML5</span><span>Editorial UI</span><span>Responsive</span>
+            </div>
+            <div class="project-actions">
+              <a href="./projects/nomadic-stays/index.html" target="_blank" rel="opener" class="btn-gold">Launch Live App &rarr;</a>
+              <a href="https://github.com/GodMode-hub/david-ui-portfolio" target="_blank" rel="noopener noreferrer" class="btn-glass">Code</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- PULSEBEAT -->
+        <article class="bento-tile span-4 project-card" data-category="consumer">
+          <div class="project-media">
+            <img src="images/pulsebeat-preview.svg" alt="PULSEBEAT Music & Podcast Streaming Preview" loading="lazy" />
+            <div class="project-logo-chip"><span>MEDIA &bull; WEB AUDIO</span></div>
+          </div>
+          <div class="project-body">
+            <h3>PULSEBEAT â€” Music &amp; Podcast Studio</h3>
+            <p>Vibrant audio streaming web app powered by the Web Audio API with playable synth previews, animated equalizer bars, live scrubber, genre filtering, and interactive Up Next queue.</p>
+            <div class="tech-tag-row">
+              <span>Web Audio API</span><span>JavaScript</span><span>CSS Motion</span><span>Media UI</span>
+            </div>
+            <div class="project-actions">
+              <a href="./projects/pulsebeat-studio/index.html" target="_blank" rel="opener" class="btn-gold">Launch Live App &rarr;</a>
+              <a href="https://github.com/GodMode-hub/david-ui-portfolio" target="_blank" rel="noopener noreferrer" class="btn-glass">Code</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- VERVE -->
+        <article class="bento-tile span-4 project-card" data-category="saas">
+          <div class="project-media">
+            <img src="images/verve-preview.svg" alt="VERVE Telehealth Platform Preview" loading="lazy" />
+            <div class="project-logo-chip"><span>HEALTHTECH &bull; PORTAL</span></div>
+          </div>
+          <div class="project-body">
+            <h3>VERVE â€” Telehealth &amp; Patient Care</h3>
+            <p>Clean clinical care portal with patient vitals summary, specialty &amp; doctor search filters, live video consultation time-slot booking, and instant appointment state updates.</p>
+            <div class="tech-tag-row">
+              <span>JavaScript</span><span>Healthcare UX</span><span>Accessibility</span><span>CSS Grid</span>
+            </div>
+            <div class="project-actions">
+              <a href="./projects/verve-health/index.html" target="_blank" rel="opener" class="btn-gold">Launch Live App &rarr;</a>
+              <a href="https://github.com/GodMode-hub/david-ui-portfolio" target="_blank" rel="noopener noreferrer" class="btn-glass">Code</a>
+            </div>
+          </div>
+        </article>
+
         <!-- VELOURA -->
         <article class="bento-tile span-4 project-card" data-category="ecommerce">
           <div class="project-media">
@@ -151,13 +260,13 @@
             </div>
           </div>
           <div class="project-body">
-            <h3>VELOURA — Luxury Atelier</h3>
+            <h3>VELOURA â€” Luxury Atelier</h3>
             <p>Multi-page editorial storefront (<code>index</code>, <code>shop</code>, <code>atelier</code>, <code>checkout</code>) with lookbook hotspots, quick-view modals, wishlist, and persistent shopping bag.</p>
             <div class="tech-tag-row">
               <span>React</span><span>JavaScript</span><span>Tailwind CSS</span><span>HTML5</span><span>Figma</span>
             </div>
             <div class="project-actions">
-              <a href="./projects/veloura-atelier/index.html" target="_blank" rel="noopener noreferrer" class="btn-gold">Launch Multi-Page Site &rarr;</a>
+              <a href="./projects/veloura-atelier/index.html" target="_blank" rel="opener" class="btn-gold">Launch Multi-Page Site &rarr;</a>
               <a href="https://github.com/GodMode-hub/veloura-atelier" target="_blank" rel="noopener noreferrer" class="btn-glass">GitHub</a>
             </div>
           </div>
@@ -173,20 +282,20 @@
             </div>
           </div>
           <div class="project-body">
-            <h3>VINCE TRADE — Quant Terminal</h3>
+            <h3>VINCE TRADE â€” Quant Terminal</h3>
             <p>3-pane multi-page trading desk (<code>index</code>, <code>markets</code>, <code>portfolio</code>) featuring Area/Candlestick charts, clickable order book depth, and live simulated execution.</p>
             <div class="tech-tag-row">
               <span>React</span><span>JavaScript</span><span>Tailwind CSS</span><span>HTML5</span><span>Figma</span>
             </div>
             <div class="project-actions">
-              <a href="./projects/vince-trade-terminal/index.html" target="_blank" rel="noopener noreferrer" class="btn-gold">Launch Multi-Page Site &rarr;</a>
+              <a href="./projects/vince-trade-terminal/index.html" target="_blank" rel="opener" class="btn-gold">Launch Multi-Page Site &rarr;</a>
               <a href="https://github.com/GodMode-hub/vince-trade-terminal" target="_blank" rel="noopener noreferrer" class="btn-glass">GitHub</a>
             </div>
           </div>
         </article>
 
         <!-- SOLACE -->
-        <article class="bento-tile span-4 project-card" data-category="productivity">
+        <article class="bento-tile span-4 project-card" data-category="consumer">
           <div class="project-media">
             <img src="images/solace-preview.jpg" alt="SOLACE Mindful Journal Preview" loading="lazy" />
             <div class="project-logo-chip">
@@ -195,13 +304,13 @@
             </div>
           </div>
           <div class="project-body">
-            <h3>SOLACE — Mindful Journal</h3>
+            <h3>SOLACE â€” Mindful Journal</h3>
             <p>Botanical multi-page sanctuary (<code>index</code>, <code>insights</code>, <code>prompts</code>) with ambient cover switcher, photo-attached reflections, mood analytics, and Markdown export.</p>
             <div class="tech-tag-row">
               <span>React</span><span>JavaScript</span><span>Tailwind CSS</span><span>HTML5</span><span>Figma</span>
             </div>
             <div class="project-actions">
-              <a href="./projects/solace-journal/index.html" target="_blank" rel="noopener noreferrer" class="btn-gold">Launch Multi-Page Site &rarr;</a>
+              <a href="./projects/solace-journal/index.html" target="_blank" rel="opener" class="btn-gold">Launch Multi-Page Site &rarr;</a>
               <a href="https://github.com/GodMode-hub/solace-journal" target="_blank" rel="noopener noreferrer" class="btn-glass">GitHub</a>
             </div>
           </div>
@@ -225,31 +334,32 @@
             <div class="tl-item">
               <div class="tl-head">
                 <strong>Front End Developer &amp; Web Designer</strong>
-                <span class="date-badge">2 Years Experience</span>
+                <span class="date-badge">2024 â€” Present</span>
               </div>
-              <div class="tl-org">Parci Limited &bull; Abuja, Nigeria / Remote</div>
+              <div class="tl-org">Praci Limited &bull; London, UK (Remote) / Abuja</div>
               <ul>
-                <li>Engineered responsive, cross-browser web interfaces using React, JavaScript (ES6+), Tailwind CSS, HTML5, and CSS3.</li>
-                <li>Translated high-fidelity Figma wireframes and design systems into reusable, accessible component libraries.</li>
-                <li>Partnered with product and backend teams on REST API integrations and Git/GitHub workflows.</li>
+                <li>Engineered responsive, cross-browser web interfaces and multi-tenant SaaS views using React, JavaScript (ES6+), Tailwind CSS, HTML5, and CSS3.</li>
+                <li>Translated high-fidelity Figma wireframes and design systems into reusable, accessible component libraries with zero handoff drift.</li>
+                <li>Partnered with product and backend teams on REST API integrations, RBAC UI states, and clean Git/GitHub workflows.</li>
               </ul>
             </div>
 
             <div class="tl-item">
               <div class="tl-head">
                 <strong>Freelance UI/UX Designer &amp; Frontend Builder</strong>
-                <span class="date-badge">Remote</span>
+                <span class="date-badge">2023 â€” Present</span>
               </div>
-              <div class="tl-org">Independent &amp; Client Projects</div>
+              <div class="tl-org">Independent &amp; Client Studio Builds &bull; Remote</div>
               <ul>
-                <li>Crafted custom e-commerce storefronts, fintech trading interfaces, and productivity web apps.</li>
+                <li>Designed and shipped custom e-commerce storefronts, fintech trading &amp; banking dashboards, real-estate map portals, and AI workflow studios.</li>
+                <li>Optimized DOM rendering, responsive CSS Grid/Flexbox breakpoints, and micro-interactions for sub-50ms interaction responsiveness.</li>
               </ul>
             </div>
 
             <div class="tl-item">
               <div class="tl-head">
                 <strong>B.Eng. in Computer Engineering</strong>
-                <span class="date-badge">2019 — 2023</span>
+                <span class="date-badge">2019 â€” 2023</span>
               </div>
               <div class="tl-org">Ambrose Alli University</div>
             </div>
@@ -271,15 +381,17 @@
           <article class="bento-tile">
             <h3 class="tile-heading">Endorsements</h3>
             <div class="endorse-list">
-              <button type="button" class="endorse-btn" onclick="openReviewModal('Tunde Adeyemi', 'Product Lead, Parci Limited', 'David consistently bridged the gap between our Figma prototypes and production React builds. His eye for spacing, typography, and responsive edge cases elevated every release we shipped together.')">
-                <div class="e-top"><strong>Tunde Adeyemi</strong><span>&#9733;&#9733;&#9733;&#9733;&#9734;</span></div>
-                <div class="e-role">Product Lead, Parci Limited</div>
+              <button type="button" class="endorse-btn" onclick="openReviewModal('Tunde Adeyemi', 'Product Lead, Praci Limited', 'David consistently bridged the gap between our Figma prototypes and production React builds. His eye for spacing, typography, and responsive edge cases elevated every release we shipped together.')">
+                <div class="e-top"><strong>Tunde Adeyemi</strong><span aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span></div>
+                <div class="e-role">Product Lead, Praci Limited</div>
                 <p>"Elevated every release with pixel-accurate React &amp; Figma execution."</p>
+                <span class="e-more">Read full quote &rarr;</span>
               </button>
               <button type="button" class="endorse-btn" onclick="openReviewModal('Amaka Nwosu', 'Creative Director, Studio Kora', 'Working with David felt effortless. He took rough brand concepts and delivered a sleek, fast, and interactive web storefront ahead of schedule with zero handoff friction.')">
-                <div class="e-top"><strong>Amaka Nwosu</strong><span>&#9733;&#9733;&#9733;&#9733;&#9734;</span></div>
+                <div class="e-top"><strong>Amaka Nwosu</strong><span aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span></div>
                 <div class="e-role">Creative Director, Studio Kora</div>
                 <p>"Delivered a sleek, fast, interactive storefront ahead of schedule."</p>
+                <span class="e-more">Read full quote &rarr;</span>
               </button>
             </div>
           </article>
@@ -297,24 +409,48 @@
       </div>
       <div class="bento-grid">
         <button type="button" class="bento-tile span-6 blog-tile" onclick="openBlogModal(0)">
-          <span class="tile-kicker">REACT &amp; JAVASCRIPT (ES6+) &bull; 2 MIN READ</span>
-          <h3>How I Architect Modular React &amp; ES6+ Interfaces</h3>
-          <p>My workflow for breaking complex UIs into composable React components, clean DOM state, and snappy micro-interactions.</p>
+          <div class="blog-tile-top">
+            <span class="tile-kicker">REACT &amp; JAVASCRIPT (ES6+) &bull; 2 MIN READ</span>
+            <h3>How I Architect Modular React &amp; ES6+ Interfaces</h3>
+            <p>My workflow for breaking complex UIs into composable React components, predictable state flows, and snappy micro-interactions.</p>
+          </div>
+          <div class="blog-read-cta">
+            <span>Read 2-min note &rarr;</span>
+            <span class="blog-num">01 / 04</span>
+          </div>
         </button>
         <button type="button" class="bento-tile span-6 blog-tile" onclick="openBlogModal(1)">
-          <span class="tile-kicker">TAILWIND CSS, HTML5 &amp; GRID/FLEXBOX &bull; 2 MIN READ</span>
-          <h3>How I Build Responsive Layouts with Tailwind, Grid &amp; Flexbox</h3>
-          <p>Pairing semantic HTML5 with 2D CSS Grid skeletons, 1D Flexbox alignment, and Tailwind tokens for every viewport.</p>
+          <div class="blog-tile-top">
+            <span class="tile-kicker">TAILWIND CSS, HTML5 &amp; GRID/FLEXBOX &bull; 2 MIN READ</span>
+            <h3>How I Build Responsive Layouts with Tailwind, Grid &amp; Flexbox</h3>
+            <p>Pairing semantic HTML5 with 2D CSS Grid skeletons, 1D Flexbox alignment, and Tailwind design tokens for every viewport.</p>
+          </div>
+          <div class="blog-read-cta">
+            <span>Read 2-min note &rarr;</span>
+            <span class="blog-num">02 / 04</span>
+          </div>
         </button>
         <button type="button" class="bento-tile span-6 blog-tile" onclick="openBlogModal(2)">
-          <span class="tile-kicker">FIGMA UI/UX &amp; DESIGN SYSTEMS &bull; 2 MIN READ</span>
-          <h3>How I Translate Figma Prototypes Into Production Code</h3>
-          <p>Using Auto Layout, shared color/spacing tokens, and interactive states in Figma so handoff is seamless and pixel-accurate.</p>
+          <div class="blog-tile-top">
+            <span class="tile-kicker">FIGMA UI/UX &amp; DESIGN SYSTEMS &bull; 2 MIN READ</span>
+            <h3>How I Translate Figma Prototypes Into Production Code</h3>
+            <p>Using Auto Layout, shared color/spacing tokens, and interactive states in Figma so handoff is seamless and pixel-accurate.</p>
+          </div>
+          <div class="blog-read-cta">
+            <span>Read 2-min note &rarr;</span>
+            <span class="blog-num">03 / 04</span>
+          </div>
         </button>
         <button type="button" class="bento-tile span-6 blog-tile" onclick="openBlogModal(3)">
-          <span class="tile-kicker">GIT, GITHUB &amp; REST APIS &bull; 2 MIN READ</span>
-          <h3>How I Ship Clean Code with Git, GitHub &amp; REST APIs</h3>
-          <p>My disciplined Git commit workflow, branch hygiene on GitHub, and resilient REST API data-fetching patterns.</p>
+          <div class="blog-tile-top">
+            <span class="tile-kicker">GIT, GITHUB &amp; REST APIS &bull; 2 MIN READ</span>
+            <h3>How I Ship Clean Code with Git, GitHub &amp; REST APIs</h3>
+            <p>My disciplined Git commit workflow, branch hygiene on GitHub, and resilient REST API data-fetching patterns in production.</p>
+          </div>
+          <div class="blog-read-cta">
+            <span>Read 2-min note &rarr;</span>
+            <span class="blog-num">04 / 04</span>
+          </div>
         </button>
       </div>
     </section>
@@ -327,13 +463,35 @@
           <h2>Contact &amp; Hiring</h2>
         </div>
       </div>
+      <div class="bento-tile map-tile">
+        <div class="map-head">
+          <div><span class="tile-kicker" style="margin:0;">LOCATION &bull; ABUJA, NIGERIA (WAT / UTC+1)</span></div>
+          <span style="color:var(--muted);">Aligned with UK / EMEA &amp; US East Coast Overlap</span>
+        </div>
+        <iframe
+          class="map-frame"
+          title="Abuja, Nigeria Map"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.openstreetmap.org/export/embed.html?bbox=7.3600%2C8.9900%2C7.5800%2C9.1400&amp;layer=mapnik&amp;marker=9.0765%2C7.3986">
+        </iframe>
+      </div>
+
       <div class="bento-grid">
         <div class="span-5 col-stack">
+          <a href="https://wa.me/2347042387220?text=Hi%20David%2C%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20discuss%20an%20opportunity." target="_blank" rel="noopener noreferrer" class="bento-tile cta-tile" style="border-color:rgba(34,197,94,0.35);">
+            <span class="tile-kicker" style="color:#4ade80;">INSTANT CHAT &bull; WHATSAPP</span>
+            <strong style="display:flex; align-items:center; gap:8px;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="#4ade80" aria-hidden="true"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.04 0C5.47 0 .12 5.35.12 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.86 11.86 0 0 0 5.75 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.45-8.42ZM12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.73.98.99-3.64-.24-.37a9.86 9.86 0 0 1-1.52-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.89 7c0 5.45-4.44 9.87-9.89 9.87Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/></svg>
+              Chat on WhatsApp (+234 704 238 7220)
+            </strong>
+            <span class="cta-go" style="color:#4ade80;">Start Chat &rarr;</span>
+          </a>
           <a href="mailto:davidodemilin96@gmail.com" target="_blank" rel="noopener noreferrer" class="bento-tile cta-tile">
             <span class="tile-kicker">DIRECT EMAIL</span>
             <strong style="display:flex; align-items:center; gap:8px;">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 7L2 7"/></svg>
-              Email
+              davidodemilin96@gmail.com
             </strong>
             <span class="cta-go">Send Email &rarr;</span>
           </a>
@@ -371,10 +529,11 @@
               <textarea class="input-box" id="senderMsg" rows="4" placeholder="Tell me about your team, timeline, or design goals..." required></textarea>
             </div>
           </div>
-          <div style="margin-top:16px;">
+          <div class="form-actions">
             <button type="submit" class="btn-gold">Send Message</button>
+            <button type="button" class="btn-glass" id="copyEmailBtn" onclick="copyEmail()">Copy Email</button>
           </div>
-          <div class="form-notice" id="contactNotice" role="status">Message queued for David Odemilin! You can also email davidodemilin96@gmail.com directly.</div>
+          <div class="form-notice" id="contactNotice" role="status">Message ready! Your mail client can also send directly to davidodemilin96@gmail.com.</div>
         </form>
       </div>
     </section>
@@ -382,6 +541,12 @@
 
   <footer class="site-footer">
     <span>DAVID.UI &bull; Engineered by David Odemilin (@GodMode-hub)</span>
+    <div class="footer-links">
+      <a href="resume.html">Resume</a>
+      <a href="https://github.com/GodMode-hub" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://discord.com/users/1575450080473780360" target="_blank" rel="noopener noreferrer">Discord</a>
+      <a href="mailto:davidodemilin96@gmail.com">Email</a>
+    </div>
     <span>Abuja, Nigeria &bull; Open to Remote Opportunities</span>
   </footer>
 
@@ -412,19 +577,23 @@
   </div>
 
   <!-- BLOG READER MODAL -->
-  <div class="modal-backdrop" id="blogModal" role="dialog" aria-modal="true" onscroll="updateBlogProgress()" onclick="if(event.target===this) closeModal('blogModal')">
+  <div class="modal-backdrop" id="blogModal" role="dialog" aria-modal="true" aria-labelledby="blogModalTitle" onclick="if(event.target===this) closeModal('blogModal')">
     <div class="modal-shell narrow">
-      <div class="modal-topbar">
-        <span id="blogModalMeta" style="font-size:12px; color:var(--gold); font-weight:700;"></span>
-        <button type="button" class="back-pill" onclick="closeModal('blogModal')">&larr; Back</button>
+      <div class="modal-sticky-head">
+        <div class="modal-topbar">
+          <span id="blogModalMeta" style="font-size:12px; color:var(--gold); font-weight:700; font-family:'JetBrains Mono', monospace;"></span>
+          <button type="button" class="back-pill" onclick="closeModal('blogModal')">&larr; Back</button>
+        </div>
+        <div class="read-progress-track"><div class="read-progress-fill" id="blogProgressFill"></div></div>
       </div>
-      <div class="read-progress-track"><div class="read-progress-fill" id="blogProgressFill"></div></div>
-      <div class="article-body">
-        <h3 id="blogModalTitle" style="font-size:24px; line-height:1.3; margin-bottom:16px;"></h3>
-        <div id="blogModalBody"></div>
-        <div class="article-footer-nav">
-          <button type="button" class="back-pill" id="prevArticleBtn" onclick="stepBlog(-1)">&larr; Previous</button>
-          <button type="button" class="back-pill" id="nextArticleBtn" onclick="stepBlog(1)">Next &rarr;</button>
+      <div class="blog-scroll-area" id="blogScrollArea" onscroll="updateBlogProgress()">
+        <div class="article-body">
+          <h3 id="blogModalTitle" style="font-family:'Plus Jakarta Sans', sans-serif; font-size:clamp(1.35rem, 2.6vw, 1.75rem); line-height:1.25; margin-bottom:18px; color:#fff;"></h3>
+          <div id="blogModalBody"></div>
+          <div class="article-footer-nav">
+            <button type="button" class="back-pill" id="prevArticleBtn" onclick="stepBlog(-1)">&larr; Previous</button>
+            <button type="button" class="back-pill" id="nextArticleBtn" onclick="stepBlog(1)">Next &rarr;</button>
+          </div>
         </div>
       </div>
     </div>
