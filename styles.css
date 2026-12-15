@@ -666,6 +666,13 @@ textarea:focus-visible {
   -webkit-text-fill-color: transparent;
   animation: ptSweep 7s ease-in-out infinite;
 }
+.pt-auralis {
+  background: linear-gradient(90deg, #fb923c, #ffffff, #ea580c, #fb923c);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: ptSweep 4.2s linear infinite;
+}
 
 @keyframes ptSweep {
   0% { background-position: 0% center; }
