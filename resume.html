@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>David Odemilin — Frontend Software Engineer CV</title>
+  <title>David Odemilin — Frontend Software Engineer Resume</title>
   <style>
     :root {
       --ink: #0f172a;
-      --body: #1f2937;
-      --muted: #475569;
+      --body: #111827;
+      --muted: #4b5563;
       --blue: #1d4ed8;
       --line: #cbd5e1;
       --bg: #f1f5f9;
@@ -52,79 +52,35 @@
       background: #fff;
       border-radius: 10px;
       box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
-      padding: 38px 44px;
+      padding: 36px 42px;
     }
     @media (max-width: 640px) { .sheet { padding: 24px 18px; } }
 
-    .cv-header { margin-bottom: 18px; }
-    .cv-name {
-      font-size: 26px;
-      font-weight: 800;
-      letter-spacing: 0.02em;
-      color: var(--ink);
-      line-height: 1.15;
-    }
-    .cv-subtitle {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--blue);
-      margin-top: 4px;
-    }
-    .cv-contact {
-      margin-top: 10px;
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.65;
-    }
-    .cv-contact span.sep { margin: 0 6px; color: #94a3b8; }
+    h1 { font-size: 24px; font-weight: 700; letter-spacing: 0.02em; color: var(--ink); }
+    .role { font-size: 14px; font-weight: 700; color: var(--blue); margin-top: 3px; }
+    .contact { font-size: 12px; color: #374151; margin-top: 7px; line-height: 1.6; }
 
-    .cv-section { margin-top: 18px; }
-    .cv-section h2 {
+    section { margin-top: 16px; }
+    h2 {
       font-size: 11.5px;
       font-weight: 700;
-      letter-spacing: 0.08em;
       text-transform: uppercase;
+      letter-spacing: 0.08em;
       color: var(--ink);
       border-bottom: 1.5px solid var(--line);
       padding-bottom: 4px;
-      margin-bottom: 9px;
+      margin-bottom: 8px;
     }
 
-    .summary-p { color: var(--body); }
-    .summary-p strong { color: var(--ink); }
-
-    .skill-line { margin-bottom: 5px; font-size: 12.5px; }
-    .skill-line strong { color: var(--ink); }
-
-    .exp-block {
-      margin-bottom: 14px;
-      break-inside: avoid;
-      page-break-inside: avoid;
-    }
-    .exp-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .exp-title { font-size: 13.5px; font-weight: 700; color: var(--ink); }
-    .exp-company { color: var(--blue); font-weight: 700; }
-    .exp-date { font-size: 12px; color: var(--muted); font-weight: 600; }
-    .exp-loc { font-size: 12px; color: var(--muted); margin: 1px 0 6px; }
-
-    ul.cv-list {
-      padding-left: 18px;
-      margin-top: 4px;
-    }
-    ul.cv-list li { margin-bottom: 4px; }
-    ul.cv-list li strong { color: var(--ink); }
-
-    .cert-list {
-      padding-left: 18px;
-      font-size: 12.5px;
-    }
-    .cert-list li { margin-bottom: 4px; }
+    .job { margin-bottom: 11px; break-inside: avoid; page-break-inside: avoid; }
+    .job-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px; }
+    .job-title { font-weight: 700; font-size: 13px; color: var(--ink); }
+    .job-co { color: var(--blue); font-weight: 700; }
+    .job-date { font-size: 11.8px; color: var(--muted); font-weight: 600; }
+    .job-loc { font-size: 11.5px; color: #6b7280; margin: 1px 0 4px; }
+    ul { padding-left: 17px; }
+    li { margin-bottom: 3px; }
+    p { margin-bottom: 4px; }
 
     .dl-modal-bg {
       position: fixed;
@@ -151,20 +107,20 @@
     .dl-actions { display: flex; flex-direction: column; gap: 9px; }
     .dl-cancel { margin-top: 10px; font-size: 12px; color: var(--muted); background: none; border: none; cursor: pointer; }
 
-    @page { size: A4; margin: 12mm 14mm; }
+    @page { size: A4; margin: 10mm 12mm; }
     @media print {
-      body { background: #fff; padding: 0; font-size: 11.5px; line-height: 1.44; }
+      body { background: #fff; padding: 0; font-size: 10.5px; line-height: 1.42; }
       .toolbar, .dl-modal-bg { display: none !important; }
       .sheet { box-shadow: none; padding: 0; border-radius: 0; max-width: 100%; }
-      .cv-header { margin-bottom: 12px; }
-      .cv-name { font-size: 22px; }
-      .cv-subtitle { font-size: 12.5px; }
-      .cv-contact { font-size: 11px; margin-top: 6px; }
-      .cv-section { margin-top: 13px; }
-      .cv-section h2 { font-size: 10.5px; margin-bottom: 7px; }
-      .exp-block { margin-bottom: 10px; }
-      .skill-line, .cert-list { font-size: 11.3px; }
-      a { color: var(--blue); text-decoration: none; }
+      h1 { font-size: 20px; }
+      .role { font-size: 12px; }
+      .contact { font-size: 10px; margin-top: 5px; }
+      section { margin-top: 10px; }
+      h2 { font-size: 10px; margin-bottom: 6px; }
+      .job { margin-bottom: 7px; }
+      .job-title { font-size: 10.8px; }
+      .job-date { font-size: 9.8px; }
+      .job-loc { font-size: 9.5px; }
     }
   </style>
 </head>
@@ -175,134 +131,107 @@
   </div>
 
   <article class="sheet">
-    <header class="cv-header">
-      <h1 class="cv-name">DAVID ODEMILIN</h1>
-      <div class="cv-subtitle">Frontend Software Engineer &mdash; UI/UX Designer and Product Engineer</div>
-      <div class="cv-contact">
-        <div>Abuja, Nigeria (Open to Remote &amp; Relocation)<span class="sep">|</span>+234 704 238 7220<span class="sep">|</span><a href="mailto:davidodemilin96@gmail.com">davidodemilin96@gmail.com</a></div>
-        <div>Portfolio: <a href="https://david-ui-portfolio.vercel.app/" target="_blank" rel="noopener noreferrer">https://david-ui-portfolio.vercel.app/</a><span class="sep">|</span>GitHub: <a href="https://github.com/GodMode-hub" target="_blank" rel="noopener noreferrer">https://github.com/GodMode-hub</a></div>
+    <header>
+      <h1>DAVID ODEMILIN</h1>
+      <div class="role">Frontend Software Engineer &mdash; UI/UX Designer and Product Engineer</div>
+      <div class="contact">
+        Abuja, Nigeria (Open to Remote) | +234 704 238 7220 | <a href="mailto:davidodemilin96@gmail.com">davidodemilin96@gmail.com</a><br/>
+        Portfolio: <a href="https://david-ui-portfolio.vercel.app/" target="_blank" rel="noopener noreferrer">https://david-ui-portfolio.vercel.app/</a> | GitHub: <a href="https://github.com/GodMode-hub" target="_blank" rel="noopener noreferrer">https://github.com/GodMode-hub</a>
       </div>
     </header>
 
-    <section class="cv-section">
-      <h2>Professional Summary</h2>
-      <p class="summary-p">
-        Frontend Software Engineer and UI/UX Designer with <strong>4+ years of experience</strong> building responsive web applications, SaaS dashboards, and interactive customer portals using <strong>React, JavaScript (ES6+), Tailwind CSS, HTML5, CSS3, and Figma</strong>. Holding a <strong>B.Eng. in Computer Engineering</strong>, I specialize in turning Figma design systems into reusable component libraries, mobile-first CSS Grid/Flexbox layouts, accessible interfaces, and reliable REST API integrations.
-      </p>
+    <section>
+      <h2>Summary</h2>
+      <p>Frontend Software Engineer and UI/UX Designer with 4+ years of experience building responsive web applications, SaaS dashboards, and customer portals using React, JavaScript (ES6+), Tailwind CSS, HTML5, CSS3, and Figma. B.Eng. in Computer Engineering focused on scalable design systems, accessibility, and REST API integration.</p>
     </section>
 
-    <section class="cv-section">
-      <h2>Core Technical Skills</h2>
-      <div class="skill-line"><strong>Frontend &amp; Languages:</strong> React.js, JavaScript (ES6+), HTML5, CSS3, DOM Manipulation, Client-Side State</div>
-      <div class="skill-line"><strong>Styling &amp; Layout:</strong> Tailwind CSS, CSS Grid, CSS Flexbox, Bootstrap, Responsive &amp; Mobile-First Design</div>
-      <div class="skill-line"><strong>UI/UX &amp; Design Systems:</strong> Figma (Auto Layout, Tokens, Component Libraries, Prototyping), Wireframing, User Flows</div>
-      <div class="skill-line"><strong>APIs &amp; Engineering:</strong> RESTful API Integration, Async/Fetch, Web Accessibility (WCAG), Git, GitHub, Vercel</div>
-    </section>
+    <section>
+      <h2>Work Experience</h2>
 
-    <section class="cv-section">
-      <h2>Professional Experience</h2>
-
-      <div class="exp-block">
-        <div class="exp-top">
-          <div class="exp-title">Frontend Developer &amp; Web Designer &mdash; <span class="exp-company">Praci Limited</span></div>
-          <span class="exp-date">May 2025 &ndash; Present</span>
+      <div class="job">
+        <div class="job-head">
+          <div><span class="job-title">Frontend Developer &amp; Web Designer</span> &mdash; <span class="job-co">Praci Limited</span></div>
+          <span class="job-date">May 2025 &ndash; Present</span>
         </div>
-        <div class="exp-loc">London, UK (Remote)</div>
-        <ul class="cv-list">
-          <li>Built responsive multi-tenant worker management SaaS interfaces with <strong>React, JavaScript (ES6+), Tailwind CSS, HTML5, and CSS3</strong> supporting onboarding, scheduling, and live status tracking.</li>
-          <li>Engineered client-side document upload workflows with real-time validation, progress indicators, and resilient error handling for identity and compliance portals.</li>
-          <li>Implemented role-based UI views (<strong>RBAC</strong>) and integrated <strong>RESTful APIs</strong> with clear loading, empty, and authorization states.</li>
-          <li>Optimized rendering performance and responsive CSS Grid/Flexbox layouts across 360px mobile to 1440px+ desktop viewports.</li>
+        <div class="job-loc">London, UK (Remote)</div>
+        <ul>
+          <li>Built responsive multi-tenant worker management SaaS interfaces with React, JavaScript (ES6+), Tailwind CSS, HTML5, and CSS3.</li>
+          <li>Implemented role-based UI views (RBAC), client-side document upload workflows, and RESTful API integrations across mobile and desktop.</li>
         </ul>
       </div>
 
-      <div class="exp-block">
-        <div class="exp-top">
-          <div class="exp-title">Lead Frontend Developer &mdash; <span class="exp-company">Homadil Realtor</span></div>
-          <span class="exp-date">Sep 2024 &ndash; Apr 2025</span>
+      <div class="job">
+        <div class="job-head">
+          <div><span class="job-title">Lead Frontend Developer</span> &mdash; <span class="job-co">Homadil Realtor</span></div>
+          <span class="job-date">Sep 2024 &ndash; Apr 2025</span>
         </div>
-        <div class="exp-loc">Abuja, Nigeria</div>
-        <ul class="cv-list">
-          <li>Led frontend architecture and UI delivery within an Agile team of 5 engineers, enforcing component standards, code reviews, and sprint milestones.</li>
-          <li>Translated <strong>Figma</strong> designs into responsive real-estate search portals, interactive listing grids, and reusable React/Tailwind component libraries.</li>
-          <li>Improved page speed and responsiveness via streamlined DOM updates, media lazy-loading, and optimized API consumption.</li>
+        <div class="job-loc">Abuja, Nigeria</div>
+        <ul>
+          <li>Led frontend architecture in a 5-engineer Agile team, converting Figma systems into responsive real-estate portals and reusable React components.</li>
+          <li>Improved page load speed and interaction responsiveness via optimized DOM rendering, lazy loading, and clean API state management.</li>
         </ul>
       </div>
 
-      <div class="exp-block">
-        <div class="exp-top">
-          <div class="exp-title">Frontend Software Engineer &mdash; <span class="exp-company">Torbita Limited</span></div>
-          <span class="exp-date">Jan 2024 &ndash; Sep 2024</span>
+      <div class="job">
+        <div class="job-head">
+          <div><span class="job-title">Frontend Software Engineer</span> &mdash; <span class="job-co">Torbita Limited</span></div>
+          <span class="job-date">Jan 2024 &ndash; Sep 2024</span>
         </div>
-        <div class="exp-loc">Abuja, Nigeria</div>
-        <ul class="cv-list">
-          <li>Modernized legacy web interfaces into modular <strong>React and Tailwind CSS</strong> component architectures for improved maintainability and cross-browser consistency.</li>
-          <li>Standardized frontend-to-REST API integration contracts with backend and product teams to ensure timely feature delivery.</li>
+        <div class="job-loc">Abuja, Nigeria</div>
+        <ul>
+          <li>Modernized legacy web interfaces into modular React and Tailwind CSS component libraries and standardized REST API frontend contracts.</li>
         </ul>
       </div>
 
-      <div class="exp-block">
-        <div class="exp-top">
-          <div class="exp-title">Technical Instructor (Frontend &amp; Web Design) &mdash; <span class="exp-company">Aptech Computer Education</span></div>
-          <span class="exp-date">Apr 2023 &ndash; Jan 2024</span>
+      <div class="job">
+        <div class="job-head">
+          <div><span class="job-title">Technical Instructor (Frontend &amp; Web Design)</span> &mdash; <span class="job-co">Aptech Computer Education</span></div>
+          <span class="job-date">Apr 2023 &ndash; Jan 2024</span>
         </div>
-        <div class="exp-loc">Abuja, Nigeria</div>
-        <ul class="cv-list">
-          <li>Instructed and mentored <strong>400+ students</strong> in <strong>HTML5, CSS3, JavaScript (ES6+), React, Responsive Design, Figma UI/UX, and Git/GitHub</strong>.</li>
-          <li>Delivered hands-on project labs covering CSS Grid/Flexbox, DOM manipulation, accessibility, and REST API integration.</li>
+        <div class="job-loc">Abuja, Nigeria</div>
+        <ul>
+          <li>Instructed and mentored 400+ students in HTML5, CSS3, JavaScript (ES6+), React, Figma UI/UX, Responsive Design, and Git/GitHub.</li>
         </ul>
       </div>
 
-      <div class="exp-block">
-        <div class="exp-top">
-          <div class="exp-title">Freelance UI/UX Designer &amp; Junior Frontend Developer &mdash; <span class="exp-company">Independent / Client Projects</span></div>
-          <span class="exp-date">2021 &ndash; 2023</span>
+      <div class="job" style="margin-bottom:0;">
+        <div class="job-head">
+          <div><span class="job-title">Freelance UI/UX Designer &amp; Junior Frontend Developer</span> &mdash; <span class="job-co">Independent Projects</span></div>
+          <span class="job-date">2021 &ndash; 2023</span>
         </div>
-        <div class="exp-loc">Nigeria</div>
-        <ul class="cv-list">
-          <li>Designed and built custom responsive websites, dashboards, and interactive web applications using <strong>React, JavaScript, HTML5, CSS3, Tailwind CSS, and Figma</strong> alongside completing a B.Eng. in Computer Engineering.</li>
+        <div class="job-loc">Nigeria</div>
+        <ul>
+          <li>Designed and shipped custom responsive websites, dashboards, and web apps using React, JavaScript, Tailwind CSS, HTML5, CSS3, and Figma.</li>
         </ul>
       </div>
     </section>
 
-    <section class="cv-section" style="break-inside:avoid; page-break-inside:avoid;">
-      <h2>Education &amp; Training</h2>
-      <div class="exp-block" style="margin-bottom:8px;">
-        <div class="exp-top">
-          <div class="exp-title">Ambrose Alli University &mdash; B.Eng. in Computer Engineering</div>
-          <span class="exp-date">2019 &ndash; 2023</span>
-        </div>
-      </div>
-      <div class="exp-block" style="margin-bottom:0;">
-        <div class="exp-top">
-          <div class="exp-title">Aptech Education Center &mdash; Frontend Engineering, UI/UX &amp; JavaScript Training</div>
-          <span class="exp-date">Apr 2023 &ndash; Jan 2024</span>
-        </div>
+    <section>
+      <h2>Education</h2>
+      <div class="job-head">
+        <div><strong>B.Eng. in Computer Engineering</strong> &mdash; Ambrose Alli University</div>
+        <span class="job-date">2019 &ndash; 2023</span>
       </div>
     </section>
 
-    <section class="cv-section" style="break-inside:avoid; page-break-inside:avoid;">
-      <h2>Certifications</h2>
-      <ul class="cert-list">
-        <li><strong>Web Development</strong> &mdash; ALX Africa</li>
-        <li><strong>Frontend Engineering &amp; React</strong> &mdash; Aptech Education</li>
-        <li><strong>UI/UX &amp; Responsive Web Design</strong> &mdash; Aptech Education</li>
-        <li><strong>Mobile &amp; Cross-Platform UI Development</strong> &mdash; Aptech Education</li>
-      </ul>
+    <section>
+      <h2>Skills</h2>
+      <p>React.js, JavaScript (ES6+), HTML5, CSS3, Tailwind CSS, CSS Grid, Flexbox, Bootstrap, Figma, UI/UX Design, Design Systems, Wireframing, Prototyping, Responsive Web Design, REST APIs, Git, GitHub, Web Accessibility (WCAG), Vercel</p>
     </section>
 
-    <section class="cv-section" style="break-inside:avoid; page-break-inside:avoid;">
-      <h2>Languages</h2>
-      <p><strong>English:</strong> Fluent</p>
+    <section>
+      <h2>Certifications &amp; Languages</h2>
+      <p><strong>Certifications:</strong> Web Development (ALX Africa) | Frontend Engineering &amp; React, UI/UX &amp; Responsive Web Design, Mobile UI Development (Aptech Education)</p>
+      <p><strong>Languages:</strong> English (Fluent)</p>
     </section>
   </article>
 
   <div class="dl-modal-bg" id="exportModal" role="dialog" aria-modal="true" onclick="if(event.target===this) closeExportModal()">
     <div class="dl-modal">
       <h3>Choose Resume Format</h3>
-      <p>Select PDF for direct sharing or Word (.docx) for Indeed &amp; ATS job portals.</p>
+      <p>Download the verified 1-page ATS resume as PDF or Word (.docx).</p>
       <div class="dl-actions">
-        <button type="button" class="tb-btn primary" onclick="exportPdf()">Print / Save as PDF</button>
+        <a href="David_Odemilin_Resume.pdf" download="David_Odemilin_Resume.pdf" class="tb-btn primary" onclick="closeExportModal()">Download PDF (1-Page)</a>
         <a href="David_Odemilin_Resume.docx" download="David_Odemilin_Resume.docx" class="tb-btn" style="border-color:#1d4ed8; color:#1d4ed8;" onclick="closeExportModal()">Download Word (.docx)</a>
       </div>
       <button type="button" class="dl-cancel" onclick="closeExportModal()">Cancel</button>
@@ -312,7 +241,6 @@
   <script>
     function openExportModal() { document.getElementById('exportModal').classList.add('open'); }
     function closeExportModal() { document.getElementById('exportModal').classList.remove('open'); }
-    function exportPdf() { closeExportModal(); setTimeout(() => window.print(), 120); }
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeExportModal(); });
   </script>
 </body>
