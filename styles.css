@@ -578,7 +578,100 @@ textarea:focus-visible {
 }
 
 .project-body { padding: 22px; display: flex; flex-direction: column; flex: 1; }
-.project-body h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px; margin-bottom: 8px; letter-spacing: -0.01em; }
+.project-body h3 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 21px;
+  font-weight: 800;
+  margin-bottom: 9px;
+  letter-spacing: 0.06em;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  width: fit-content;
+}
+
+/* THEMED ANIMATED PROJECT TITLES */
+.pt-kinetix {
+  background: linear-gradient(90deg, #818cf8, #38bdf8, #e0e7ff, #818cf8);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: ptSweep 4.5s linear infinite;
+}
+.pt-nomadic {
+  background: linear-gradient(120deg, #fb923c, #f43f5e, #fde68a, #fb923c);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: ptSweep 6s ease-in-out infinite;
+}
+.pt-pulsebeat {
+  background: linear-gradient(90deg, #a3e635, #ec4899, #a3e635);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: ptSweep 3.2s linear infinite, ptBeat 1.8s ease-in-out infinite;
+}
+.pt-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2.5px;
+  height: 15px;
+  -webkit-text-fill-color: initial;
+}
+.pt-eq i {
+  width: 3px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #a3e635, #ec4899);
+  display: block;
+  animation: ptEq 0.75s ease-in-out infinite alternate;
+}
+.pt-eq i:nth-child(2) { animation-delay: 0.2s; }
+.pt-eq i:nth-child(3) { animation-delay: 0.4s; }
+
+.pt-verve {
+  background: linear-gradient(90deg, #2dd4bf, #38bdf8, #99f6e4, #2dd4bf);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: ptSweep 5s ease-in-out infinite;
+}
+.pt-veloura {
+  letter-spacing: 0.14em !important;
+  background: linear-gradient(90deg, #f5b942, #fef3c7, #d97706, #f5b942);
+  background-size: 240% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: ptSweep 5.5s linear infinite;
+}
+.pt-vince {
+  font-family: 'JetBrains Mono', monospace !important;
+  background: linear-gradient(90deg, #00e5ff, #00f5a0, #e0f2fe, #00e5ff);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: ptSweep 3.6s linear infinite;
+}
+.pt-solace {
+  background: linear-gradient(90deg, #86efac, #fde68a, #6ee7b7, #86efac);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: ptSweep 7s ease-in-out infinite;
+}
+
+@keyframes ptSweep {
+  0% { background-position: 0% center; }
+  100% { background-position: 220% center; }
+}
+@keyframes ptBeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.035); }
+}
+@keyframes ptEq {
+  from { height: 4px; }
+  to { height: 15px; }
+}
 .project-body p { font-size: 13.3px; color: var(--muted); margin-bottom: 16px; flex: 1; line-height: 1.6; }
 .project-body code { font-family: 'JetBrains Mono', monospace; color: #e4e4e7; font-size: 11.5px; background: rgba(255, 255, 255, 0.06); padding: 1px 5px; border-radius: 4px; }
 
@@ -882,6 +975,5 @@ textarea:focus-visible {
 }
 @media (prefers-reduced-motion: reduce) {
   .reveal-up { opacity: 1; transform: none; transition: none; }
-  .marquee-track { animation: none; }
-  .pulse { animation: none; }
+  .marquee-track, .pulse, .pt-kinetix, .pt-nomadic, .pt-pulsebeat, .pt-eq i, .pt-verve, .pt-veloura, .pt-vince, .pt-solace { animation: none; }
 }
