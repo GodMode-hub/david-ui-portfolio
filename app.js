@@ -116,7 +116,7 @@ const commands = [
   { label: 'Launch VINCE TRADE Terminal', hint: 'New Tab', action: () => window.open('./projects/vince-trade-terminal/index.html', '_blank') },
   { label: 'Launch SOLACE Mindful Journal', hint: 'New Tab', action: () => window.open('./projects/solace-journal/index.html', '_blank') },
   { label: 'Download / Print Resume PDF', hint: 'PDF', action: () => { closeModal('cmdModal'); printResume(); } },
-  { label: 'Chat on WhatsApp (+234 704 238 7220)', hint: 'WhatsApp', action: () => window.open('https://wa.me/2347042387220?text=Hi%20David%2C%20I%20saw%20your%20portfolio%20and%20would%20love%20to%20connect.', '_blank', 'noopener') },
+  { label: 'Chat on WhatsApp', hint: 'WhatsApp', action: () => window.open('https://wa.me/2347042387220?text=Hi%20David%2C%20I%20saw%20your%20portfolio%20and%20would%20love%20to%20connect.', '_blank', 'noopener') },
   { label: 'Copy Email (davidodemilin96@gmail.com)', hint: 'Clipboard', action: () => { copyEmail(); closeModal('cmdModal'); } },
   { label: 'Open GitHub Profile', hint: 'External', action: () => window.open('https://github.com/GodMode-hub', '_blank', 'noopener') },
   { label: 'Open Discord Profile', hint: 'External', action: () => window.open('https://discord.com/users/1575450080473780360', '_blank', 'noopener') }

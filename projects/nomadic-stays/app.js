@@ -77,8 +77,8 @@ function openBook(id) {
   } else {
     const total = s.rentMo * months;
     lines = `
-      <div style="display:flex; justify-content:space-between;"><span>Monthly Rent ($${s.rentMo.toLocaleString()} &times; ${months} mo)</span><strong>$${total.toLocaleString()}</strong></div>
-      <div style="display:flex; justify-content:space-between;"><span>Escrow Protection &amp; Agreement</span><strong>Included</strong></div>`;
+      <div style="display:flex; justify-content:space-between; gap:12px;"><span>Monthly Rent ($${s.rentMo.toLocaleString()} &times; ${months} mo)</span><strong>$${total.toLocaleString()}</strong></div>
+      <div style="display:flex; justify-content:space-between; gap:12px;"><span>Escrow Protection &amp; Agreement</span><strong>Included</strong></div>`;
   }
   document.getElementById('bookBreakdown').innerHTML = lines;
   document.getElementById('bookModal').classList.add('open');

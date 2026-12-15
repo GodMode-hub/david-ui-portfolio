@@ -479,7 +479,6 @@ textarea:focus-visible {
 .map-tile {
   padding: 0;
   overflow: hidden;
-  min-height: 250px;
   margin-bottom: 18px;
 }
 .map-head {
@@ -492,9 +491,17 @@ textarea:focus-visible {
   gap: 8px;
   font-size: 12.5px;
 }
-.map-frame {
+.map-embed-wrap {
+  position: relative;
   width: 100%;
-  height: 250px;
+  height: clamp(230px, 30vw, 330px);
+  background: #141418;
+}
+.map-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   border: 0;
   display: block;
   filter: grayscale(0.85) invert(0.92) contrast(0.92) hue-rotate(180deg);
