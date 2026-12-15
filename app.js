@@ -1,4 +1,4 @@
-﻿/* Liquid Glass Cursor Spotlight */
+/* Liquid Glass Cursor Spotlight */
 document.querySelectorAll('.bento-tile').forEach((tile) => {
   tile.addEventListener('mousemove', (e) => {
     const rect = tile.getBoundingClientRect();
@@ -157,10 +157,10 @@ document.addEventListener('keydown', (e) => {
 /* Modals & Full 2-Minute Technical Notes */
 const blogPosts = [
   {
-    meta: 'React & JavaScript (ES6+) â€¢ 2 min read',
+    meta: 'React & JavaScript (ES6+) • 2 min read',
     title: 'How I Architect Modular React & ES6+ Interfaces',
     html: `
-      <p>Across my two years of production frontend work at <strong>Praci Limited</strong> and my independent buildsâ€”like <strong>VELOURA</strong>, <strong>VINCE TRADE</strong>, and <strong>SOLACE</strong>â€”the biggest difference between a fragile prototype and a maintainable product comes down to how state and UI boundaries are drawn from day one.</p>
+      <p>Across my two years of production frontend work at <strong>Praci Limited</strong> and my independent builds—like <strong>VELOURA</strong>, <strong>VINCE TRADE</strong>, and <strong>SOLACE</strong>—the biggest difference between a fragile prototype and a maintainable product comes down to how state and UI boundaries are drawn from day one.</p>
 
       <h4>1. Separate Data Ownership from Presentation</h4>
       <p>Before writing JSX or DOM templates, I map every screen into two clear buckets: <strong>stateful containers</strong> (which own API data, filters, cart totals, or active asset tickers) and <strong>pure presentational components</strong> (which simply render props and emit intent callbacks). When a product card or order book row has zero hidden side effects, reusing it on a modal, mobile drawer, or checkout summary takes minutes instead of hours.</p>
@@ -180,21 +180,21 @@ const getBagSummary = (items, promoCode) =&gt; {
 };</div>
 
       <h4>3. Micro-Interactions &amp; Accessibility Built In</h4>
-      <p>Speed is only half the storyâ€”interfaces also need to feel intentional. I pair lightweight CSS transitions with keyboard ergonomics: <code>Escape</code> always dismisses active modals, <code>Ctrl+K</code> opens quick navigation, and interactive controls use semantic <code>&lt;button&gt;</code> and <code>&lt;a&gt;</code> elements with visible focus rings rather than clickable <code>&lt;div&gt;</code> tags.</p>
+      <p>Speed is only half the story—interfaces also need to feel intentional. I pair lightweight CSS transitions with keyboard ergonomics: <code>Escape</code> always dismisses active modals, <code>Ctrl+K</code> opens quick navigation, and interactive controls use semantic <code>&lt;button&gt;</code> and <code>&lt;a&gt;</code> elements with visible focus rings rather than clickable <code>&lt;div&gt;</code> tags.</p>
 
       <div class="article-callout"><strong>Engineering Principle:</strong> Write every component so another frontend engineer can open the file, understand its state flow in 30 seconds, and extend it without introducing layout regressions.</div>`
   },
   {
-    meta: 'Tailwind CSS, HTML5, CSS3, Grid & Flexbox â€¢ 2 min read',
+    meta: 'Tailwind CSS, HTML5, CSS3, Grid & Flexbox • 2 min read',
     title: 'How I Build Responsive Layouts with Tailwind, Grid & Flexbox',
     html: `
-      <p>Responsive web design isn't about shrinking a desktop layout until it barely fits on a phoneâ€”it's about building an <strong>intrinsic layout architecture</strong> where every viewport from 360px mobile to 1440px+ ultrawide feels purpose-built. That starts with clean semantic HTML5 and a deliberate split between CSS Grid and Flexbox.</p>
+      <p>Responsive web design isn't about shrinking a desktop layout until it barely fits on a phone—it's about building an <strong>intrinsic layout architecture</strong> where every viewport from 360px mobile to 1440px+ ultrawide feels purpose-built. That starts with clean semantic HTML5 and a deliberate split between CSS Grid and Flexbox.</p>
 
       <h4>1. Semantic HTML5 as the Structural Skeleton</h4>
       <p>Before styling a single card, I verify the document outline: one <code>&lt;h1&gt;</code> per page, proper landmarks (<code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;aside&gt;</code>, <code>&lt;footer&gt;</code>), and explicit <code>&lt;label&gt;</code> associations on every form input. Clean semantics give screen readers, keyboard users, and search engines a reliable map before CSS even loads.</p>
 
       <h4>2. Two-Dimensional Grid, One-Dimensional Flexbox</h4>
-      <p>Most layout bugs happen when developers force Flexbox to do Grid's jobâ€”or vice versa. My rule of thumb across both vanilla CSS3 and <strong>Tailwind CSS</strong> is simple:</p>
+      <p>Most layout bugs happen when developers force Flexbox to do Grid's job—or vice versa. My rule of thumb across both vanilla CSS3 and <strong>Tailwind CSS</strong> is simple:</p>
       <ul>
         <li><strong>CSS Grid owns the macro layout:</strong> 12-column bento shells, asymmetric hero splits (8 cols / 4 cols), 3-pane trading desks (watchlist, chart, order ticket), and responsive <code>auto-fit</code> card grids.</li>
         <li><strong>Flexbox owns micro alignment:</strong> Navbar pill groups, button icon-and-label centering, card footers pinned to the bottom via <code>flex: 1</code>, and wrapping badge rows.</li>
@@ -216,13 +216,13 @@ const getBagSummary = (items, promoCode) =&gt; {
       <h4>3. Fluid Typography &amp; Tokenized Spacing</h4>
       <p>Instead of writing brittle font-size overrides at five breakpoints, I use <code>clamp()</code> for display headings and CSS custom properties (or Tailwind theme tokens) for surface colors, borders, and radii. Combined with <code>scroll-margin-top</code> for sticky headers and <code>prefers-reduced-motion</code> guards, the result is a layout that feels calm, balanced, and rock-solid on every device.</p>
 
-      <div class="article-callout"><strong>Layout Checklist:</strong> Test at 360px, 768px, 1024px, and 1440pxâ€”verify zero horizontal scroll, readable 45â€“75ch line lengths, and comfortable 40px+ touch targets on mobile.</div>`
+      <div class="article-callout"><strong>Layout Checklist:</strong> Test at 360px, 768px, 1024px, and 1440px—verify zero horizontal scroll, readable 45–75ch line lengths, and comfortable 40px+ touch targets on mobile.</div>`
   },
   {
-    meta: 'Figma UI/UX & Design Systems â€¢ 2 min read',
+    meta: 'Figma UI/UX & Design Systems • 2 min read',
     title: 'How I Translate Figma Prototypes Into Production Code',
     html: `
-      <p>Wearing both the <strong>Web Designer</strong> and <strong>Frontend Developer</strong> hats changes how I work inside <strong>Figma</strong>. Rather than painting static mockups that are painful to engineer later, I design components the exact same way a browser renders themâ€”using constraints, Auto Layout, and semantic tokens from the very first frame.</p>
+      <p>Wearing both the <strong>Web Designer</strong> and <strong>Frontend Developer</strong> hats changes how I work inside <strong>Figma</strong>. Rather than painting static mockups that are painful to engineer later, I design components the exact same way a browser renders them—using constraints, Auto Layout, and semantic tokens from the very first frame.</p>
 
       <h4>1. Mirror CSS Box Models Inside Figma Auto Layout</h4>
       <p>Every frame I build in Figma maps directly to a Flexbox or Grid container in code. Padding values follow an 8px spatial scale (<code>8</code>, <code>12</code>, <code>16</code>, <code>24</code>, <code>32</code>), fill containers map to <code>flex: 1</code> or <code>width: 100%</code>, and hug-contents frames map to intrinsic sizing. Because the geometry already matches CSS, translating a hero section or checkout drawer into React and Tailwind takes a fraction of the usual time.</p>
@@ -250,7 +250,7 @@ const getBagSummary = (items, promoCode) =&gt; {
       <div class="article-callout"><strong>Handoff Rule:</strong> When Figma variables map 1-to-1 to CSS custom properties and every interactive state is specified upfront, visual QA becomes a quick sanity check instead of a rewrite.</div>`
   },
   {
-    meta: 'Git, GitHub & REST API Integration â€¢ 2 min read',
+    meta: 'Git, GitHub & REST API Integration • 2 min read',
     title: 'How I Ship Clean Code with Git, GitHub & REST APIs',
     html: `
       <p>Strong visual craft gets attention, but reliable engineering habits are what teams trust in production. Whether I'm collaborating with backend engineers on an API release or shipping an independent web application, I rely on disciplined <strong>Git/GitHub workflows</strong> and defensive <strong>REST API integration</strong> patterns.</p>
@@ -264,7 +264,7 @@ const getBagSummary = (items, promoCode) =&gt; {
       </ul>
 
       <h4>2. Defensive REST API Fetching</h4>
-      <p>Real networks are unpredictableâ€”requests time out, payloads change, and users double-click submit buttons. I wrap API calls in a clean async helper that checks <code>res.ok</code>, supports request cancellation with <code>AbortController</code>, and surfaces clear UI states for loading, empty data, and retryable errors:</p>
+      <p>Real networks are unpredictable—requests time out, payloads change, and users double-click submit buttons. I wrap API calls in a clean async helper that checks <code>res.ok</code>, supports request cancellation with <code>AbortController</code>, and surfaces clear UI states for loading, empty data, and retryable errors:</p>
       <div class="article-code">async function fetchJson(url, { signal } = {}) {
   const res = await fetch(url, { headers: { Accept: 'application/json' }, signal });
   if (!res.ok) throw new Error(\`Request failed (\${res.status})\`);
@@ -274,7 +274,7 @@ const getBagSummary = (items, promoCode) =&gt; {
       <h4>3. Shipping Like an Owner</h4>
       <p>Before sharing any live URL with a recruiter, client, or engineering lead, I run a final production pass: verify every external link opens safely with <code>rel="noopener noreferrer"</code>, confirm console output is clean, test interactive flows end-to-end, and make sure the repository README clearly explains the architecture and live preview URL.</p>
 
-      <div class="article-callout"><strong>Shipping Standard:</strong> Treat every push to <code>main</code> as productionâ€”clean diff, verified links, resilient error handling, and zero broken views on desktop or mobile.</div>`
+      <div class="article-callout"><strong>Shipping Standard:</strong> Treat every push to <code>main</code> as production—clean diff, verified links, resilient error handling, and zero broken views on desktop or mobile.</div>`
   }
 ];
 let currentBlogIndex = 0;
@@ -345,7 +345,7 @@ function handleContactSubmit(e) {
   const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
   const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${msg}`);
   const notice = document.getElementById('contactNotice');
-  notice.innerHTML = `Thanks, ${name}! Your message is ready â€” <a href="mailto:davidodemilin96@gmail.com?subject=${subject}&body=${body}" style="color:#f5b942; text-decoration:underline; font-weight:700;">click here to open in your email app</a> or reach me directly at <strong>davidodemilin96@gmail.com</strong>.`;
+  notice.innerHTML = `Thanks, ${name}! Your message is ready — <a href="mailto:davidodemilin96@gmail.com?subject=${subject}&body=${body}" style="color:#f5b942; text-decoration:underline; font-weight:700;">click here to open in your email app</a> or reach me directly at <strong>davidodemilin96@gmail.com</strong>.`;
   notice.style.display = 'block';
   e.target.reset();
 }
