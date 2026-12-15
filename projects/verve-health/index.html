@@ -1,166 +1,459 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VERVE CARE — Book Verified Doctors &amp; Video Consultations</title>
+  <title>VERVE — Telehealth &amp; Digital Clinical Care Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+  </style>
 </head>
-<body>
-  <header class="vv-nav">
-    <div class="vv-nav-inner">
-      <a href="index.html" class="vv-brand"><span class="vv-plus">+</span>VERVE<span>CARE</span></a>
-      <nav class="vv-links" aria-label="Primary">
-        <a href="#directory">Find a Doctor</a>
-        <a href="#how-it-works">How It Works</a>
-        <a href="#insurance">Insurance</a>
-        <a href="#my-visits">My Visits (<span id="navVisitCount">0</span>)</a>
+<body class="bg-[#f4f9f7] text-slate-900 antialiased">
+  <!-- TOP HIPAA BANNER -->
+  <div class="bg-emerald-950 text-emerald-100 text-[11px] tracking-wider text-center py-2 px-4 font-medium">
+    24/7 SAME-DAY VIDEO CONSULTATIONS &bull; HIPAA-ALIGNED CARE PORTAL &bull; DIRECT LAB &amp; PHARMACY SYNC
+  </div>
+
+  <!-- STICKY HEADER -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-emerald-100">
+    <div class="max-w-6xl mx-auto px-3 sm:px-5 py-3 flex items-center justify-between gap-2">
+      <a href="#hub" class="flex items-center gap-2 shrink-0">
+        <span class="w-8 h-8 rounded-xl bg-emerald-50 border border-emerald-200 grid place-items-center">
+          <svg width="18" height="18" viewBox="0 0 48 48" fill="none">
+            <path d="M9 25H16L21 14L27 34L32 25H39" stroke="#059669" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="font-extrabold text-lg sm:text-xl tracking-tight text-emerald-950">VERVE<span class="hidden sm:inline text-[11px] font-semibold text-emerald-600 ml-1">HEALTH</span></span>
+      </a>
+
+      <nav aria-label="Verve sections" class="hidden lg:flex items-center gap-1 bg-emerald-50/70 p-1 rounded-full border border-emerald-100">
+        <a href="#hub" class="text-xs font-semibold text-slate-600 hover:text-emerald-950 hover:bg-white px-3.5 py-1.5 rounded-full transition">Care Hub</a>
+        <a href="#specialists" class="text-xs font-semibold text-slate-600 hover:text-emerald-950 hover:bg-white px-3.5 py-1.5 rounded-full transition">Specialists</a>
+        <a href="#labs" class="text-xs font-semibold text-slate-600 hover:text-emerald-950 hover:bg-white px-3.5 py-1.5 rounded-full transition">Lab Results</a>
+        <a href="#prescriptions" class="text-xs font-semibold text-slate-600 hover:text-emerald-950 hover:bg-white px-3.5 py-1.5 rounded-full transition">Prescriptions</a>
+        <a href="#faq" class="text-xs font-semibold text-slate-600 hover:text-emerald-950 hover:bg-white px-3.5 py-1.5 rounded-full transition">FAQ</a>
       </nav>
-      <div class="vv-nav-right">
-        <a href="../../index.html" onclick="if(window.opener&&!window.opener.closed){event.preventDefault();window.opener.focus();window.close();}" class="vv-back">&larr; Portfolio</a>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <a href="https://david-ui-portfolio.vercel.app/" onclick="return closeToPortfolio(event)" class="whitespace-nowrap text-[11px] sm:text-xs font-semibold text-slate-600 hover:text-emerald-950 px-2.5 sm:px-3 py-1.5 rounded-full border border-slate-200 transition">
+          &larr; Portfolio
+        </a>
+        <button type="button" onclick="openApptDrawer()" class="whitespace-nowrap bg-emerald-700 hover:bg-emerald-600 text-white text-[11px] sm:text-xs font-bold px-3 sm:px-4 py-1.5 sm:py-2 rounded-full inline-flex items-center gap-1.5 transition">
+          <span>Visits</span>
+          <span id="apptBadge" class="bg-emerald-950 text-emerald-200 text-[10px] px-1.5 py-0.5 rounded-full">1</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- MOBILE NAV STRIP -->
+    <div class="lg:hidden border-t border-emerald-100 bg-white overflow-x-auto">
+      <div class="max-w-6xl mx-auto px-3 py-2 flex items-center gap-2 whitespace-nowrap">
+        <a href="#hub" class="text-[11px] font-semibold text-emerald-900 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">Care Hub</a>
+        <a href="#specialists" class="text-[11px] font-semibold text-emerald-900 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">Specialists</a>
+        <a href="#labs" class="text-[11px] font-semibold text-emerald-900 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">Lab Results</a>
+        <a href="#prescriptions" class="text-[11px] font-semibold text-emerald-900 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">Prescriptions</a>
+        <a href="#faq" class="text-[11px] font-semibold text-emerald-900 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">FAQ</a>
       </div>
     </div>
   </header>
 
-  <section class="vv-hero-wrap">
-    <div class="vv-hero">
-      <div class="vv-kicker">TRUSTED DIGITAL CLINIC &bull; SAME-DAY CARE</div>
-      <h1>Book Local &amp; Online Doctors Who Take Your Insurance.</h1>
-      <p>Search board-certified physicians by condition, specialty, or HMO plan. Compare real patient reviews, transparent consultation fees, and verified same-day video or clinic slots.</p>
+  <main class="max-w-6xl mx-auto px-4 sm:px-5 py-8 space-y-14">
+    <!-- 1. CARE HUB HERO + VITALS -->
+    <section id="hub" class="scroll-mt-28">
+      <div class="bg-emerald-950 text-white rounded-3xl p-6 sm:p-10 grid lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7">
+          <span class="inline-block text-[11px] font-bold tracking-[0.16em] text-emerald-300 bg-emerald-900/70 border border-emerald-800 px-3 py-1 rounded-full uppercase">
+            PATIENT CARE PORTAL &bull; ONE MEDICAL INSPIRED
+          </span>
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.08] mt-4 mb-4">
+            Modern Clinical Care, Built Around Your Day.
+          </h1>
+          <p class="text-sm text-emerald-100/80 max-w-xl leading-relaxed mb-6">
+            Book same-day HD video consultations with 12 board-certified specialists, track daily biometric vitals, review lab biomarkers, and request 1-click pharmacy refills.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <a href="#specialists" class="bg-emerald-400 hover:bg-emerald-300 text-emerald-950 text-xs font-extrabold px-5 py-3 rounded-full transition">
+              Find a Specialist (12) &darr;
+            </a>
+            <button type="button" onclick="openVitalsModal()" class="bg-white text-emerald-950 hover:bg-emerald-50 text-xs font-bold px-5 py-3 rounded-full transition">
+              + Log Today&apos;s Vitals
+            </button>
+            <a href="#labs" class="border border-emerald-700 hover:border-emerald-400 text-xs font-semibold px-5 py-3 rounded-full transition">
+              View Lab Results
+            </a>
+          </div>
+        </div>
 
-      <!-- ZOCDOC-STYLE UNIFIED SEARCH BAR -->
-      <div class="vv-search-dock">
-        <input type="search" id="docSearch" placeholder="Condition, doctor, or specialty (e.g. heart, skin, anxiety, child)..." oninput="renderDoctors()" />
-        <select id="insFilter" onchange="renderDoctors()" aria-label="Insurance plan">
-          <option value="All">All Insurance / Self-Pay</option>
-          <option value="AXA Mansard">AXA Mansard HMO</option>
-          <option value="Hygeia HMO">Hygeia HMO</option>
-          <option value="Reliance HMO">Reliance HMO</option>
-          <option value="Bupa Global">Bupa Global</option>
-        </select>
-        <select id="modeFilter" onchange="renderDoctors()" aria-label="Visit mode">
-          <option value="All">Video &amp; In-Clinic</option>
-          <option value="Video">Video Visit</option>
-          <option value="In-Clinic">In-Clinic</option>
-        </select>
-      </div>
-
-      <div class="vv-trust-bar">
-        <span><strong>4.95&#9733;</strong> Verified Patient Rating</span>
-        <span><strong>15 min</strong> Avg. Video Wait Time</span>
-        <span><strong>120+</strong> Licensed MDs &amp; Specialists</span>
-        <span><strong>Encrypted</strong> Clinical Records</span>
-      </div>
-    </div>
-  </section>
-
-  <main class="vv-main">
-    <!-- MY BOOKED VISITS -->
-    <section id="my-visits" class="vv-booked-panel" style="display:none;">
-      <div class="vv-sec-head">
-        <div>
-          <span class="vv-kicker">PATIENT PORTAL</span>
-          <h2>Your Upcoming Appointments</h2>
+        <div class="lg:col-span-5 bg-emerald-900/60 border border-emerald-800 rounded-2xl p-5 space-y-3">
+          <div class="flex justify-between items-center text-xs">
+            <span class="font-bold text-emerald-300 uppercase tracking-wider">Patient Biometric Summary</span>
+            <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">OPTIMAL</span>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="bg-emerald-950/80 border border-emerald-800/80 rounded-xl p-3.5">
+              <div class="text-[11px] text-emerald-300/80">Resting Heart Rate</div>
+              <div id="vHr" class="text-2xl font-extrabold mt-1">66 bpm</div>
+              <div class="text-[10px] text-emerald-400 mt-0.5">Normal sinus rhythm</div>
+            </div>
+            <div class="bg-emerald-950/80 border border-emerald-800/80 rounded-xl p-3.5">
+              <div class="text-[11px] text-emerald-300/80">Blood Pressure</div>
+              <div id="vBp" class="text-2xl font-extrabold mt-1">118/76</div>
+              <div class="text-[10px] text-emerald-400 mt-0.5">mmHg &bull; Healthy</div>
+            </div>
+            <div class="bg-emerald-950/80 border border-emerald-800/80 rounded-xl p-3.5">
+              <div class="text-[11px] text-emerald-300/80">Blood Oxygen</div>
+              <div id="vSpo2" class="text-2xl font-extrabold mt-1">99%</div>
+              <div class="text-[10px] text-emerald-400 mt-0.5">SpO2 Verified</div>
+            </div>
+            <div class="bg-emerald-950/80 border border-emerald-800/80 rounded-xl p-3.5">
+              <div class="text-[11px] text-emerald-300/80">Sleep Recovery</div>
+              <div id="vSleep" class="text-2xl font-extrabold mt-1">8h 10m</div>
+              <div class="text-[10px] text-emerald-400 mt-0.5">92% efficiency</div>
+            </div>
+          </div>
         </div>
       </div>
-      <div id="bookedList" class="vv-booked-list"></div>
     </section>
 
-    <!-- SPECIALTY FILTER & DOCTOR DIRECTORY -->
-    <section id="directory">
-      <div class="vv-dir-head">
+    <!-- 2. 12 VERIFIED SPECIALISTS -->
+    <section id="specialists" class="scroll-mt-28">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-5">
         <div>
-          <span class="vv-kicker">VERIFIED SPECIALISTS</span>
-          <h2>Available Doctors &amp; Real-Time Slots</h2>
+          <span class="text-[11px] font-bold text-emerald-700 uppercase tracking-[0.16em]">01 / CLINICAL DIRECTORY</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">Board-Certified Specialists <span id="docCount" class="text-base font-normal text-slate-500">(12 available)</span></h2>
         </div>
-        <span id="docCount" style="font-size:13px; color:#64748b; font-weight:600;">Showing 9 doctors</span>
       </div>
 
-      <div class="vv-chips" style="margin-bottom:20px;">
-        <button type="button" class="vv-chip active" onclick="setSpec('All', this)">All Specialties (9)</button>
-        <button type="button" class="vv-chip" onclick="setSpec('Cardiology', this)">Cardiology</button>
-        <button type="button" class="vv-chip" onclick="setSpec('Dermatology', this)">Dermatology</button>
-        <button type="button" class="vv-chip" onclick="setSpec('Mental Health', this)">Mental Health</button>
-        <button type="button" class="vv-chip" onclick="setSpec('Pediatrics', this)">Pediatrics</button>
-        <button type="button" class="vv-chip" onclick="setSpec('General Care', this)">General Care</button>
+      <div class="bg-white border border-emerald-100 rounded-2xl p-3.5 mb-6 flex flex-wrap items-center justify-between gap-3">
+        <div id="specPills" class="flex flex-wrap gap-2"></div>
+        <input id="docSearch" type="search" placeholder="Search doctor, specialty, hospital..." class="w-full sm:w-64 bg-slate-50 border border-slate-200 rounded-full px-4 py-1.5 text-xs outline-none focus:border-emerald-600" />
       </div>
 
-      <div class="vv-grid" id="doctorGrid"></div>
+      <div id="docsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
     </section>
 
-    <!-- HOW IT WORKS -->
-    <section id="how-it-works" class="vv-section-box">
-      <span class="vv-kicker">HOW VERVE CARE WORKS</span>
-      <h2>From Symptoms to Prescription in 3 Simple Steps</h2>
-      <div class="vv-steps-grid">
-        <article class="vv-step"><span>01</span><h3>Filter by Specialty &amp; HMO</h3><p>Search by symptom or doctor name and verify whether your insurance plan is accepted before booking.</p></article>
-        <article class="vv-step"><span>02</span><h3>Pick a Real-Time Slot</h3><p>Reserve a same-day HD video visit or in-clinic appointment with upfront consultation pricing.</p></article>
-        <article class="vv-step"><span>03</span><h3>Consult &amp; Receive Care Plan</h3><p>Join your encrypted video room directly in the browser and get digital prescriptions sent to your pharmacy.</p></article>
+    <!-- 3. INTERACTIVE LAB RESULTS -->
+    <section id="labs" class="scroll-mt-28">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-5">
+        <div>
+          <span class="text-[11px] font-bold text-emerald-700 uppercase tracking-[0.16em]">02 / DIAGNOSTICS</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">Recent Lab Results &amp; Biomarkers</h2>
+        </div>
+        <button type="button" onclick="showToast('Downloaded Clinical_Lab_Report_2026.pdf')" class="bg-white border border-emerald-200 hover:border-emerald-700 text-xs font-bold px-4 py-2 rounded-full transition">
+          Download PDF Summary &darr;
+        </button>
       </div>
+      <div id="labsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
 
-    <!-- ACCEPTED INSURANCE -->
-    <section id="insurance" class="vv-ins-strip">
-      <div>
-        <span class="vv-kicker">ACCEPTED INSURANCE &amp; HMO NETWORKS</span>
-        <h2>Covered by Leading Health Plans</h2>
+    <!-- 4. PRESCRIPTIONS & 1-CLICK REFILL -->
+    <section id="prescriptions" class="scroll-mt-28">
+      <div class="mb-5">
+        <span class="text-[11px] font-bold text-emerald-700 uppercase tracking-[0.16em]">03 / PHARMACY SYNC</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">Active Prescriptions &amp; Refills</h2>
       </div>
-      <div class="vv-ins-logos">
-        <span>AXA Mansard</span>
-        <span>Hygeia HMO</span>
-        <span>Reliance HMO</span>
-        <span>Bupa Global</span>
-        <span>Leadway Health</span>
-        <span>Self-Pay Transparent</span>
-      </div>
+      <div id="rxGrid" class="grid sm:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- 5. PATIENT FAQ -->
+    <section id="faq" class="scroll-mt-28 max-w-3xl">
+      <span class="text-[11px] font-bold text-emerald-700 uppercase tracking-[0.16em]">04 / PATIENT SUPPORT</span>
+      <h2 class="text-2xl sm:text-3xl font-extrabold mt-1 mb-5">Insurance, Privacy &amp; Telehealth FAQ</h2>
+      <div id="faqList" class="space-y-3"></div>
     </section>
   </main>
 
-  <footer class="vv-footer">
-    <span>&copy; 2026 Verve Care Digital Health &bull; Encrypted Patient Portal</span>
-    <a href="../../index.html" onclick="if(window.opener&&!window.opener.closed){event.preventDefault();window.opener.focus();window.close();}">&larr; Back to David Odemilin Portfolio</a>
+  <footer class="border-t border-emerald-100 bg-white mt-16">
+    <div class="max-w-6xl mx-auto px-5 py-8 flex flex-wrap justify-between items-center gap-4 text-xs text-slate-500">
+      <span>&copy; 2026 VERVE Health Portal &bull; Engineered by David Odemilin</span>
+      <a href="https://david-ui-portfolio.vercel.app/" onclick="return closeToPortfolio(event)" class="text-emerald-700 font-bold">&larr; Return to Portfolio</a>
+    </div>
   </footer>
 
-  <!-- BOOKING CONFIRMATION MODAL -->
-  <div class="vv-modal-bg" id="bookModal" onclick="if(event.target===this) closeBookModal()">
-    <div class="vv-modal">
-      <span class="vv-kicker">CONFIRM CLINICAL APPOINTMENT</span>
-      <h2 id="bmDoctor" style="margin:4px 0;">Dr. Name</h2>
-      <p id="bmMeta" style="font-size:13px; color:#64748b; margin-bottom:14px;"></p>
-      <form onsubmit="confirmAppointment(event)" class="vv-form">
-        <label>Patient Full Name<input type="text" id="pName" required placeholder="e.g. David Odemilin" /></label>
-        <label>Reason for Visit<input type="text" id="pReason" required placeholder="e.g. Routine checkup, skin consultation, blood pressure..." /></label>
-        <label>Payment / HMO Plan
-          <select id="pIns">
-            <option>Self-Pay (Upfront Fee)</option>
-            <option>AXA Mansard HMO</option>
-            <option>Hygeia HMO</option>
-            <option>Reliance HMO</option>
-            <option>Bupa Global</option>
+  <!-- BOOK CONSULTATION MODAL -->
+  <div id="consultModal" class="hidden fixed inset-0 z-50 bg-black/55 flex items-center justify-center p-4" onclick="closeConsult()">
+    <div class="bg-white border border-emerald-100 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4" onclick="event.stopPropagation()">
+      <div class="flex justify-between items-start border-b border-slate-200 pb-3">
+        <div>
+          <div id="cSpec" class="text-[11px] font-bold text-emerald-700 uppercase"></div>
+          <h3 id="cName" class="text-lg font-extrabold"></h3>
+        </div>
+        <button type="button" onclick="closeConsult()" class="text-2xl text-slate-400 leading-none">&times;</button>
+      </div>
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="block font-semibold mb-1.5">Select Available Slot</label>
+          <div id="cSlots" class="flex flex-wrap gap-2"></div>
+        </div>
+        <div>
+          <label class="block font-semibold mb-1">Consultation Mode</label>
+          <select id="cMode" class="w-full border border-slate-200 rounded-xl px-3 py-2">
+            <option>HD Video Consultation</option>
+            <option>In-Clinic Visit</option>
           </select>
-        </label>
-        <button type="submit" class="vv-btn-primary">Confirm Appointment</button>
+        </div>
+        <div>
+          <label class="block font-semibold mb-1">Reason for Visit</label>
+          <input id="cReason" placeholder="e.g. Annual checkup, lab review..." class="w-full border border-slate-200 rounded-xl px-3 py-2 outline-none focus:border-emerald-600" />
+        </div>
+      </div>
+      <button type="button" onclick="confirmConsult()" class="w-full bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-bold py-3 rounded-xl transition">
+        Confirm Appointment &rarr;
+      </button>
+    </div>
+  </div>
+
+  <!-- LOG VITALS MODAL -->
+  <div id="vitalsModal" class="hidden fixed inset-0 z-50 bg-black/55 flex items-center justify-center p-4" onclick="closeVitalsModal()">
+    <div class="bg-white border border-emerald-100 rounded-3xl max-w-md w-full p-6 shadow-2xl" onclick="event.stopPropagation()">
+      <div class="flex justify-between items-center border-b border-slate-200 pb-3 mb-4">
+        <h3 class="text-lg font-extrabold">Log Daily Vitals</h3>
+        <button type="button" onclick="closeVitalsModal()" class="text-2xl text-slate-400 leading-none">&times;</button>
+      </div>
+      <form onsubmit="saveVitals(event)" class="space-y-3 text-xs">
+        <div class="grid grid-cols-2 gap-3">
+          <div><label class="block font-semibold mb-1">Heart Rate (bpm)</label><input id="inHr" type="number" value="64" required class="w-full border border-slate-200 rounded-xl px-3 py-2" /></div>
+          <div><label class="block font-semibold mb-1">Blood Pressure</label><input id="inBp" value="116/74" required class="w-full border border-slate-200 rounded-xl px-3 py-2" /></div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div><label class="block font-semibold mb-1">SpO2 (%)</label><input id="inSpo2" type="number" value="99" max="100" required class="w-full border border-slate-200 rounded-xl px-3 py-2" /></div>
+          <div><label class="block font-semibold mb-1">Sleep Duration</label><input id="inSleep" value="8h 25m" required class="w-full border border-slate-200 rounded-xl px-3 py-2" /></div>
+        </div>
+        <button type="submit" class="w-full bg-emerald-700 hover:bg-emerald-600 text-white font-bold py-3 rounded-xl mt-2">Update Biometric Summary</button>
       </form>
     </div>
   </div>
 
-  <!-- VIDEO CONSULTATION ROOM MODAL -->
-  <div class="vv-modal-bg" id="videoModal" onclick="if(event.target===this) closeVideoRoom()">
-    <div class="vv-modal" style="background:#0f172a; color:#fff; max-width:460px;">
-      <span class="vv-kicker" style="color:#5eead4;">ENCRYPTED HD TELEHEALTH ROOM</span>
-      <h2 id="vrTitle" style="margin:6px 0;">Connecting...</h2>
-      <div style="background:#1e293b; border-radius:14px; padding:36px 20px; text-align:center; margin:14px 0;">
-        <div style="width:62px; height:62px; border-radius:50%; background:#0d9488; margin:0 auto 12px; display:grid; place-items:center; font-size:24px; font-weight:800;">MD</div>
-        <p style="font-size:13.5px; color:#cbd5e1;">Your camera &amp; audio are ready. Your physician will join within 2 minutes.</p>
+  <!-- APPOINTMENTS DRAWER -->
+  <div id="apptDrawer" class="hidden fixed inset-0 z-50 bg-black/50 flex justify-end" onclick="closeApptDrawer()">
+    <aside class="w-full max-w-md bg-white h-full p-6 flex flex-col overflow-y-auto" onclick="event.stopPropagation()">
+      <div class="flex justify-between items-center pb-4 border-b border-slate-200">
+        <h2 class="text-xl font-extrabold">Upcoming Visits</h2>
+        <button type="button" onclick="closeApptDrawer()" class="text-2xl text-slate-400">&times;</button>
       </div>
-      <button type="button" class="vv-btn-primary" style="background:#dc2626;" onclick="closeVideoRoom()">Leave Waiting Room</button>
-    </div>
+      <div id="apptList" class="divide-y divide-slate-200 mt-3"></div>
+    </aside>
   </div>
 
-  <div class="vv-toast" id="vvToast"></div>
-  <script src="app.js"></script>
+  <div id="toast" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-[60] pointer-events-none bg-emerald-950 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-xl whitespace-nowrap"></div>
+
+  <script>
+    const DOCTORS = [
+      { id: 1, name: 'Dr. Amara Okafor, MD', spec: 'Cardiology', hospital: 'St. Jude Clinical Center', rating: 4.98, exp: '14 yrs', fee: 85, slots: ['Today 3:30 PM', 'Today 5:00 PM', 'Tomorrow 10:00 AM'], img: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=500&q=80' },
+      { id: 2, name: 'Dr. Ethan Brooks, MD', spec: 'Primary Care', hospital: 'Verve Flagship Clinic', rating: 4.95, exp: '11 yrs', fee: 60, slots: ['Today 2:15 PM', 'Today 4:45 PM', 'Tomorrow 9:30 AM'], img: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=500&q=80' },
+      { id: 3, name: 'Dr. Priya Nair, MD', spec: 'Dermatology', hospital: 'ClearSkin Medical', rating: 4.97, exp: '9 yrs', fee: 75, slots: ['Today 6:00 PM', 'Tomorrow 11:00 AM', 'Thu 2:00 PM'], img: 'https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=500&q=80' },
+      { id: 4, name: 'Dr. Marcus Vance, PsyD', spec: 'Mental Health', hospital: 'MindBridge Telehealth', rating: 4.96, exp: '12 yrs', fee: 90, slots: ['Today 4:00 PM', 'Tomorrow 1:00 PM', 'Fri 10:30 AM'], img: 'https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&w=500&q=80' },
+      { id: 5, name: 'Dr. Sophia Chen, MD', spec: 'Pediatrics', hospital: 'Harbor Children Health', rating: 4.99, exp: '15 yrs', fee: 70, slots: ['Today 3:00 PM', 'Tomorrow 8:45 AM', 'Tomorrow 3:15 PM'], img: 'https://images.unsplash.com/photo-1651008376811-b90baee60c1f?auto=format&fit=crop&w=500&q=80' },
+      { id: 6, name: 'Dr. David Mensah, MD', spec: 'Primary Care', hospital: 'Abuja Metro Telemed', rating: 4.94, exp: '10 yrs', fee: 55, slots: ['Today 2:45 PM', 'Today 5:30 PM', 'Tomorrow 11:30 AM'], img: 'https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=500&q=80' },
+      { id: 7, name: 'Dr. Clara Lindqvist, MD', spec: 'Cardiology', hospital: 'Nordic Heart Institute', rating: 4.97, exp: '16 yrs', fee: 95, slots: ['Tomorrow 10:15 AM', 'Tomorrow 2:30 PM', 'Fri 9:00 AM'], img: 'https://images.unsplash.com/photo-1527613426441-4da17471b66d?auto=format&fit=crop&w=500&q=80' },
+      { id: 8, name: 'Dr. Omar Hassan, MD', spec: 'Dermatology', hospital: 'Lumiere Derm Group', rating: 4.92, exp: '8 yrs', fee: 70, slots: ['Today 5:15 PM', 'Tomorrow 12:00 PM', 'Thu 4:00 PM'], img: 'https://images.unsplash.com/photo-1582750433449-648ed127bb54?auto=format&fit=crop&w=500&q=80' },
+      { id: 9, name: 'Dr. Rachel Adams, PhD', spec: 'Mental Health', hospital: 'CalmPath Behavioral', rating: 4.96, exp: '13 yrs', fee: 85, slots: ['Today 6:30 PM', 'Tomorrow 3:00 PM', 'Fri 1:00 PM'], img: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=500&q=80' },
+      { id: 10, name: 'Dr. Kenji Sato, MD', spec: 'Primary Care', hospital: 'Pacific Preventive Care', rating: 4.95, exp: '11 yrs', fee: 65, slots: ['Today 3:45 PM', 'Tomorrow 9:00 AM', 'Thu 11:00 AM'], img: 'https://images.unsplash.com/photo-1618498082410-b4aa22193b38?auto=format&fit=crop&w=500&q=80' },
+      { id: 11, name: 'Dr. Nadia Bello, MD', spec: 'Pediatrics', hospital: 'Lagos Family Practice', rating: 4.98, exp: '12 yrs', fee: 60, slots: ['Today 4:30 PM', 'Tomorrow 10:30 AM', 'Thu 1:30 PM'], img: 'https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=500&q=80' },
+      { id: 12, name: 'Dr. Lucas Meyer, MD', spec: 'Cardiology', hospital: 'Zurich Vascular Clinic', rating: 4.96, exp: '17 yrs', fee: 105, slots: ['Tomorrow 11:45 AM', 'Thu 3:00 PM', 'Fri 2:00 PM'], img: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=500&q=80' }
+    ];
+
+    const LABS = [
+      { name: 'HbA1c (Glucose Avg)', val: '5.1%', range: '4.0 – 5.6%', status: 'Optimal', pct: 68 },
+      { name: 'Total Cholesterol', val: '174 mg/dL', range: '< 200 mg/dL', status: 'Optimal', pct: 74 },
+      { name: 'Vitamin D (25-OH)', val: '46 ng/mL', range: '30 – 80 ng/mL', status: 'Optimal', pct: 62 },
+      { name: 'Thyroid TSH', val: '1.8 mIU/L', range: '0.4 – 4.0 mIU/L', status: 'Optimal', pct: 55 },
+      { name: 'Serum Ferritin', val: '82 ng/mL', range: '30 – 300 ng/mL', status: 'Optimal', pct: 58 },
+      { name: 'hs-CRP Inflammation', val: '0.4 mg/L', range: '< 1.0 mg/L', status: 'Low Risk', pct: 85 }
+    ];
+
+    let prescriptions = [
+      { id: 1, name: 'Vitamin D3 2000 IU', dose: '1 capsule daily with meal', pharmacy: 'Verve Express Pharmacy', refills: 3, requested: false },
+      { id: 2, name: 'Omega-3 EPA/DHA 1000mg', dose: '1 softgel daily', pharmacy: 'Verve Express Pharmacy', refills: 2, requested: false },
+      { id: 3, name: 'Cetirizine 10mg (Allergy)', dose: 'As needed once daily', pharmacy: 'MedPlus Central', refills: 4, requested: false },
+      { id: 4, name: 'Magnesium Glycinate 300mg', dose: '1 tablet before sleep', pharmacy: 'Verve Express Pharmacy', refills: 2, requested: false }
+    ];
+
+    let appointments = [
+      { doc: DOCTORS[0], slot: 'Tomorrow 10:00 AM', mode: 'HD Video Consultation', reason: 'Annual preventive cardiology review' }
+    ];
+
+    const FAQS = [
+      { q: 'How quickly can I connect with a doctor on VERVE?', a: 'Primary care and urgent video visits have same-day slots available within 30 minutes, 24/7.' },
+      { q: 'Are my lab results and video visits private and encrypted?', a: 'Yes — all clinical records and WebRTC video streams use end-to-end TLS 1.3 and AES-256 encryption following HIPAA safeguards.' },
+      { q: 'How do 1-click prescription refills work?', a: 'Tap "Request Refill" on any active prescription to send an instant electronic authorization to your linked pharmacy for same-day courier delivery.' }
+    ];
+
+    let activeSpec = 'All';
+    let selectedDoc = null;
+    let selectedSlot = '';
+    let openFaq = 0;
+
+    function closeToPortfolio(e) {
+      if (window.opener && !window.opener.closed) {
+        e.preventDefault();
+        try { window.opener.focus(); } catch {}
+        window.close();
+        return false;
+      }
+      return true;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window._vt);
+      window._vt = setTimeout(() => t.classList.add('hidden'), 2600);
+    }
+
+    function renderSpecPills() {
+      const specs = ['All', 'Primary Care', 'Cardiology', 'Dermatology', 'Mental Health', 'Pediatrics'];
+      document.getElementById('specPills').innerHTML = specs.map((s) => `
+        <button type="button" onclick="activeSpec='${s}'; renderSpecPills(); renderDocs();" class="px-3.5 py-1.5 rounded-full text-xs font-bold border transition ${
+          activeSpec === s ? 'bg-emerald-700 text-white border-emerald-700' : 'bg-emerald-50/50 text-slate-600 border-emerald-100 hover:border-emerald-700'
+        }">${s}</button>
+      `).join('');
+    }
+
+    function renderDocs() {
+      const q = document.getElementById('docSearch').value.trim().toLowerCase();
+      const list = DOCTORS.filter((d) => {
+        const sOk = activeSpec === 'All' || d.spec === activeSpec;
+        const qOk = !q || `${d.name} ${d.spec} ${d.hospital}`.toLowerCase().includes(q);
+        return sOk && qOk;
+      });
+      document.getElementById('docCount').textContent = `(${list.length} available)`;
+      document.getElementById('docsGrid').innerHTML = list.map((d) => `
+        <article class="bg-white border border-emerald-100 rounded-2xl p-5 flex flex-col justify-between gap-4 hover:shadow-md transition">
+          <div class="flex gap-3.5 items-center">
+            <img src="${d.img}" alt="${d.name}" class="w-16 h-16 rounded-2xl object-cover border border-emerald-100 shrink-0" />
+            <div class="min-w-0">
+              <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full uppercase">${d.spec}</span>
+              <h3 class="font-extrabold text-sm truncate mt-1">${d.name}</h3>
+              <div class="text-[11px] text-slate-500 truncate">${d.hospital}</div>
+              <div class="text-[11px] font-semibold mt-0.5">&#9733; ${d.rating} &bull; ${d.exp} &bull; $${d.fee}</div>
+            </div>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 text-xs">
+            <span class="text-[11px] text-emerald-700 font-semibold">Next: ${d.slots[0]}</span>
+            <button type="button" onclick="openConsult(${d.id})" class="bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition">Book Visit</button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function openConsult(id) {
+      selectedDoc = DOCTORS.find((d) => d.id === id);
+      if (!selectedDoc) return;
+      selectedSlot = selectedDoc.slots[0];
+      document.getElementById('cSpec').textContent = `${selectedDoc.spec} • $${selectedDoc.fee} copay`;
+      document.getElementById('cName').textContent = selectedDoc.name;
+      renderSlots();
+      document.getElementById('consultModal').classList.remove('hidden');
+    }
+
+    function renderSlots() {
+      document.getElementById('cSlots').innerHTML = selectedDoc.slots.map((s) => `
+        <button type="button" onclick="selectedSlot='${s}'; renderSlots();" class="px-3 py-1.5 rounded-xl text-xs font-bold border ${
+          selectedSlot === s ? 'bg-emerald-700 text-white border-emerald-700' : 'bg-slate-50 border-slate-200'
+        }">${s}</button>
+      `).join('');
+    }
+
+    function closeConsult() { document.getElementById('consultModal').classList.add('hidden'); }
+
+    function confirmConsult() {
+      const mode = document.getElementById('cMode').value;
+      const reason = document.getElementById('cReason').value.trim() || 'General clinical consultation';
+      appointments.unshift({ doc: selectedDoc, slot: selectedSlot, mode, reason });
+      document.getElementById('apptBadge').textContent = appointments.length;
+      closeConsult();
+      openApptDrawer();
+      showToast(`Booked ${selectedDoc.name} for ${selectedSlot}`);
+    }
+
+    function openVitalsModal() { document.getElementById('vitalsModal').classList.remove('hidden'); }
+    function closeVitalsModal() { document.getElementById('vitalsModal').classList.add('hidden'); }
+
+    function saveVitals(e) {
+      e.preventDefault();
+      document.getElementById('vHr').textContent = document.getElementById('inHr').value + ' bpm';
+      document.getElementById('vBp').textContent = document.getElementById('inBp').value;
+      document.getElementById('vSpo2').textContent = document.getElementById('inSpo2').value + '%';
+      document.getElementById('vSleep').textContent = document.getElementById('inSleep').value;
+      closeVitalsModal();
+      showToast('Daily biometrics synced to your Care Hub');
+    }
+
+    function openApptDrawer() { renderAppts(); document.getElementById('apptDrawer').classList.remove('hidden'); }
+    function closeApptDrawer() { document.getElementById('apptDrawer').classList.add('hidden'); }
+
+    function renderAppts() {
+      document.getElementById('apptList').innerHTML = appointments.map((a) => `
+        <div class="py-3.5 flex gap-3 items-start text-xs">
+          <img src="${a.doc.img}" alt="${a.doc.name}" class="w-12 h-12 rounded-xl object-cover" />
+          <div class="flex-1 min-w-0">
+            <div class="font-bold">${a.doc.name}</div>
+            <div class="text-emerald-700 font-semibold">${a.slot} &bull; ${a.mode}</div>
+            <div class="text-slate-500 mt-0.5">${a.reason}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderLabsAndRx() {
+      document.getElementById('labsGrid').innerHTML = LABS.map((l) => `
+        <div class="bg-white border border-emerald-100 rounded-2xl p-5">
+          <div class="flex justify-between items-center text-xs mb-1">
+            <span class="font-bold text-slate-900">${l.name}</span>
+            <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-bold text-[10px]">${l.status}</span>
+          </div>
+          <div class="text-2xl font-extrabold text-emerald-950 mt-1">${l.val}</div>
+          <div class="text-[11px] text-slate-500 mb-3">Normal range: ${l.range}</div>
+          <div class="h-2 bg-emerald-50 rounded-full overflow-hidden"><div class="h-full bg-emerald-600 rounded-full" style="width:${l.pct}%"></div></div>
+        </div>
+      `).join('');
+
+      document.getElementById('rxGrid').innerHTML = prescriptions.map((r) => `
+        <div class="bg-white border border-emerald-100 rounded-2xl p-5 flex items-center justify-between gap-4">
+          <div>
+            <div class="font-extrabold text-sm">${r.name}</div>
+            <div class="text-xs text-slate-500 mt-0.5">${r.dose} &bull; ${r.pharmacy}</div>
+            <div class="text-[11px] text-emerald-700 font-semibold mt-1">${r.refills} refills remaining</div>
+          </div>
+          <button type="button" onclick="requestRefill(${r.id})" class="${r.requested ? 'bg-emerald-100 text-emerald-800' : 'bg-emerald-700 hover:bg-emerald-600 text-white'} text-xs font-bold px-4 py-2 rounded-xl shrink-0 transition">
+            ${r.requested ? 'Refill Sent ✓' : 'Request Refill'}
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function requestRefill(id) {
+      const rx = prescriptions.find((x) => x.id === id);
+      if (!rx || rx.requested) return;
+      rx.requested = true;
+      rx.refills = Math.max(0, rx.refills - 1);
+      renderLabsAndRx();
+      showToast(`Refill sent to ${rx.pharmacy} for ${rx.name}`);
+    }
+
+    function renderFaqs() {
+      document.getElementById('faqList').innerHTML = FAQS.map((f, i) => `
+        <div class="bg-white border border-emerald-100 rounded-2xl overflow-hidden">
+          <button type="button" onclick="openFaq = openFaq === ${i} ? -1 : ${i}; renderFaqs();" class="w-full px-5 py-4 text-left flex justify-between items-center gap-4 font-bold text-sm hover:bg-emerald-50/40">
+            <span>${f.q}</span>
+            <span class="text-emerald-700 text-lg leading-none">${openFaq === i ? '−' : '+'}</span>
+          </button>
+          ${openFaq === i ? `<div class="px-5 pb-4 pt-2 text-xs text-slate-600 leading-relaxed border-t border-emerald-50">${f.a}</div>` : ''}
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('docSearch').addEventListener('input', renderDocs);
+    renderSpecPills();
+    renderDocs();
+    renderLabsAndRx();
+    renderFaqs();
+  </script>
 </body>
 </html>

@@ -1,131 +1,556 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NOMADIC HOMES — Verified Rentals, Short-Lets &amp; Direct Agent Chat</title>
+  <title>NOMADIC — Architectural Stays &amp; Curated Travel Booking</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+    .font-serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+  </style>
 </head>
-<body>
-  <header class="nm-nav">
-    <div class="nm-nav-inner">
-      <a href="index.html" class="nm-brand">NOMADIC<span>HOMES</span></a>
-      <div class="nm-modes" role="tablist" aria-label="Listing type">
-        <button type="button" class="nm-mode active" onclick="setListingMode('Rent', this)">Rent</button>
-        <button type="button" class="nm-mode" onclick="setListingMode('Short-Let', this)">Short-Let</button>
-        <button type="button" class="nm-mode" onclick="setListingMode('Buy', this)">Buy</button>
+<body class="bg-[#fcfaf7] text-stone-900 antialiased">
+  <!-- TOP BANNER -->
+  <div class="bg-stone-900 text-amber-50 text-[11px] tracking-[0.14em] text-center py-2 px-4 font-medium">
+    VETTED ARCHITECTURAL HOMES IN 28 CITIES &bull; FREE CANCELLATION UP TO 48H &bull; INSTANT HOST CHAT
+  </div>
+
+  <!-- STICKY HEADER -->
+  <header class="sticky top-0 z-30 bg-[#fcfaf7]/95 backdrop-blur-md border-b border-stone-200">
+    <div class="max-w-6xl mx-auto px-3 sm:px-5 py-3 flex items-center justify-between gap-2">
+      <a href="#hero" class="flex items-center gap-2 shrink-0">
+        <span class="w-8 h-8 rounded-xl bg-orange-50 border border-orange-200 grid place-items-center">
+          <svg width="18" height="18" viewBox="0 0 48 48" fill="none">
+            <circle cx="24" cy="24" r="13" stroke="#EA580C" stroke-width="3.5"/>
+            <polygon points="24,15 28,25 24,23 20,25" fill="#C2410C"/>
+          </svg>
+        </span>
+        <span class="font-serif text-xl sm:text-2xl font-bold tracking-wide">NOMADIC</span>
+      </a>
+
+      <nav aria-label="Nomadic sections" class="hidden lg:flex items-center gap-1 bg-stone-100 p-1 rounded-full border border-stone-200">
+        <a href="#stays" class="text-xs font-semibold text-stone-600 hover:text-stone-950 hover:bg-white px-3.5 py-1.5 rounded-full transition">Stays</a>
+        <a href="#destinations" class="text-xs font-semibold text-stone-600 hover:text-stone-950 hover:bg-white px-3.5 py-1.5 rounded-full transition">Destinations</a>
+        <a href="#experiences" class="text-xs font-semibold text-stone-600 hover:text-stone-950 hover:bg-white px-3.5 py-1.5 rounded-full transition">Experiences</a>
+        <a href="#reviews" class="text-xs font-semibold text-stone-600 hover:text-stone-950 hover:bg-white px-3.5 py-1.5 rounded-full transition">Reviews</a>
+        <a href="#faq" class="text-xs font-semibold text-stone-600 hover:text-stone-950 hover:bg-white px-3.5 py-1.5 rounded-full transition">FAQ</a>
+      </nav>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <a href="https://david-ui-portfolio.vercel.app/" onclick="return closeToPortfolio(event)" class="whitespace-nowrap text-[11px] sm:text-xs font-semibold text-stone-600 hover:text-stone-950 px-2.5 sm:px-3 py-1.5 rounded-full border border-stone-200 transition">
+          &larr; Portfolio
+        </a>
+        <button type="button" onclick="openTripsDrawer()" class="whitespace-nowrap bg-stone-900 hover:bg-orange-600 text-white text-[11px] sm:text-xs font-bold px-3 sm:px-4 py-1.5 sm:py-2 rounded-full inline-flex items-center gap-1.5 transition">
+          <span>Trips</span>
+          <span id="tripsBadge" class="bg-orange-500 text-white text-[10px] px-1.5 py-0.5 rounded-full">0</span>
+        </button>
       </div>
-      <div class="nm-right">
-        <button type="button" class="nm-saved" id="savedToggle" onclick="toggleSavedOnly()">Saved: <strong id="savedCount">2</strong></button>
-        <button type="button" class="nm-list-btn" onclick="openListModal()">+ List Property</button>
-        <a href="../../index.html" onclick="if(window.opener&&!window.opener.closed){event.preventDefault();window.opener.focus();window.close();}" class="nm-back">&larr; Portfolio</a>
+    </div>
+
+    <!-- MOBILE NAV STRIP -->
+    <div class="lg:hidden border-t border-stone-200/80 bg-[#fcfaf7] overflow-x-auto">
+      <div class="max-w-6xl mx-auto px-3 py-2 flex items-center gap-2 whitespace-nowrap">
+        <a href="#stays" class="text-[11px] font-semibold text-stone-700 bg-white border border-stone-200 px-3 py-1 rounded-full">Stays</a>
+        <a href="#destinations" class="text-[11px] font-semibold text-stone-700 bg-white border border-stone-200 px-3 py-1 rounded-full">Destinations</a>
+        <a href="#experiences" class="text-[11px] font-semibold text-stone-700 bg-white border border-stone-200 px-3 py-1 rounded-full">Experiences</a>
+        <a href="#reviews" class="text-[11px] font-semibold text-stone-700 bg-white border border-stone-200 px-3 py-1 rounded-full">Reviews</a>
+        <a href="#faq" class="text-[11px] font-semibold text-stone-700 bg-white border border-stone-200 px-3 py-1 rounded-full">FAQ</a>
       </div>
     </div>
   </header>
 
-  <main class="nm-main">
-    <section class="nm-hero">
-      <span class="nm-kicker">DIRECT RENTER-TO-AGENT HOUSING MARKETPLACE</span>
-      <h1>Find Your Next Home. Chat With the Agent. <em>Book Directly</em>.</h1>
-      <p>Connecting verified landlords and leasing agents directly with renters—inspect transparent pricing, message the assigned agent live, agree on terms, and lock in your booking.</p>
-
-      <div class="nm-search-bar">
-        <input type="search" id="nmSearch" placeholder="Search city, district, or amenity (e.g. Abuja, Lagos, London, Pool, Starlink)..." oninput="renderStays()" />
-        <select id="nmCat" onchange="renderStays()" aria-label="Category">
-          <option value="All">All Home Types</option>
-          <option value="Villas">Villas &amp; Houses</option>
-          <option value="City Lofts">Apartments &amp; Lofts</option>
-          <option value="Beachfront">Waterfront</option>
-          <option value="Mountain">Retreats</option>
-        </select>
-        <select id="nmDuration" onchange="renderStays()" aria-label="Duration">
-          <option value="1">1 Month / Short Stay</option>
-          <option value="6">6 Months Lease</option>
-          <option value="12" selected>12 Months Lease</option>
-        </select>
-        <select id="nmSort" onchange="renderStays()" aria-label="Sort by">
-          <option value="rec">Sort: Featured</option>
-          <option value="low">Price: Low to High</option>
-          <option value="high">Price: High to Low</option>
-          <option value="rating">Top Rated</option>
-        </select>
+  <main class="max-w-6xl mx-auto px-4 sm:px-5 py-8 space-y-16">
+    <!-- 1. HERO -->
+    <section id="hero" class="scroll-mt-28">
+      <div class="grid md:grid-cols-12 gap-6 items-stretch">
+        <div class="md:col-span-7 bg-[#f4ede4] border border-stone-200 rounded-3xl p-6 sm:p-9 flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-[11px] font-bold tracking-[0.16em] text-orange-700 bg-white px-3 py-1 rounded-full border border-orange-200 uppercase">
+              CURATED HOMES &bull; DIRECT HOST CONNECT
+            </span>
+            <h1 class="font-serif text-4xl sm:text-5xl font-bold leading-[1.06] mt-4 mb-4">
+              Design-Led Homes for <em>Unforgettable</em> Stays.
+            </h1>
+            <p class="text-sm text-stone-600 max-w-lg leading-relaxed mb-6">
+              Discover 14 hand-inspected villas, coastal lofts, and alpine cabins. Calculate multi-night pricing instantly, book directly with verified hosts, or message property concierges in real time.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <a href="#stays" class="bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold px-5 py-3 rounded-full transition">
+              Explore 14 Stays &darr;
+            </a>
+            <a href="#destinations" class="bg-stone-900 text-white text-xs font-bold px-5 py-3 rounded-full hover:opacity-90 transition">
+              Browse Destinations
+            </a>
+            <a href="#experiences" class="bg-white border border-stone-300 text-xs font-semibold px-5 py-3 rounded-full hover:border-orange-500 transition">
+              Local Experiences
+            </a>
+          </div>
+        </div>
+        <div class="md:col-span-5 rounded-3xl overflow-hidden border border-stone-200 min-h-[280px] relative">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80" alt="Sunlit architectural villa" class="w-full h-full object-cover" />
+          <div class="absolute bottom-4 left-4 right-4 bg-stone-950/85 backdrop-blur-md text-white rounded-2xl p-4 flex items-center justify-between gap-3">
+            <div>
+              <div class="text-[10px] font-bold text-amber-400 tracking-widest uppercase">FEATURED VILLA</div>
+              <div class="font-serif text-lg font-bold">Casa Mirador — Lisbon</div>
+            </div>
+            <button type="button" onclick="openBooking(1)" class="bg-white text-stone-950 text-xs font-bold px-3.5 py-2 rounded-full shrink-0">$290/nt &rarr;</button>
+          </div>
+        </div>
       </div>
 
-      <div class="nm-trust">
-        <span>&#10003; Verified Property Agents</span>
-        <span>&#10003; Direct Live Chat Before Booking</span>
-        <span>&#10003; Escrow Rent Protection</span>
-        <span id="staysCount" style="margin-left:auto; font-weight:700; color:#1c1917;">Showing 12 homes</span>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-5">
+        <div class="bg-white border border-stone-200 rounded-2xl px-4 py-3.5"><div class="text-xs font-bold">150-Point Vetting</div><div class="text-[11px] text-stone-500 mt-0.5">Every home inspected in person</div></div>
+        <div class="bg-white border border-stone-200 rounded-2xl px-4 py-3.5"><div class="text-xs font-bold">Direct Host Chat</div><div class="text-[11px] text-stone-500 mt-0.5">Reply in under 15 minutes</div></div>
+        <div class="bg-white border border-stone-200 rounded-2xl px-4 py-3.5"><div class="text-xs font-bold">48h Free Cancellation</div><div class="text-[11px] text-stone-500 mt-0.5">Flexible dates on all stays</div></div>
+        <div class="bg-white border border-stone-200 rounded-2xl px-4 py-3.5"><div class="text-xs font-bold">4.95 / 5.0 Guest Score</div><div class="text-[11px] text-stone-500 mt-0.5">Across 2,400+ completed trips</div></div>
       </div>
     </section>
 
-    <section class="nm-grid" id="staysGrid"></section>
+    <!-- 2. CURATED DESTINATIONS -->
+    <section id="destinations" class="scroll-mt-28">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-5">
+        <div>
+          <span class="text-[11px] font-bold text-orange-600 uppercase tracking-[0.16em]">01 / REGIONS</span>
+          <h2 class="font-serif text-3xl font-bold mt-1">Explore by Destination</h2>
+        </div>
+        <button type="button" onclick="resetFilters()" class="text-xs font-semibold text-orange-600 border border-stone-200 bg-white px-4 py-2 rounded-full">Show All Regions</button>
+      </div>
+      <div id="destGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+    </section>
+
+    <!-- 3. INTERACTIVE 14-STAY CATALOG -->
+    <section id="stays" class="scroll-mt-28">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-5">
+        <div>
+          <span class="text-[11px] font-bold text-orange-600 uppercase tracking-[0.16em]">02 / VERIFIED HOMES</span>
+          <h2 class="font-serif text-3xl font-bold mt-1">Available Stays <span id="stayCount" class="font-sans text-base font-normal text-stone-500">(14 shown)</span></h2>
+        </div>
+        <button id="savedToggleBtn" type="button" onclick="toggleSavedFilter()" class="px-4 py-2 rounded-full text-xs font-bold border border-stone-200 bg-white hover:border-orange-500 transition">
+          Saved Stays (2)
+        </button>
+      </div>
+
+      <div class="bg-white border border-stone-200 rounded-2xl p-3.5 mb-6 flex flex-wrap items-center justify-between gap-3">
+        <div id="catPills" class="flex flex-wrap gap-2"></div>
+        <div class="flex flex-wrap gap-2 w-full sm:w-auto">
+          <input id="staySearch" type="search" placeholder="Search Lisbon, Kyoto, Lagos, pool..." class="flex-1 sm:w-60 bg-stone-50 border border-stone-200 rounded-full px-4 py-1.5 text-xs outline-none focus:border-orange-500" />
+          <select id="staySort" class="bg-stone-50 border border-stone-200 rounded-full px-3 py-1.5 text-xs outline-none">
+            <option value="featured">Sort: Featured</option>
+            <option value="asc">Price: Low to High</option>
+            <option value="desc">Price: High to Low</option>
+            <option value="rating">Top Rated</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="staysGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- 4. LOCAL EXPERIENCES -->
+    <section id="experiences" class="scroll-mt-28 bg-stone-900 text-white rounded-3xl p-6 sm:p-10">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="text-[11px] font-bold text-amber-400 uppercase tracking-[0.16em]">03 / CONCIERGE ADD-ONS</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-1">Private Local Experiences</h2>
+        </div>
+        <p class="text-xs text-stone-400 max-w-md">Reserve curated architectural tours, private chefs, and coastal charters directly alongside your stay.</p>
+      </div>
+      <div id="expGrid" class="grid md:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- 5. VERIFIED GUEST REVIEWS -->
+    <section id="reviews" class="scroll-mt-28">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="text-[11px] font-bold text-orange-600 uppercase tracking-[0.16em]">04 / TRAVELER STORIES</span>
+          <h2 class="font-serif text-3xl font-bold mt-1">Verified Guest Reviews</h2>
+        </div>
+        <span class="bg-white border border-stone-200 rounded-full px-4 py-2 text-xs font-bold">&#9733; 4.95 Average &bull; 2,400+ Trips</span>
+      </div>
+      <div id="reviewsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- 6. FAQ -->
+    <section id="faq" class="scroll-mt-28 max-w-3xl">
+      <span class="text-[11px] font-bold text-orange-600 uppercase tracking-[0.16em]">05 / GUEST SUPPORT</span>
+      <h2 class="font-serif text-3xl font-bold mt-1 mb-5">Booking, Hosting &amp; Cancellation FAQ</h2>
+      <div id="faqList" class="space-y-3"></div>
+    </section>
   </main>
 
-  <!-- INSPECT, AGREE PRICE & BOOK MODAL -->
-  <div class="nm-modal-bg" id="bookModal" onclick="if(event.target===this) closeBook()">
-    <div class="nm-modal">
-      <span class="nm-kicker">PRICE AGREEMENT &amp; BOOKING</span>
-      <h2 id="bookTitle" style="font-family:'Cormorant Garamond',serif; font-size:1.75rem; margin-top:4px;">Book Property</h2>
-      <p id="bookLocation" style="font-size:13px; color:#78716c; margin-bottom:10px;"></p>
-      <div id="bookAgentRow" style="display:flex; justify-content:space-between; align-items:center; background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:10px 12px; margin-bottom:12px; font-size:12.5px;"></div>
-      <div id="bookBreakdown" style="background:#fdf8f3; border:1px solid #e7dfd5; border-radius:12px; padding:12px 14px; font-size:13px; margin-bottom:12px; display:flex; flex-direction:column; gap:6px;"></div>
-      <form onsubmit="confirmBook(event)" class="nm-form">
-        <input type="text" required placeholder="Your full name" />
-        <input type="email" required placeholder="Your email address" />
-        <input type="tel" required placeholder="Phone / WhatsApp number" />
-        <label style="display:flex; align-items:flex-start; gap:8px; font-size:12.5px; color:#44403c; cursor:pointer;">
-          <input type="checkbox" required style="margin-top:3px; accent-color:#0f766e;" />
-          <span>I agree to the stated rental price, refundable inspection deposit, and verified agent dispatch terms.</span>
-        </label>
-        <button type="submit" class="nm-btn">Agree Price &amp; Confirm Booking</button>
-      </form>
+  <footer class="border-t border-stone-200 bg-[#f4ede4]/60 mt-16">
+    <div class="max-w-6xl mx-auto px-5 py-8 flex flex-wrap justify-between items-center gap-4 text-xs text-stone-600">
+      <span>&copy; 2026 NOMADIC Stays &bull; Engineered by David Odemilin</span>
+      <a href="https://david-ui-portfolio.vercel.app/" onclick="return closeToPortfolio(event)" class="text-orange-600 font-bold">&larr; Return to Portfolio</a>
     </div>
-  </div>
+  </footer>
 
-  <!-- LIVE AGENT CHAT DRAWER -->
-  <aside class="nm-chat-drawer" id="chatDrawer" aria-label="Agent Chat">
-    <div class="nm-chat-head">
-      <div>
-        <strong id="chatAgentName">Verified Leasing Agent</strong>
-        <span id="chatPropName">Online &bull; Replies in &lt;2 mins</span>
+  <!-- BOOKING MODAL -->
+  <div id="bookingModal" class="hidden fixed inset-0 z-50 bg-black/55 flex items-center justify-center p-4" onclick="closeBooking()">
+    <div class="bg-white border border-stone-200 rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4" onclick="event.stopPropagation()">
+      <div class="flex justify-between items-start gap-3 border-b border-stone-200 pb-3">
+        <div>
+          <div id="bkLoc" class="text-[11px] font-bold text-orange-600 uppercase"></div>
+          <h3 id="bkTitle" class="font-serif text-2xl font-bold"></h3>
+        </div>
+        <button type="button" onclick="closeBooking()" class="text-2xl text-stone-400 leading-none">&times;</button>
       </div>
-      <button type="button" class="nm-chat-close" onclick="closeChat()">&times;</button>
+      <div class="grid grid-cols-2 gap-3 text-xs">
+        <div>
+          <label class="block font-semibold mb-1">Nights</label>
+          <input id="bkNights" type="number" min="1" max="30" value="4" oninput="recalcBooking()" class="w-full border border-stone-200 rounded-xl px-3 py-2" />
+        </div>
+        <div>
+          <label class="block font-semibold mb-1">Guests</label>
+          <input id="bkGuests" type="number" min="1" max="10" value="2" class="w-full border border-stone-200 rounded-xl px-3 py-2" />
+        </div>
+      </div>
+      <div id="bkSummary" class="bg-stone-50 border border-stone-200 rounded-2xl p-4 text-xs space-y-1.5"></div>
+      <button type="button" onclick="confirmBooking()" class="w-full bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold py-3 rounded-xl transition">
+        Confirm Instant Reservation &rarr;
+      </button>
     </div>
-    <div class="nm-chat-body" id="chatMessages"></div>
-    <div class="nm-chat-quick">
-      <button type="button" onclick="sendQuickMsg('Is this house still available for immediate move-in?')">Still available?</button>
-      <button type="button" onclick="sendQuickMsg('Can we schedule a physical inspection this week?')">Schedule inspection</button>
-      <button type="button" onclick="sendQuickMsg('Is the stated price slightly negotiable?')">Negotiate price</button>
-    </div>
-    <form class="nm-chat-form" onsubmit="sendChat(event)">
-      <input type="text" id="chatInput" placeholder="Message the housing agent..." required />
-      <button type="submit">Send</button>
-    </form>
-    <div style="padding:10px 14px; border-top:1px solid #e7dfd5; background:#fdf8f3;">
-      <button type="button" class="nm-btn" style="padding:9px;" onclick="bookFromChat()">Agree on Price &amp; Book This House &rarr;</button>
-    </div>
-  </aside>
+  </div>
 
-  <!-- LIST A PROPERTY MODAL (LANDLORD / AGENT) -->
-  <div class="nm-modal-bg" id="listModal" onclick="if(event.target===this) closeListModal()">
-    <div class="nm-modal">
-      <span class="nm-kicker">FOR LANDLORDS &amp; AGENTS</span>
-      <h2 style="font-family:'Cormorant Garamond',serif; font-size:1.7rem; margin:4px 0 12px;">List Your Property Live</h2>
-      <form onsubmit="submitListing(event)" class="nm-form">
-        <input type="text" id="lName" required placeholder="Property title (e.g. Wuse II Executive 3-Bed)" />
-        <input type="text" id="lLoc" required placeholder="City & District (e.g. Abuja, Nigeria)" />
-        <input type="number" id="lPrice" required min="100" placeholder="Monthly rent in USD (e.g. 1200)" />
-        <input type="text" id="lAgent" required placeholder="Agent / Landlord name" />
-        <button type="submit" class="nm-btn" style="background:#0f766e;">Publish to Marketplace</button>
+  <!-- HOST CHAT MODAL -->
+  <div id="chatModal" class="hidden fixed inset-0 z-50 bg-black/55 flex items-center justify-center p-4" onclick="closeChat()">
+    <div class="bg-white border border-stone-200 rounded-3xl max-w-md w-full p-6 shadow-2xl flex flex-col gap-4" onclick="event.stopPropagation()">
+      <div class="flex justify-between items-center border-b border-stone-200 pb-3">
+        <div>
+          <div class="text-[10px] font-bold text-emerald-600 uppercase">ONLINE NOW &bull; DIRECT HOST</div>
+          <h3 id="chatHostTitle" class="font-bold text-base"></h3>
+        </div>
+        <button type="button" onclick="closeChat()" class="text-2xl text-stone-400 leading-none">&times;</button>
+      </div>
+      <div id="chatMessages" class="space-y-2.5 max-h-60 overflow-y-auto text-xs pr-1"></div>
+      <form onsubmit="sendChatMsg(event)" class="flex gap-2">
+        <input id="chatInput" required placeholder="Ask about check-in, Wi-Fi speed, airport pickup..." class="flex-1 border border-stone-200 rounded-xl px-3 py-2 text-xs outline-none focus:border-orange-500" />
+        <button type="submit" class="bg-stone-900 text-white text-xs font-bold px-4 py-2 rounded-xl">Send</button>
       </form>
     </div>
   </div>
 
-  <div class="nm-toast" id="nmToast"></div>
-  <script src="app.js"></script>
+  <!-- TRIPS DRAWER -->
+  <div id="tripsDrawer" class="hidden fixed inset-0 z-50 bg-black/50 flex justify-end" onclick="closeTripsDrawer()">
+    <aside class="w-full max-w-md bg-white h-full p-6 flex flex-col justify-between overflow-y-auto" onclick="event.stopPropagation()">
+      <div>
+        <div class="flex justify-between items-center pb-4 border-b border-stone-200">
+          <h2 class="font-serif text-2xl font-bold">Your Reserved Trips</h2>
+          <button type="button" onclick="closeTripsDrawer()" class="text-2xl text-stone-400">&times;</button>
+        </div>
+        <div id="tripsList" class="divide-y divide-stone-200 mt-3"></div>
+      </div>
+    </aside>
+  </div>
+
+  <div id="toast" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-[60] pointer-events-none bg-stone-900 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-xl whitespace-nowrap"></div>
+
+  <script>
+    const STAYS = [
+      { id: 1, title: 'Casa Mirador Architectural Villa', city: 'Lisbon, Portugal', region: 'Europe', cat: 'Villas', price: 290, rating: 4.97, reviews: 84, guests: 6, host: 'Sofia M.', badge: 'RARE FIND', img: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80', perks: 'Heated infinity pool • 1Gbps Fiber • River Terrace' },
+      { id: 2, title: 'Kamo River Cedar Machiya', city: 'Kyoto, Japan', region: 'Asia', cat: 'Lofts', price: 245, rating: 4.95, reviews: 62, guests: 4, host: 'Kenji T.', badge: 'SUPERHOST', img: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=80', perks: 'Private Hinoki Onsen • Courtyard Garden • Tea Room' },
+      { id: 3, title: 'Cliffside Limestone Sanctuary', city: 'Amalfi Coast, Italy', region: 'Europe', cat: 'Beachfront', price: 420, rating: 4.98, reviews: 91, guests: 6, host: 'Lorenzo R.', badge: 'ARCHITECTURAL', img: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=900&q=80', perks: 'Private Sea Deck • Lemon Grove • Chef Kitchen' },
+      { id: 4, title: 'Victoria Island Glass Penthouse', city: 'Lagos, Nigeria', region: 'Africa', cat: 'Penthouse', price: 210, rating: 4.94, reviews: 53, guests: 4, host: 'Tunde A.', badge: 'SUPERHOST', img: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80', perks: '24/7 Solar Power • Starlink Wi-Fi • Lagoon Views' },
+      { id: 5, title: 'Nordic Glass & Pine Cabin', city: 'Reykjavik, Iceland', region: 'Europe', cat: 'Cabins', price: 265, rating: 4.96, reviews: 47, guests: 4, host: 'Freja S.', badge: 'RARE FIND', img: 'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=900&q=80', perks: 'Geothermal Hot Tub • Aurora Skylight • Sauna' },
+      { id: 6, title: 'Camps Bay Oceanfront Pavilion', city: 'Cape Town, South Africa', region: 'Africa', cat: 'Beachfront', price: 350, rating: 4.97, reviews: 76, guests: 8, host: 'Nadia V.', badge: 'ARCHITECTURAL', img: 'https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=900&q=80', perks: 'Table Mountain Views • Lap Pool • Wine Cellar' },
+      { id: 7, title: 'Ubud Bamboo Jungle Loft', city: 'Bali, Indonesia', region: 'Asia', cat: 'Villas', price: 185, rating: 4.92, reviews: 112, guests: 4, host: 'Made K.', badge: 'SUPERHOST', img: 'https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?auto=format&fit=crop&w=900&q=80', perks: 'Rice Terrace Pool • Open Studio • Daily Breakfast' },
+      { id: 8, title: 'Le Marais Haussmann Loft', city: 'Paris, France', region: 'Europe', cat: 'Lofts', price: 315, rating: 4.94, reviews: 68, guests: 3, host: 'Camille D.', badge: 'NEW', img: 'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=900&q=80', perks: 'Herringbone Oak • Art Library • Balcony' },
+      { id: 9, title: 'Riad Atlas Sunlit Courtyard', city: 'Marrakech, Morocco', region: 'Africa', cat: 'Villas', price: 230, rating: 4.96, reviews: 59, guests: 6, host: 'Youssef B.', badge: 'RARE FIND', img: 'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=900&q=80', perks: 'Plunge Pool • Rooftop Dining • Mint Tea Service' },
+      { id: 10, title: 'Caldera Cave Pool Suite', city: 'Santorini, Greece', region: 'Europe', cat: 'Beachfront', price: 380, rating: 4.98, reviews: 104, guests: 2, host: 'Nikos P.', badge: 'SUPERHOST', img: 'https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=900&q=80', perks: 'Sunset Infinity Pool • Concierge • Private Deck' },
+      { id: 11, title: 'Tulum Brutalist Jungle Villa', city: 'Tulum, Mexico', region: 'Americas', cat: 'Villas', price: 275, rating: 4.93, reviews: 45, guests: 6, host: 'Mateo G.', badge: 'NEW', img: 'https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=900&q=80', perks: 'Cenote Plunge • Rooftop Yoga • High-Speed Mesh' },
+      { id: 12, title: 'Banff Timber A-Frame Chalet', city: 'Alberta, Canada', region: 'Americas', cat: 'Cabins', price: 255, rating: 4.95, reviews: 71, guests: 5, host: 'Claire W.', badge: 'SUPERHOST', img: 'https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&w=900&q=80', perks: 'Wood Fireplace • Mountain Deck • Ski Storage' },
+      { id: 13, title: 'Shibuya Concrete Sky Loft', city: 'Tokyo, Japan', region: 'Asia', cat: 'Penthouse', price: 310, rating: 4.95, reviews: 39, guests: 3, host: 'Haruto S.', badge: 'ARCHITECTURAL', img: 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80', perks: 'Floor-to-Ceiling Skyline • Vinyl Hi-Fi • Standing Desk' },
+      { id: 14, title: 'Zermatt Alpine Glass Lodge', city: 'Zurich / Valais, CH', region: 'Europe', cat: 'Cabins', price: 440, rating: 4.99, reviews: 64, guests: 6, host: 'Lukas H.', badge: 'RARE FIND', img: 'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=900&q=80', perks: 'Matterhorn View • Private Spa • Heated Boot Room' }
+    ];
+
+    const DESTINATIONS = [
+      { name: 'Mediterranean & Europe', count: '6 Vetted Homes', query: 'Europe', img: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=600&q=80' },
+      { name: 'Africa & Coastal Luxury', count: '3 Vetted Homes', query: 'Africa', img: 'https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=600&q=80' },
+      { name: 'Japan & Southeast Asia', count: '3 Vetted Homes', query: 'Asia', img: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=600&q=80' },
+      { name: 'Americas & Alpine', count: '2 Vetted Homes', query: 'Americas', img: 'https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&w=600&q=80' }
+    ];
+
+    const EXPERIENCES = [
+      { title: 'Private Chef Tasting Menu', price: 140, desc: '5-course seasonal dinner prepared in your villa kitchen using local market ingredients.' },
+      { title: 'Sunset Coastal Yacht Charter', price: 290, desc: '3-hour private skipper sailing along Lisbon, Amalfi, or Cape Town coastlines.' },
+      { title: 'Architectural Walking Tour', price: 85, desc: 'Guided half-day modernist & historic architecture walk with a local architect.' }
+    ];
+
+    const REVIEWS = [
+      { author: 'Chisom N.', stay: 'Victoria Island Glass Penthouse', date: '2 weeks ago', text: 'Zero power hiccups, blazing Starlink internet for my remote sprint, and Tunde greeted us with fresh fruit at check-in.' },
+      { author: 'Elena M.', stay: 'Casa Mirador Architectural Villa', date: '3 weeks ago', text: 'Photos do not even capture the golden-hour light across the terrace. Best booking experience we have ever had.' },
+      { author: 'Daniel K.', stay: 'Kamo River Cedar Machiya', date: '1 month ago', text: 'Soaking in the private cedar onsen after exploring Kyoto felt like a movie. Everything was spotless.' },
+      { author: 'Sarah B.', stay: 'Camps Bay Oceanfront Pavilion', date: '1 month ago', text: 'We booked the private chef experience too — unforgettable week for our whole product team retreat.' },
+      { author: 'Victor O.', stay: 'Nordic Glass & Pine Cabin', date: '5 weeks ago', text: 'Watched the Northern Lights straight from the geothermal tub. Host chat was instant and super helpful.' },
+      { author: 'Maya L.', stay: 'Shibuya Concrete Sky Loft', date: '6 weeks ago', text: 'Loved the hi-fi turntable and standing desk setup. Built for design-obsessed remote workers.' }
+    ];
+
+    const FAQS = [
+      { q: 'How does direct host chat work before booking?', a: 'Click "Chat Host" on any property card to ask about workspace Wi-Fi speeds, early check-in, or airport transfers directly before you confirm.' },
+      { q: 'What is included in the nightly rate and cancellation policy?', a: 'Every stay includes high-speed Wi-Fi, luxury linens, and 24/7 concierge support. Cancel for a 100% refund up to 48 hours before check-in.' },
+      { q: 'Are all NOMADIC homes suitable for remote work?', a: 'Yes — every home passes our 150-point inspection, including verified fiber/Starlink bandwidth tests and dedicated ergonomic desk space.' }
+    ];
+
+    let activeCat = 'All';
+    let activeRegion = '';
+    let onlySaved = false;
+    let savedIds = [1, 4];
+    let trips = [];
+    let currentBooking = null;
+    let currentChatStay = null;
+    let openFaq = 0;
+
+    function closeToPortfolio(e) {
+      if (window.opener && !window.opener.closed) {
+        e.preventDefault();
+        try { window.opener.focus(); } catch {}
+        window.close();
+        return false;
+      }
+      return true;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window._nt);
+      window._nt = setTimeout(() => t.classList.add('hidden'), 2600);
+    }
+
+    function renderCats() {
+      const cats = ['All', 'Villas', 'Lofts', 'Beachfront', 'Cabins', 'Penthouse'];
+      document.getElementById('catPills').innerHTML = cats.map((c) => `
+        <button type="button" onclick="activeCat='${c}'; renderCats(); renderStays();" class="px-3.5 py-1.5 rounded-full text-xs font-bold border transition ${
+          activeCat === c ? 'bg-stone-900 text-white border-stone-900' : 'bg-stone-50 text-stone-600 border-stone-200 hover:border-stone-900'
+        }">${c}</button>
+      `).join('');
+    }
+
+    function toggleSave(id) {
+      if (savedIds.includes(id)) {
+        savedIds = savedIds.filter((x) => x !== id);
+        showToast('Removed from Saved Stays');
+      } else {
+        savedIds.push(id);
+        showToast('Saved stay to your wishlist');
+      }
+      renderStays();
+    }
+
+    function toggleSavedFilter() {
+      onlySaved = !onlySaved;
+      renderStays();
+    }
+
+    function resetFilters() {
+      activeCat = 'All'; activeRegion = ''; onlySaved = false;
+      document.getElementById('staySearch').value = '';
+      renderCats(); renderStays();
+    }
+
+    function filterRegion(reg) {
+      activeRegion = reg;
+      activeCat = 'All';
+      renderCats();
+      renderStays();
+      document.getElementById('stays').scrollIntoView({ behavior: 'smooth' });
+      showToast(`Showing stays in ${reg}`);
+    }
+
+    function renderStays() {
+      const q = document.getElementById('staySearch').value.trim().toLowerCase();
+      const sort = document.getElementById('staySort').value;
+      const savedBtn = document.getElementById('savedToggleBtn');
+      savedBtn.textContent = onlySaved ? `Showing Saved (${savedIds.length})` : `Saved Stays (${savedIds.length})`;
+      savedBtn.className = onlySaved
+        ? 'px-4 py-2 rounded-full text-xs font-bold border border-orange-600 bg-orange-600 text-white transition'
+        : 'px-4 py-2 rounded-full text-xs font-bold border border-stone-200 bg-white hover:border-orange-500 transition';
+
+      let list = STAYS.filter((s) => {
+        const cOk = activeCat === 'All' || s.cat === activeCat;
+        const rOk = !activeRegion || s.region === activeRegion;
+        const sOk = !onlySaved || savedIds.includes(s.id);
+        const qOk = !q || `${s.title} ${s.city} ${s.region} ${s.cat} ${s.perks}`.toLowerCase().includes(q);
+        return cOk && rOk && sOk && qOk;
+      });
+      if (sort === 'asc') list.sort((a, b) => a.price - b.price);
+      if (sort === 'desc') list.sort((a, b) => b.price - a.price);
+      if (sort === 'rating') list.sort((a, b) => b.rating - a.rating);
+
+      document.getElementById('stayCount').textContent = `(${list.length} shown)`;
+      document.getElementById('staysGrid').innerHTML = list.length === 0
+        ? `<div class="sm:col-span-2 lg:col-span-3 bg-white border border-stone-200 rounded-2xl p-10 text-center text-xs text-stone-500">No stays found. <button onclick="resetFilters()" class="text-orange-600 font-bold underline ml-1">Reset filters</button></div>`
+        : list.map((s) => {
+          const isSaved = savedIds.includes(s.id);
+          return `
+            <article class="bg-white border border-stone-200 rounded-2xl overflow-hidden flex flex-col hover:shadow-lg transition">
+              <div class="relative h-56 overflow-hidden bg-stone-100">
+                <img src="${s.img}" alt="${s.title}" class="w-full h-full object-cover hover:scale-105 transition duration-500" />
+                <span class="absolute top-3 left-3 bg-stone-950/85 text-amber-300 text-[10px] font-bold px-2.5 py-1 rounded-full tracking-wider">${s.badge}</span>
+                <button type="button" onclick="toggleSave(${s.id})" aria-label="Save stay" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/95 grid place-items-center text-sm shadow ${isSaved ? 'text-orange-600' : 'text-stone-400'}">${isSaved ? '♥' : '♡'}</button>
+              </div>
+              <div class="p-4 flex flex-col flex-1">
+                <div class="flex justify-between items-center text-[11px] mb-1">
+                  <span class="font-bold text-orange-600 uppercase">${s.city}</span>
+                  <span class="font-bold">&#9733; ${s.rating} (${s.reviews})</span>
+                </div>
+                <h3 class="font-serif text-xl font-bold leading-snug">${s.title}</h3>
+                <p class="text-[11.5px] text-stone-500 mt-1 mb-3 flex-1">${s.perks}</p>
+                <div class="flex items-center justify-between text-xs mb-3 pt-2 border-t border-stone-100">
+                  <span><strong class="text-base">$${s.price}</strong> <span class="text-stone-500">/ night</span></span>
+                  <span class="text-stone-500">Up to ${s.guests} guests &bull; Host: ${s.host}</span>
+                </div>
+                <div class="flex gap-2">
+                  <button type="button" onclick="openBooking(${s.id})" class="flex-1 bg-stone-900 hover:bg-orange-600 text-white text-xs font-bold py-2.5 rounded-xl transition">Book Stay</button>
+                  <button type="button" onclick="openChat(${s.id})" class="px-3.5 py-2.5 text-xs font-semibold border border-stone-200 hover:border-stone-900 rounded-xl transition">Chat Host</button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+    }
+
+    function openBooking(id) {
+      currentBooking = STAYS.find((x) => x.id === id);
+      if (!currentBooking) return;
+      document.getElementById('bkLoc').textContent = `${currentBooking.city} • Host ${currentBooking.host}`;
+      document.getElementById('bkTitle').textContent = currentBooking.title;
+      document.getElementById('bkNights').value = 4;
+      recalcBooking();
+      document.getElementById('bookingModal').classList.remove('hidden');
+    }
+    function closeBooking() { document.getElementById('bookingModal').classList.add('hidden'); }
+
+    function recalcBooking() {
+      if (!currentBooking) return;
+      const nights = Math.max(1, Number(document.getElementById('bkNights').value) || 1);
+      const base = currentBooking.price * nights;
+      const cleaning = 65;
+      const total = base + cleaning;
+      document.getElementById('bkSummary').innerHTML = `
+        <div class="flex justify-between"><span>$${currentBooking.price} × ${nights} nights</span><strong>$${base}</strong></div>
+        <div class="flex justify-between text-stone-500"><span>Concierge &amp; cleaning fee</span><span>$${cleaning}</span></div>
+        <div class="flex justify-between text-sm font-extrabold border-t border-stone-200 pt-2 mt-2"><span>Total (Free 48h Cancel)</span><span class="text-orange-600">$${total}</span></div>
+      `;
+    }
+
+    function confirmBooking() {
+      if (!currentBooking) return;
+      const nights = Math.max(1, Number(document.getElementById('bkNights').value) || 1);
+      const total = currentBooking.price * nights + 65;
+      trips.unshift({ stay: currentBooking, nights, total, ref: 'NMD-' + Math.floor(10000 + Math.random() * 89999) });
+      document.getElementById('tripsBadge').textContent = trips.length;
+      closeBooking();
+      renderTrips();
+      openTripsDrawer();
+      showToast(`Confirmed ${currentBooking.title} (${nights} nights)`);
+    }
+
+    function openChat(id) {
+      currentChatStay = STAYS.find((x) => x.id === id);
+      if (!currentChatStay) return;
+      document.getElementById('chatHostTitle').textContent = `${currentChatStay.host} — ${currentChatStay.title}`;
+      document.getElementById('chatMessages').innerHTML = `
+        <div class="bg-stone-100 rounded-2xl p-3 text-stone-800"><strong>${currentChatStay.host}:</strong> Hi! Thanks for checking out ${currentChatStay.title}. Let me know your dates or if you need airport pickup or early check-in.</div>
+      `;
+      document.getElementById('chatModal').classList.remove('hidden');
+    }
+    function closeChat() { document.getElementById('chatModal').classList.add('hidden'); }
+
+    function sendChatMsg(e) {
+      e.preventDefault();
+      const input = document.getElementById('chatInput');
+      const text = input.value.trim();
+      if (!text) return;
+      const box = document.getElementById('chatMessages');
+      box.innerHTML += `<div class="bg-orange-600 text-white rounded-2xl p-3 ml-8">${text}</div>`;
+      input.value = '';
+      setTimeout(() => {
+        box.innerHTML += `<div class="bg-stone-100 rounded-2xl p-3 mr-6"><strong>${currentChatStay.host}:</strong> Absolutely! We have 1Gbps Wi-Fi, flexible check-in, and I can hold those dates for you right now.</div>`;
+        box.scrollTop = box.scrollHeight;
+      }, 450);
+    }
+
+    function openTripsDrawer() { renderTrips(); document.getElementById('tripsDrawer').classList.remove('hidden'); }
+    function closeTripsDrawer() { document.getElementById('tripsDrawer').classList.add('hidden'); }
+
+    function renderTrips() {
+      document.getElementById('tripsList').innerHTML = trips.length === 0
+        ? `<p class="text-xs text-stone-500 py-10 text-center">No trips booked yet. Select any stay to reserve your dates.</p>`
+        : trips.map((t) => `
+          <div class="py-3.5 flex gap-3 items-center">
+            <img src="${t.stay.img}" alt="${t.stay.title}" class="w-16 h-16 rounded-xl object-cover" />
+            <div class="flex-1 min-w-0 text-xs">
+              <div class="font-bold truncate">${t.stay.title}</div>
+              <div class="text-stone-500">${t.stay.city} &bull; ${t.nights} nights</div>
+              <div class="text-emerald-600 font-bold mt-0.5">Confirmed &bull; ${t.ref}</div>
+            </div>
+            <strong class="text-sm">$${t.total}</strong>
+          </div>
+        `).join('');
+    }
+
+    function renderStatic() {
+      document.getElementById('destGrid').innerHTML = DESTINATIONS.map((d) => `
+        <button type="button" onclick="filterRegion('${d.query}')" class="group relative h-48 rounded-2xl overflow-hidden border border-stone-200 text-left">
+          <img src="${d.img}" alt="${d.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent p-4 flex flex-col justify-end text-white">
+            <div class="font-serif text-xl font-bold leading-tight">${d.name}</div>
+            <div class="text-[11px] text-amber-300 mt-0.5">${d.count} &rarr;</div>
+          </div>
+        </button>
+      `).join('');
+
+      document.getElementById('expGrid').innerHTML = EXPERIENCES.map((e) => `
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-5 flex flex-col justify-between gap-4">
+          <div>
+            <div class="text-xs font-bold text-amber-400">$${e.price} / guest</div>
+            <h3 class="font-serif text-2xl font-bold mt-1 mb-2">${e.title}</h3>
+            <p class="text-xs text-stone-300 leading-relaxed">${e.desc}</p>
+          </div>
+          <button type="button" onclick="showToast('Added ${e.title} to your concierge request')" class="bg-white text-stone-950 hover:bg-amber-400 text-xs font-bold py-2.5 rounded-xl transition">Request Experience &rarr;</button>
+        </div>
+      `).join('');
+
+      document.getElementById('reviewsGrid').innerHTML = REVIEWS.map((r) => `
+        <article class="bg-white border border-stone-200 rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex justify-between text-xs mb-2"><span class="text-orange-600 font-bold">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="text-stone-400">${r.date}</span></div>
+            <p class="text-xs text-stone-700 leading-relaxed mb-4">&ldquo;${r.text}&rdquo;</p>
+          </div>
+          <div class="border-t border-stone-100 pt-3 flex justify-between items-center text-[11px]">
+            <strong>${r.author}</strong>
+            <span class="text-stone-500 truncate max-w-[170px]">${r.stay}</span>
+          </div>
+        </article>
+      `).join('');
+
+      renderFaqs();
+    }
+
+    function renderFaqs() {
+      document.getElementById('faqList').innerHTML = FAQS.map((f, i) => `
+        <div class="bg-white border border-stone-200 rounded-2xl overflow-hidden">
+          <button type="button" onclick="openFaq = openFaq === ${i} ? -1 : ${i}; renderFaqs();" class="w-full px-5 py-4 text-left flex justify-between items-center gap-4 font-bold text-sm hover:bg-stone-50">
+            <span>${f.q}</span>
+            <span class="text-orange-600 text-lg leading-none">${openFaq === i ? '−' : '+'}</span>
+          </button>
+          ${openFaq === i ? `<div class="px-5 pb-4 pt-2 text-xs text-stone-600 leading-relaxed border-t border-stone-100">${f.a}</div>` : ''}
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('staySearch').addEventListener('input', renderStays);
+    document.getElementById('staySort').addEventListener('change', renderStays);
+    renderCats();
+    renderStays();
+    renderStatic();
+  </script>
 </body>
 </html>

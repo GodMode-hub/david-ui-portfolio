@@ -1,102 +1,644 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KINETIX — Global Logistics &amp; Fleet Dispatch Platform</title>
+  <title>KINETIX — Global Logistics &amp; Freight Command Center</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+  </style>
 </head>
-<body>
-  <header class="kx-nav">
-    <div class="kx-nav-inner">
-      <a href="index.html" class="kx-brand"><span class="kx-logo">K</span>KINETIX<span>FREIGHT OS</span></a>
-      <div class="kx-nav-actions">
-        <span class="kx-live"><i class="kx-pulse"></i> 10 Active Corridors</span>
-        <button type="button" class="kx-back" onclick="exportCSV()">Export CSV</button>
-        <button type="button" class="kx-btn-primary" onclick="openDispatch()">+ New Dispatch</button>
-        <a href="../../index.html" onclick="if(window.opener&&!window.opener.closed){event.preventDefault();window.opener.focus();window.close();}" class="kx-back">&larr; Portfolio</a>
+<body class="bg-slate-50 text-slate-900 antialiased">
+  <!-- TOP STATUS BANNER -->
+  <div class="bg-slate-950 text-slate-200 text-[11px] font-mono tracking-wider text-center py-2 px-4">
+    <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 mr-1.5 align-middle"></span>
+    ALL 4 GLOBAL CORRIDORS OPERATIONAL &bull; TELEMETRY SYNCED &bull; ENTERPRISE LOGISTICS SAAS
+  </div>
+
+  <!-- STICKY HEADER -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-3 sm:px-5 py-3 flex items-center justify-between gap-2">
+      <a href="#overview" class="flex items-center gap-2 shrink-0">
+        <span class="w-8 h-8 rounded-xl bg-slate-950 grid place-items-center">
+          <svg width="18" height="18" viewBox="0 0 48 48" fill="none">
+            <path d="M10 34L19 14L29 28L38 14" stroke="#38BDF8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="38" cy="14" r="3.5" fill="#38BDF8"/>
+          </svg>
+        </span>
+        <span class="font-extrabold text-lg sm:text-xl tracking-tight">KINETIX<span class="hidden sm:inline font-mono text-[10px] text-sky-600 ml-1.5 tracking-widest">OPS</span></span>
+      </a>
+
+      <nav aria-label="Kinetix sections" class="hidden lg:flex items-center gap-1 bg-slate-100 p-1 rounded-full border border-slate-200">
+        <a href="#overview" class="text-xs font-semibold text-slate-600 hover:text-slate-950 hover:bg-white px-3.5 py-1.5 rounded-full transition">Overview</a>
+        <a href="#shipments" class="text-xs font-semibold text-slate-600 hover:text-slate-950 hover:bg-white px-3.5 py-1.5 rounded-full transition">Shipments</a>
+        <a href="#corridors" class="text-xs font-semibold text-slate-600 hover:text-slate-950 hover:bg-white px-3.5 py-1.5 rounded-full transition">Corridors</a>
+        <a href="#carriers" class="text-xs font-semibold text-slate-600 hover:text-slate-950 hover:bg-white px-3.5 py-1.5 rounded-full transition">Carriers</a>
+        <a href="#analytics" class="text-xs font-semibold text-slate-600 hover:text-slate-950 hover:bg-white px-3.5 py-1.5 rounded-full transition">Analytics</a>
+        <a href="#faq" class="text-xs font-semibold text-slate-600 hover:text-slate-950 hover:bg-white px-3.5 py-1.5 rounded-full transition">SLA &amp; FAQ</a>
+      </nav>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <a href="https://david-ui-portfolio.vercel.app/" onclick="return closeToPortfolio(event)" class="whitespace-nowrap text-[11px] sm:text-xs font-semibold text-slate-600 hover:text-slate-950 px-2.5 sm:px-3 py-1.5 rounded-full border border-slate-200 transition">
+          &larr; Portfolio
+        </a>
+        <button type="button" onclick="openDispatchModal()" class="whitespace-nowrap bg-slate-950 hover:bg-sky-600 text-white text-[11px] sm:text-xs font-bold px-3 sm:px-4 py-1.5 sm:py-2 rounded-full transition">
+          + Dispatch
+        </button>
+      </div>
+    </div>
+
+    <!-- MOBILE SECTION NAV STRIP -->
+    <div class="lg:hidden border-t border-slate-200/80 bg-white overflow-x-auto">
+      <div class="max-w-6xl mx-auto px-3 py-2 flex items-center gap-2 whitespace-nowrap">
+        <a href="#overview" class="text-[11px] font-semibold text-slate-700 bg-slate-50 border border-slate-200 px-3 py-1 rounded-full">Overview</a>
+        <a href="#shipments" class="text-[11px] font-semibold text-slate-700 bg-slate-50 border border-slate-200 px-3 py-1 rounded-full">Shipments</a>
+        <a href="#corridors" class="text-[11px] font-semibold text-slate-700 bg-slate-50 border border-slate-200 px-3 py-1 rounded-full">Corridors</a>
+        <a href="#carriers" class="text-[11px] font-semibold text-slate-700 bg-slate-50 border border-slate-200 px-3 py-1 rounded-full">Carriers</a>
+        <a href="#analytics" class="text-[11px] font-semibold text-slate-700 bg-slate-50 border border-slate-200 px-3 py-1 rounded-full">Analytics</a>
+        <a href="#faq" class="text-[11px] font-semibold text-slate-700 bg-slate-50 border border-slate-200 px-3 py-1 rounded-full">SLA &amp; FAQ</a>
       </div>
     </div>
   </header>
 
-  <main class="kx-main">
-    <!-- FLEXPORT-STYLE INSTANT FREIGHT QUOTE BAR -->
-    <section class="kx-quote-bar">
-      <div>
-        <span class="kx-kicker" style="color:#a5b4fc;">INSTANT FREIGHT QUOTE &amp; TRANSIT ESTIMATOR</span>
-        <h2 style="font-family:'Plus Jakarta Sans',sans-serif; font-size:1.35rem; margin-top:3px;">Estimate Global Air, Ocean &amp; Cold-Chain Rates</h2>
-      </div>
-      <div class="kx-quote-controls">
-        <select id="qLane" onchange="calcQuote()">
-          <option value="1.0">Lagos &rarr; London</option>
-          <option value="1.25">Rotterdam &rarr; New York</option>
-          <option value="1.15">Abuja &rarr; Frankfurt</option>
-          <option value="1.4">Shenzhen &rarr; Los Angeles</option>
-        </select>
-        <select id="qMode" onchange="calcQuote()">
-          <option value="4.8">Air Express (2–3 days)</option>
-          <option value="1.6">Ocean Container (14–18 days)</option>
-          <option value="6.2">Cold Chain Priority (1–2 days)</option>
-        </select>
-        <input type="number" id="qWeight" value="500" min="50" step="50" oninput="calcQuote()" aria-label="Weight in kg" />
-        <div class="kx-quote-out"><span>Est. Rate</span><strong id="qResult">$2,400</strong></div>
-      </div>
-    </section>
-
-    <section class="kx-kpis">
-      <article class="kx-kpi"><span>Active Shipments</span><strong id="kTotal">4</strong><small class="kx-up">99.2% On-Time SLA</small></article>
-      <article class="kx-kpi"><span>In Transit</span><strong id="kTransit">2</strong><small>Air &amp; Ocean Freight</small></article>
-      <article class="kx-kpi"><span>Customs Cleared</span><strong id="kCleared">1</strong><small class="kx-up">Zero holds</small></article>
-      <article class="kx-kpi"><span>Fleet Utilization</span><strong>94.6%</strong><small style="color:#ea580c;">Peak Q4 Volume</small></article>
-    </section>
-
-    <section class="kx-grid">
-      <article class="kx-panel">
-        <div class="kx-head">
-          <div>
-            <span class="kx-kicker">LIVE GLOBAL MANIFEST</span>
-            <h1>Active Freight Corridors</h1>
-          </div>
-          <div class="kx-filters">
-            <input type="search" id="kxSearch" class="kx-input" placeholder="Search ID, city, carrier..." oninput="renderShipments()" />
-            <select id="kxStatus" class="kx-input" onchange="renderShipments()">
-              <option value="All">All Statuses</option>
-              <option value="In Transit">In Transit</option>
-              <option value="Customs">Customs</option>
-              <option value="Delivered">Delivered</option>
-            </select>
+  <main class="max-w-6xl mx-auto px-4 sm:px-5 py-8 space-y-14">
+    <!-- 1. HERO & LIVE KPI STRIP -->
+    <section id="overview" class="scroll-mt-28">
+      <div class="bg-slate-950 text-white rounded-3xl p-6 sm:p-10 grid lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7">
+          <span class="inline-block font-mono text-[11px] text-sky-400 tracking-[0.16em] uppercase bg-slate-900 border border-slate-800 px-3 py-1 rounded-full">
+            LIVE TELEMETRY &bull; FLEXPORT-GRADE COMMAND UI
+          </span>
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.08] mt-4 mb-4">
+            Global Freight Visibility in Real Time.
+          </h1>
+          <p class="text-sm text-slate-400 max-w-xl leading-relaxed mb-6">
+            Orchestrate ocean containers, cold-chain air cargo, and customs clearances across 42 ports. Inspect live IoT sensor telemetry, advance milestones, and dispatch new freight orders with instant state updates.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <a href="#shipments" class="bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-extrabold px-5 py-3 rounded-full transition">
+              Inspect Active Shipments &darr;
+            </a>
+            <button type="button" onclick="openDispatchModal()" class="bg-white text-slate-950 hover:bg-slate-100 text-xs font-bold px-5 py-3 rounded-full transition">
+              + Create New Dispatch
+            </button>
+            <a href="#corridors" class="border border-slate-700 hover:border-sky-400 text-xs font-semibold px-5 py-3 rounded-full transition">
+              Trade Corridors
+            </a>
           </div>
         </div>
-        <div class="kx-list" id="shipmentList"></div>
-      </article>
 
-      <aside class="kx-panel kx-detail" id="detailPane"></aside>
+        <div class="lg:col-span-5 bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
+          <div class="flex justify-between items-center text-xs">
+            <span class="font-mono text-sky-400 uppercase tracking-wider">Live Control Tower</span>
+            <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 font-mono text-[10px]">SLA 98.4%</span>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5">
+              <div class="text-[11px] text-slate-400">Active Shipments</div>
+              <div id="kpiActive" class="text-2xl font-extrabold mt-1">16</div>
+              <div class="text-[10px] text-emerald-400 mt-0.5">+12% vs last week</div>
+            </div>
+            <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5">
+              <div class="text-[11px] text-slate-400">Cargo Value</div>
+              <div id="kpiValue" class="text-2xl font-extrabold mt-1">$4.8M</div>
+              <div class="text-[10px] text-sky-400 mt-0.5">100% insured</div>
+            </div>
+            <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5">
+              <div class="text-[11px] text-slate-400">Customs Cleared</div>
+              <div id="kpiCleared" class="text-2xl font-extrabold mt-1">11</div>
+              <div class="text-[10px] text-slate-400 mt-0.5">Avg 3.4h clearance</div>
+            </div>
+            <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5">
+              <div class="text-[11px] text-slate-400">Exception Alerts</div>
+              <div id="kpiDelayed" class="text-2xl font-extrabold text-amber-400 mt-1">2</div>
+              <div class="text-[10px] text-amber-400/80 mt-0.5">Auto-reroute active</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. INTERACTIVE 16-SHIPMENT OPERATIONS TABLE -->
+    <section id="shipments" class="scroll-mt-28">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-5">
+        <div>
+          <span class="font-mono text-[11px] font-bold text-sky-600 uppercase tracking-[0.16em]">01 / LIVE MANIFEST</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">
+            Active Freight Shipments <span id="shipmentCount" class="text-base font-normal text-slate-500">(16 shown)</span>
+          </h2>
+        </div>
+        <button type="button" onclick="exportCSV()" class="bg-white border border-slate-200 hover:border-slate-950 text-xs font-bold px-4 py-2 rounded-full transition">
+          Export Manifest CSV &darr;
+        </button>
+      </div>
+
+      <!-- FILTER BAR -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-3.5 mb-5 flex flex-wrap items-center justify-between gap-3">
+        <div id="modePills" class="flex flex-wrap gap-2"></div>
+        <div class="flex flex-wrap gap-2 w-full sm:w-auto">
+          <input id="searchInput" type="search" placeholder="Search ID, client, port, cargo..." class="flex-1 sm:w-56 bg-slate-50 border border-slate-200 rounded-full px-4 py-1.5 text-xs outline-none focus:border-sky-500" />
+          <select id="statusFilter" class="bg-slate-50 border border-slate-200 rounded-full px-3 py-1.5 text-xs outline-none">
+            <option value="All">Status: All</option>
+            <option value="In Transit">In Transit</option>
+            <option value="Customs">Customs</option>
+            <option value="Delayed">Delayed</option>
+            <option value="Delivered">Delivered</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- TABLE WRAPPER -->
+      <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-mono uppercase text-slate-500">
+                <th class="py-3.5 px-4">Tracking ID</th>
+                <th class="py-3.5 px-4">Route &amp; Mode</th>
+                <th class="py-3.5 px-4">Client &amp; Cargo</th>
+                <th class="py-3.5 px-4">Status</th>
+                <th class="py-3.5 px-4">ETA / Progress</th>
+                <th class="py-3.5 px-4 text-right">Value</th>
+                <th class="py-3.5 px-4 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="shipmentsBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. GLOBAL TRADE CORRIDORS -->
+    <section id="corridors" class="scroll-mt-28">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-5">
+        <div>
+          <span class="font-mono text-[11px] font-bold text-sky-600 uppercase tracking-[0.16em]">02 / TRADE LANES</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">Global Freight Corridors</h2>
+        </div>
+        <span class="text-xs text-slate-500">Click any corridor to filter matching shipments above</span>
+      </div>
+      <div id="corridorsGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+    </section>
+
+    <!-- 4. VERIFIED CARRIER DIRECTORY -->
+    <section id="carriers" class="scroll-mt-28">
+      <div class="mb-5">
+        <span class="font-mono text-[11px] font-bold text-sky-600 uppercase tracking-[0.16em]">03 / CARRIER NETWORK</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">Verified Logistics Partners</h2>
+      </div>
+      <div id="carriersGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- 5. ANALYTICS & LIVE ACTIVITY FEED -->
+    <section id="analytics" class="scroll-mt-28 grid lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-7 bg-white border border-slate-200 rounded-3xl p-6">
+        <span class="font-mono text-[11px] font-bold text-sky-600 uppercase tracking-[0.16em]">04 / FLEET TELEMETRY</span>
+        <h2 class="text-xl font-extrabold mt-1 mb-5">Volume &amp; On-Time Performance by Mode</h2>
+        <div id="modeBars" class="space-y-4"></div>
+      </div>
+
+      <div class="lg:col-span-5 bg-slate-950 text-white rounded-3xl p-6">
+        <div class="flex justify-between items-center mb-4">
+          <span class="font-mono text-[11px] text-sky-400 uppercase tracking-[0.16em]">LIVE EVENT STREAM</span>
+          <span class="text-[10px] font-mono text-emerald-400">REAL-TIME</span>
+        </div>
+        <div id="activityFeed" class="space-y-3 text-xs"></div>
+      </div>
+    </section>
+
+    <!-- 6. SLA & ENTERPRISE FAQ -->
+    <section id="faq" class="scroll-mt-28 grid lg:grid-cols-12 gap-6 items-start">
+      <div class="lg:col-span-7">
+        <span class="font-mono text-[11px] font-bold text-sky-600 uppercase tracking-[0.16em]">05 / ENTERPRISE SLA</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold mt-1 mb-5">Operations &amp; Integration FAQ</h2>
+        <div id="faqList" class="space-y-3"></div>
+      </div>
+      <div class="lg:col-span-5 bg-sky-50 border border-sky-200 rounded-3xl p-6">
+        <span class="font-mono text-[10px] font-bold text-sky-700 uppercase tracking-widest">API &amp; WEBHOOK ACCESS</span>
+        <h3 class="text-xl font-extrabold mt-2 mb-2">Connect Your ERP in Minutes</h3>
+        <p class="text-xs text-slate-600 leading-relaxed mb-4">
+          Stream container GPS pings, EDI 214 status updates, and automated customs docs directly into SAP, NetSuite, or custom webhooks.
+        </p>
+        <form onsubmit="handleDemoRequest(event)" class="space-y-3">
+          <input id="erpEmail" type="email" required placeholder="ops@enterprise.com" class="w-full bg-white border border-sky-200 rounded-xl px-4 py-2.5 text-xs outline-none focus:border-sky-500" />
+          <button type="submit" class="w-full bg-slate-950 hover:bg-sky-600 text-white text-xs font-bold py-3 rounded-xl transition">
+            Generate Sandbox API Key &rarr;
+          </button>
+        </form>
+      </div>
     </section>
   </main>
 
-  <div class="kx-modal-bg" id="dispatchModal" onclick="if(event.target===this) closeDispatch()">
-    <div class="kx-modal">
-      <h2>Create Freight Dispatch</h2>
-      <form onsubmit="createDispatch(event)" class="kx-form">
-        <label>Origin Hub<input type="text" id="dOrigin" class="kx-input" required placeholder="e.g. Lagos (LOS)" /></label>
-        <label>Destination Hub<input type="text" id="dDest" class="kx-input" required placeholder="e.g. London (LHR)" /></label>
-        <label>Cargo Type<input type="text" id="dCargo" class="kx-input" required placeholder="e.g. Medical Electronics" /></label>
-        <label>Mode
-          <select id="dMode" class="kx-input">
-            <option>Air Express</option>
-            <option>Ocean Container</option>
-            <option>Cold Chain Road</option>
-          </select>
-        </label>
-        <button type="submit" class="kx-btn-primary">Launch Shipment</button>
+  <!-- FOOTER -->
+  <footer class="border-t border-slate-200 bg-white mt-16">
+    <div class="max-w-6xl mx-auto px-5 py-8 flex flex-wrap justify-between items-center gap-4 text-xs text-slate-500">
+      <span>&copy; 2026 KINETIX Logistics SaaS &bull; Engineered by David Odemilin</span>
+      <div class="flex gap-4">
+        <a href="#shipments" class="hover:text-slate-950">Manifest</a>
+        <a href="#corridors" class="hover:text-slate-950">Corridors</a>
+        <a href="https://david-ui-portfolio.vercel.app/" onclick="return closeToPortfolio(event)" class="text-sky-600 font-bold">&larr; Back to Portfolio</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- TELEMETRY INSPECTOR MODAL -->
+  <div id="inspectorModal" class="hidden fixed inset-0 z-50 bg-black/55 flex items-center justify-center p-4" onclick="closeInspector()">
+    <div class="bg-white border border-slate-200 rounded-3xl max-w-xl w-full p-6 shadow-2xl space-y-5" onclick="event.stopPropagation()">
+      <div class="flex justify-between items-start gap-3 border-b border-slate-200 pb-4">
+        <div>
+          <div id="insId" class="font-mono text-xs font-bold text-sky-600"></div>
+          <h3 id="insTitle" class="text-xl font-extrabold mt-0.5"></h3>
+          <div id="insRoute" class="text-xs text-slate-500 mt-0.5"></div>
+        </div>
+        <button type="button" onclick="closeInspector()" class="text-2xl text-slate-400 hover:text-slate-900 leading-none">&times;</button>
+      </div>
+      <div id="insGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs"></div>
+      <div>
+        <div class="text-xs font-bold mb-2">Milestone Progression</div>
+        <div id="insSteps" class="space-y-2 text-xs"></div>
+      </div>
+      <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-200">
+        <button id="advanceBtn" type="button" onclick="advanceSelectedShipment()" class="flex-1 bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold py-2.5 px-4 rounded-xl transition">
+          Advance Next Checkpoint &rarr;
+        </button>
+        <button type="button" onclick="closeInspector()" class="px-4 py-2.5 text-xs font-semibold border border-slate-200 rounded-xl">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NEW DISPATCH MODAL -->
+  <div id="dispatchModal" class="hidden fixed inset-0 z-50 bg-black/55 flex items-center justify-center p-4" onclick="closeDispatchModal()">
+    <div class="bg-white border border-slate-200 rounded-3xl max-w-lg w-full p-6 shadow-2xl" onclick="event.stopPropagation()">
+      <div class="flex justify-between items-center pb-4 border-b border-slate-200 mb-4">
+        <h3 class="text-lg font-extrabold">Create New Freight Dispatch</h3>
+        <button type="button" onclick="closeDispatchModal()" class="text-2xl text-slate-400 leading-none">&times;</button>
+      </div>
+      <form onsubmit="submitDispatch(event)" class="space-y-3 text-xs">
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold mb-1">Client Name</label>
+            <input id="dClient" required placeholder="e.g. Apex Semiconductors" class="w-full border border-slate-200 rounded-xl px-3 py-2 outline-none focus:border-sky-500" />
+          </div>
+          <div>
+            <label class="block font-semibold mb-1">Freight Mode</label>
+            <select id="dMode" class="w-full border border-slate-200 rounded-xl px-3 py-2 outline-none">
+              <option>Ocean Freight</option>
+              <option>Air Cargo</option>
+              <option>Cold Chain</option>
+              <option>Express Rail</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold mb-1">Origin Port</label>
+            <input id="dOrigin" required placeholder="Rotterdam, NL" class="w-full border border-slate-200 rounded-xl px-3 py-2 outline-none focus:border-sky-500" />
+          </div>
+          <div>
+            <label class="block font-semibold mb-1">Destination Port</label>
+            <input id="dDest" required placeholder="Lagos Apapa, NG" class="w-full border border-slate-200 rounded-xl px-3 py-2 outline-none focus:border-sky-500" />
+          </div>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold mb-1">Cargo Description</label>
+            <input id="dCargo" required placeholder="Industrial Turbines (40ft)" class="w-full border border-slate-200 rounded-xl px-3 py-2 outline-none focus:border-sky-500" />
+          </div>
+          <div>
+            <label class="block font-semibold mb-1">Declared Value (USD)</label>
+            <input id="dValue" type="number" required value="285000" min="5000" class="w-full border border-slate-200 rounded-xl px-3 py-2 outline-none focus:border-sky-500" />
+          </div>
+        </div>
+        <button type="submit" class="w-full bg-slate-950 hover:bg-sky-600 text-white font-bold py-3 rounded-xl mt-2 transition">
+          Dispatch &amp; Issue Tracking ID &rarr;
+        </button>
       </form>
     </div>
   </div>
 
-  <div class="kx-toast" id="kxToast"></div>
-  <script src="app.js"></script>
+  <!-- TOAST -->
+  <div id="toast" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-[60] pointer-events-none bg-slate-950 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-xl whitespace-nowrap"></div>
+
+  <script>
+    const CHECKPOINTS = ['Origin Picked Up', 'Port Gate-In', 'Vessel / Flight Departed', 'Customs Clearance', 'Final Delivery'];
+
+    let shipments = [
+      { id: 'KTX-9041', origin: 'Rotterdam, NL', dest: 'Lagos Apapa, NG', mode: 'Ocean Freight', client: 'Dangote Industrial', cargo: 'Precision Turbines (2x 40ft)', status: 'In Transit', step: 2, eta: '2d 14h', value: 485000, temp: '18.2°C', carrier: 'Maersk Line' },
+      { id: 'KTX-9042', origin: 'Shanghai, CN', dest: 'Los Angeles, US', mode: 'Ocean Freight', client: 'Auralis Hardware', cargo: 'CNC Aluminum Enclosures', status: 'Customs', step: 3, eta: '18h', value: 312000, temp: '20.4°C', carrier: 'CMA CGM' },
+      { id: 'KTX-9043', origin: 'Zurich, CH', dest: 'New York JFK, US', mode: 'Cold Chain', client: 'Novartis Bio', cargo: 'Biologics Refrigerated Unit', status: 'In Transit', step: 2, eta: '9h', value: 720000, temp: '2.4°C', carrier: 'DHL Global Air' },
+      { id: 'KTX-9044', origin: 'London LHR, UK', dest: 'Abuja ABV, NG', mode: 'Air Cargo', client: 'Verve Health Systems', cargo: 'MRI Diagnostic Modules', status: 'Delivered', step: 4, eta: 'Completed', value: 540000, temp: '19.0°C', carrier: 'FedEx Custom Critical' },
+      { id: 'KTX-9045', origin: 'Singapore, SG', dest: 'Hamburg, DE', mode: 'Ocean Freight', client: 'Siemens Mobility', cargo: 'Grid Inverters (3x 40ft)', status: 'Delayed', step: 2, eta: '4d 06h', value: 615000, temp: '22.1°C', carrier: 'Hapag-Lloyd' },
+      { id: 'KTX-9046', origin: 'Milan, IT', dest: 'Paris CDG, FR', mode: 'Express Rail', client: 'VELOURA Atelier', cargo: 'AW26 Boiled Wool Collection', status: 'Delivered', step: 4, eta: 'Completed', value: 194000, temp: '16.5°C', carrier: 'Kuehne+Nagel' },
+      { id: 'KTX-9047', origin: 'Tokyo NRT, JP', dest: 'San Francisco, US', mode: 'Air Cargo', client: 'Kinetix Robotics', cargo: 'LiDAR Optical Sensors', status: 'In Transit', step: 2, eta: '11h', value: 428000, temp: '17.8°C', carrier: 'DHL Global Air' },
+      { id: 'KTX-9048', origin: 'Antwerp, BE', dest: 'Lagos TinCan, NG', mode: 'Ocean Freight', client: 'WestCoast Pharma', cargo: 'Sterile Packaging Lines', status: 'Customs', step: 3, eta: '1d 02h', value: 276000, temp: '15.0°C', carrier: 'Maersk Line' },
+      { id: 'KTX-9049', origin: 'Frankfurt, DE', dest: 'Chicago ORD, US', mode: 'Cold Chain', client: 'MedCore Labs', cargo: 'Cryo-Stabilized Reagents', status: 'In Transit', step: 2, eta: '7h', value: 390000, temp: '-18.4°C', carrier: 'FedEx Custom Critical' },
+      { id: 'KTX-9050', origin: 'Shenzhen, CN', dest: 'Rotterdam, NL', mode: 'Ocean Freight', client: 'Solis Solar Grid', cargo: 'Lithium Storage Racks', status: 'Delayed', step: 1, eta: '6d 12h', value: 510000, temp: '21.0°C', carrier: 'CMA CGM' },
+      { id: 'KTX-9051', origin: 'Dubai DXB, AE', dest: 'London LHR, UK', mode: 'Air Cargo', client: 'Meridian FinTech', cargo: 'HSM Security Appliances', status: 'Delivered', step: 4, eta: 'Completed', value: 265000, temp: '19.5°C', carrier: 'DHL Global Air' },
+      { id: 'KTX-9052', origin: 'Munich, DE', dest: 'Warsaw, PL', mode: 'Express Rail', client: 'AutoDrive EU', cargo: 'EV Battery Control Units', status: 'In Transit', step: 2, eta: '14h', value: 345000, temp: '14.2°C', carrier: 'Kuehne+Nagel' },
+      { id: 'KTX-9053', origin: 'Busan, KR', dest: 'Seattle, US', mode: 'Ocean Freight', client: 'Pacific Displays', cargo: 'MicroLED Panel Arrays', status: 'Customs', step: 3, eta: '22h', value: 440000, temp: '18.9°C', carrier: 'Hapag-Lloyd' },
+      { id: 'KTX-9054', origin: 'Dublin, IE', dest: 'Boston BOS, US', mode: 'Cold Chain', client: 'Helix Therapeutics', cargo: 'Clinical Trial Vaccines', status: 'Delivered', step: 4, eta: 'Completed', value: 680000, temp: '3.1°C', carrier: 'FedEx Custom Critical' },
+      { id: 'KTX-9055', origin: 'Lagos LOS, NG', dest: 'London LHR, UK', mode: 'Air Cargo', client: 'AfriCraft Exports', cargo: 'Artisanal Leather Goods', status: 'In Transit', step: 2, eta: '6h', value: 142000, temp: '20.0°C', carrier: 'DHL Global Air' },
+      { id: 'KTX-9056', origin: 'Lyon, FR', dest: 'Madrid, ES', mode: 'Express Rail', client: 'Iberia Aero', cargo: 'Carbon Composite Wings', status: 'Customs', step: 3, eta: '10h', value: 298000, temp: '17.1°C', carrier: 'Kuehne+Nagel' }
+    ];
+
+    const CORRIDORS = [
+      { name: 'Europe → West Africa', hubs: 'Rotterdam / Antwerp → Lagos', vessels: 14, avgDays: '11.4d', health: 'Optimal', query: 'Lagos' },
+      { name: 'Trans-Pacific East', hubs: 'Shanghai / Busan → LA / Seattle', vessels: 28, avgDays: '13.8d', health: 'Moderate', query: 'US' },
+      { name: 'Trans-Atlantic Air', hubs: 'London / Zurich → NYC / Boston', vessels: 19, avgDays: '1.2d', health: 'Optimal', query: 'US' },
+      { name: 'Asia → Northern Europe', hubs: 'Singapore / Shenzhen → Hamburg', vessels: 22, avgDays: '21.5d', health: 'Watch', query: 'Hamburg' }
+    ];
+
+    const CARRIERS = [
+      { name: 'Maersk Line', mode: 'Ocean Freight', sla: '98.7%', co2: 'A+ Eco Vessel', active: 42 },
+      { name: 'DHL Global Air', mode: 'Air Cargo & Cold Chain', sla: '99.2%', co2: 'SAF 30% Blend', active: 36 },
+      { name: 'FedEx Custom Critical', mode: 'Pharma Cold Chain', sla: '99.5%', co2: 'ISO-13485 Certified', active: 24 },
+      { name: 'Hapag-Lloyd', mode: 'Ocean Freight', sla: '97.4%', co2: 'LNG Dual-Fuel', active: 19 },
+      { name: 'CMA CGM', mode: 'Ocean Freight', sla: '97.9%', co2: 'A- Tier', active: 27 },
+      { name: 'Kuehne+Nagel', mode: 'Express Rail & Road', sla: '98.9%', co2: 'Electric Rail', active: 31 }
+    ];
+
+    const FAQS = [
+      { q: 'How often does KINETIX refresh container GPS and cold-chain temperature telemetry?', a: 'Active IoT cellular/satellite trackers report latitude, longitude, shock, humidity, and internal temperature every 5 minutes — triggering instant webhook alerts if cold-chain units drift by more than 0.8°C.' },
+      { q: 'Can operations teams advance or verify customs milestones directly in the dashboard?', a: 'Yes. Click "Inspect" on any shipment row to open the Telemetry Inspector and click "Advance Next Checkpoint" to simulate real-time customs clearance and final delivery sign-off.' },
+      { q: 'Does KINETIX support EDI 214 / REST webhooks for SAP and NetSuite?', a: 'Every shipment state change emits signed JSON webhooks and standard EDI 214/315 payloads so ERP inventory and finance teams stay automatically reconciled.' },
+      { q: 'How are exception delays automatically handled?', a: 'When port congestion exceeds 18 hours, KINETIX flags the shipment in amber and surfaces alternative air/rail rerouting quotes with live SLA impact calculations.' }
+    ];
+
+    let activeMode = 'All';
+    let selectedId = null;
+    let openFaq = 0;
+    let activityLog = [
+      { time: '2m ago', text: 'KTX-9043 Zurich → JFK passed cold-chain check (2.4°C)' },
+      { time: '14m ago', text: 'KTX-9042 Shanghai → LA customs manifest approved' },
+      { time: '31m ago', text: 'KTX-9044 London → Abuja signed & delivered by Verve Health' },
+      { time: '1h ago', text: 'KTX-9045 Singapore → Hamburg reroute alert acknowledged' }
+    ];
+
+    function closeToPortfolio(e) {
+      if (window.opener && !window.opener.closed) {
+        e.preventDefault();
+        try { window.opener.focus(); } catch {}
+        window.close();
+        return false;
+      }
+      return true;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window._t);
+      window._t = setTimeout(() => t.classList.add('hidden'), 2600);
+    }
+
+    function statusBadge(s) {
+      if (s === 'Delivered') return 'bg-emerald-50 text-emerald-700 border-emerald-200';
+      if (s === 'Delayed') return 'bg-amber-50 text-amber-700 border-amber-200';
+      if (s === 'Customs') return 'bg-violet-50 text-violet-700 border-violet-200';
+      return 'bg-sky-50 text-sky-700 border-sky-200';
+    }
+
+    function renderModes() {
+      const modes = ['All', 'Ocean Freight', 'Air Cargo', 'Cold Chain', 'Express Rail'];
+      document.getElementById('modePills').innerHTML = modes.map((m) => `
+        <button type="button" onclick="setMode('${m}')" class="px-3.5 py-1.5 rounded-full text-xs font-bold border transition ${
+          activeMode === m ? 'bg-slate-950 text-white border-slate-950' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-950'
+        }">${m}</button>
+      `).join('');
+    }
+
+    function setMode(m) { activeMode = m; renderModes(); renderShipments(); }
+
+    function renderKPIs() {
+      document.getElementById('kpiActive').textContent = shipments.length;
+      const totalVal = shipments.reduce((s, x) => s + x.value, 0);
+      document.getElementById('kpiValue').textContent = '$' + (totalVal / 1e6).toFixed(1) + 'M';
+      document.getElementById('kpiCleared').textContent = shipments.filter((x) => x.step >= 3).length;
+      document.getElementById('kpiDelayed').textContent = shipments.filter((x) => x.status === 'Delayed').length;
+    }
+
+    function renderShipments() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const st = document.getElementById('statusFilter').value;
+      const list = shipments.filter((s) => {
+        const mOk = activeMode === 'All' || s.mode === activeMode;
+        const sOk = st === 'All' || s.status === st;
+        const qOk = !q || `${s.id} ${s.origin} ${s.dest} ${s.client} ${s.cargo} ${s.carrier}`.toLowerCase().includes(q);
+        return mOk && sOk && qOk;
+      });
+      document.getElementById('shipmentCount').textContent = `(${list.length} shown)`;
+      document.getElementById('shipmentsBody').innerHTML = list.length === 0
+        ? `<tr><td colspan="7" class="py-10 text-center text-slate-500">No shipments match your filter.</td></tr>`
+        : list.map((s) => {
+          const pct = Math.round(((s.step + 1) / CHECKPOINTS.length) * 100);
+          return `
+            <tr class="hover:bg-slate-50/80 transition">
+              <td class="py-3.5 px-4 font-mono font-bold text-slate-900">${s.id}<div class="text-[10px] font-sans font-normal text-slate-400">${s.carrier}</div></td>
+              <td class="py-3.5 px-4"><div class="font-semibold text-slate-900">${s.origin} &rarr; ${s.dest}</div><div class="text-[11px] text-sky-600 font-medium">${s.mode} &bull; ${s.temp}</div></td>
+              <td class="py-3.5 px-4"><div class="font-semibold">${s.client}</div><div class="text-[11px] text-slate-500">${s.cargo}</div></td>
+              <td class="py-3.5 px-4"><span class="inline-block px-2.5 py-1 rounded-full border text-[11px] font-bold ${statusBadge(s.status)}">${s.status}</span></td>
+              <td class="py-3.5 px-4">
+                <div class="flex justify-between text-[10px] text-slate-500 mb-1"><span>${CHECKPOINTS[s.step]}</span><span>${s.eta}</span></div>
+                <div class="w-28 h-1.5 bg-slate-200 rounded-full overflow-hidden"><div class="h-full bg-sky-500 rounded-full" style="width:${pct}%"></div></div>
+              </td>
+              <td class="py-3.5 px-4 text-right font-mono font-semibold">$${s.value.toLocaleString()}</td>
+              <td class="py-3.5 px-4 text-right">
+                <button type="button" onclick="openInspector('${s.id}')" class="bg-slate-950 hover:bg-sky-600 text-white text-[11px] font-bold px-3 py-1.5 rounded-lg transition">Inspect</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      renderKPIs();
+      renderModeBars();
+    }
+
+    function openInspector(id) {
+      selectedId = id;
+      const s = shipments.find((x) => x.id === id);
+      if (!s) return;
+      document.getElementById('insId').textContent = `${s.id} • ${s.carrier}`;
+      document.getElementById('insTitle').textContent = `${s.client} — ${s.cargo}`;
+      document.getElementById('insRoute').textContent = `${s.origin} → ${s.dest} (${s.mode})`;
+      document.getElementById('insGrid').innerHTML = [
+        { k: 'Status', v: s.status },
+        { k: 'Sensor Temp', v: s.temp },
+        { k: 'ETA', v: s.eta },
+        { k: 'Declared Value', v: '$' + s.value.toLocaleString() }
+      ].map((x) => `<div class="bg-slate-50 border border-slate-200 rounded-xl p-3"><div class="text-[10px] text-slate-500">${x.k}</div><div class="font-bold mt-0.5">${x.v}</div></div>`).join('');
+
+      document.getElementById('insSteps').innerHTML = CHECKPOINTS.map((c, idx) => `
+        <div class="flex items-center gap-2.5">
+          <span class="w-5 h-5 rounded-full grid place-items-center text-[10px] font-bold ${idx <= s.step ? 'bg-emerald-500 text-white' : 'bg-slate-200 text-slate-500'}">${idx <= s.step ? '✓' : idx + 1}</span>
+          <span class="${idx <= s.step ? 'font-semibold text-slate-900' : 'text-slate-400'}">${c}</span>
+        </div>
+      `).join('');
+
+      const btn = document.getElementById('advanceBtn');
+      btn.disabled = s.step >= CHECKPOINTS.length - 1;
+      btn.textContent = s.step >= CHECKPOINTS.length - 1 ? 'Shipment Delivered ✓' : `Advance to "${CHECKPOINTS[s.step + 1]}" →`;
+      btn.className = s.step >= CHECKPOINTS.length - 1
+        ? 'flex-1 bg-emerald-600 text-white text-xs font-bold py-2.5 px-4 rounded-xl opacity-80 cursor-not-allowed'
+        : 'flex-1 bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold py-2.5 px-4 rounded-xl transition';
+
+      document.getElementById('inspectorModal').classList.remove('hidden');
+    }
+
+    function closeInspector() { document.getElementById('inspectorModal').classList.add('hidden'); }
+
+    function advanceSelectedShipment() {
+      const s = shipments.find((x) => x.id === selectedId);
+      if (!s || s.step >= CHECKPOINTS.length - 1) return;
+      s.step += 1;
+      if (s.step === 3) s.status = 'Customs';
+      if (s.step === 4) { s.status = 'Delivered'; s.eta = 'Completed'; }
+      activityLog.unshift({ time: 'Just now', text: `${s.id} advanced to ${CHECKPOINTS[s.step]}` });
+      renderActivity();
+      renderShipments();
+      openInspector(s.id);
+      showToast(`${s.id} updated: ${CHECKPOINTS[s.step]}`);
+    }
+
+    function openDispatchModal() { document.getElementById('dispatchModal').classList.remove('hidden'); }
+    function closeDispatchModal() { document.getElementById('dispatchModal').classList.add('hidden'); }
+
+    function submitDispatch(e) {
+      e.preventDefault();
+      const nextNum = 9041 + shipments.length;
+      const newItem = {
+        id: 'KTX-' + nextNum,
+        origin: document.getElementById('dOrigin').value.trim(),
+        dest: document.getElementById('dDest').value.trim(),
+        mode: document.getElementById('dMode').value,
+        client: document.getElementById('dClient').value.trim(),
+        cargo: document.getElementById('dCargo').value.trim(),
+        status: 'In Transit',
+        step: 0,
+        eta: '3d 08h',
+        value: Number(document.getElementById('dValue').value) || 150000,
+        temp: '18.5°C',
+        carrier: 'Maersk Line'
+      };
+      shipments.unshift(newItem);
+      activityLog.unshift({ time: 'Just now', text: `New dispatch ${newItem.id} created for ${newItem.client}` });
+      closeDispatchModal();
+      e.target.reset();
+      renderActivity();
+      renderShipments();
+      showToast(`Dispatched ${newItem.id} successfully`);
+    }
+
+    function filterByCorridor(q) {
+      document.getElementById('searchInput').value = q;
+      activeMode = 'All';
+      renderModes();
+      renderShipments();
+      document.getElementById('shipments').scrollIntoView({ behavior: 'smooth' });
+      showToast(`Filtered manifest by corridor: ${q}`);
+    }
+
+    function renderCorridors() {
+      document.getElementById('corridorsGrid').innerHTML = CORRIDORS.map((c) => `
+        <button type="button" onclick="filterByCorridor('${c.query}')" class="text-left bg-white border border-slate-200 hover:border-sky-500 rounded-2xl p-5 transition hover:shadow-md">
+          <div class="flex justify-between items-center mb-2">
+            <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded-full ${c.health === 'Optimal' ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'}">${c.health}</span>
+            <span class="text-[11px] text-slate-400">${c.vessels} active</span>
+          </div>
+          <div class="font-extrabold text-sm">${c.name}</div>
+          <div class="text-[11px] text-slate-500 mt-1">${c.hubs}</div>
+          <div class="text-xs font-mono font-bold text-sky-600 mt-3">Avg Transit: ${c.avgDays} &rarr;</div>
+        </button>
+      `).join('');
+    }
+
+    function renderCarriers() {
+      document.getElementById('carriersGrid').innerHTML = CARRIERS.map((c) => `
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 flex justify-between items-start gap-3">
+          <div>
+            <div class="font-extrabold text-sm">${c.name}</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">${c.mode}</div>
+            <div class="inline-block mt-2.5 text-[10px] font-mono bg-slate-100 text-slate-700 px-2.5 py-1 rounded-full">${c.co2}</div>
+          </div>
+          <div class="text-right">
+            <div class="text-lg font-extrabold text-emerald-600">${c.sla}</div>
+            <div class="text-[10px] text-slate-400">On-Time SLA</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderModeBars() {
+      const modes = ['Ocean Freight', 'Air Cargo', 'Cold Chain', 'Express Rail'];
+      document.getElementById('modeBars').innerHTML = modes.map((m) => {
+        const count = shipments.filter((s) => s.mode === m).length;
+        const pct = Math.round((count / shipments.length) * 100);
+        return `
+          <div>
+            <div class="flex justify-between text-xs font-semibold mb-1.5">
+              <span>${m}</span>
+              <span class="font-mono text-slate-500">${count} shipments (${pct}%)</span>
+            </div>
+            <div class="h-2.5 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full bg-sky-500 rounded-full" style="width:${Math.max(12, pct)}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderActivity() {
+      document.getElementById('activityFeed').innerHTML = activityLog.slice(0, 6).map((a) => `
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 flex justify-between gap-3">
+          <span class="text-slate-200">${a.text}</span>
+          <span class="font-mono text-[10px] text-slate-400 shrink-0">${a.time}</span>
+        </div>
+      `).join('');
+    }
+
+    function renderFaqs() {
+      document.getElementById('faqList').innerHTML = FAQS.map((f, i) => `
+        <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden">
+          <button type="button" onclick="openFaq = openFaq === ${i} ? -1 : ${i}; renderFaqs();" class="w-full px-5 py-4 text-left flex justify-between items-center gap-4 font-bold text-sm hover:bg-slate-50">
+            <span>${f.q}</span>
+            <span class="text-sky-600 text-lg leading-none">${openFaq === i ? '−' : '+'}</span>
+          </button>
+          ${openFaq === i ? `<div class="px-5 pb-4 pt-2 text-xs text-slate-600 leading-relaxed border-t border-slate-100">${f.a}</div>` : ''}
+        </div>
+      `).join('');
+    }
+
+    function exportCSV() {
+      const csv = ['ID,Origin,Destination,Mode,Client,Status,Value']
+        .concat(shipments.map((s) => `${s.id},"${s.origin}","${s.dest}",${s.mode},"${s.client}",${s.status},${s.value}`))
+        .join('\n');
+      const a = document.createElement('a');
+      a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
+      a.download = 'kinetix-manifest.csv';
+      a.click();
+      showToast('Exported kinetix-manifest.csv');
+    }
+
+    function handleDemoRequest(e) {
+      e.preventDefault();
+      const email = document.getElementById('erpEmail').value.trim();
+      showToast(`Sandbox API key sent to ${email}`);
+      e.target.reset();
+    }
+
+    document.getElementById('searchInput').addEventListener('input', renderShipments);
+    document.getElementById('statusFilter').addEventListener('change', renderShipments);
+
+    renderModes();
+    renderShipments();
+    renderCorridors();
+    renderCarriers();
+    renderActivity();
+    renderFaqs();
+  </script>
 </body>
 </html>

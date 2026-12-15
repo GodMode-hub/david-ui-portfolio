@@ -1,121 +1,522 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PULSE BEAT — Music &amp; Podcast Streaming Studio</title>
+  <title>PULSE BEAT — Web Audio Streaming &amp; Podcast Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+  </style>
 </head>
-<body>
-  <div class="pb-shell">
-    <!-- LEFT SIDEBAR -->
-    <aside class="pb-sidebar" aria-label="Library Navigation">
-      <a href="index.html" class="pb-brand">PULSE <span>BEAT</span></a>
-      <nav class="pb-side-nav">
-        <button type="button" class="pb-side-btn active" data-view="discover" onclick="setView('discover', this)">Discover &amp; Browse</button>
-        <button type="button" class="pb-side-btn" data-view="liked" onclick="setView('liked', this)">Liked Tracks (<span id="likedCount">3</span>)</button>
-        <button type="button" class="pb-side-btn" data-view="podcasts" onclick="setView('podcasts', this)">Tech Podcasts</button>
-      </nav>
-
-      <div class="pb-playlists">
-        <div class="pb-kicker">CURATED PLAYLISTS</div>
-        <button type="button" class="pb-pl-btn" onclick="filterPlaylist('Afrobeats')">&#9835; Afro-Fusion Nights</button>
-        <button type="button" class="pb-pl-btn" onclick="filterPlaylist('Focus')">&#9835; Deep Code Flow</button>
-        <button type="button" class="pb-pl-btn" onclick="filterPlaylist('Electronic')">&#9835; Neon Synthwave</button>
-        <button type="button" class="pb-pl-btn" onclick="filterPlaylist('Podcast')">&#9835; Frontend Talks</button>
-      </div>
-
-      <a href="../../index.html" onclick="if(window.opener&&!window.opener.closed){event.preventDefault();window.opener.focus();window.close();}" class="pb-back-link" style="display:none;">&larr; Back to Portfolio</a>
-    </aside>
-
-    <!-- MAIN CONTENT -->
-    <main class="pb-main">
-      <header class="pb-topbar">
-        <input type="search" id="pbSearch" class="pb-search" placeholder="Search songs, artists, albums, or podcasts..." oninput="renderAll()" />
-        <div class="pb-genres">
-          <button type="button" class="pb-pill active" onclick="filterGenre('All', this)">All (12)</button>
-          <button type="button" class="pb-pill" onclick="filterGenre('Afrobeats', this)">Afrobeats</button>
-          <button type="button" class="pb-pill" onclick="filterGenre('Focus', this)">Deep Focus</button>
-          <button type="button" class="pb-pill" onclick="filterGenre('Electronic', this)">Electronic</button>
-          <button type="button" class="pb-pill" onclick="filterGenre('Podcast', this)">Podcasts</button>
-          <a href="../../index.html" onclick="if(window.opener&&!window.opener.closed){event.preventDefault();window.opener.focus();window.close();}" class="pb-top-back">&larr; Portfolio</a>
-        </div>
-      </header>
-
-      <!-- FEATURED BANNER -->
-      <section class="pb-banner" id="featuredBanner">
-        <div>
-          <span class="pb-kicker">FEATURED STUDIO RELEASE &bull; SPATIAL AUDIO</span>
-          <h1>Lagos Midnight Sessions (Deluxe)</h1>
-          <p>Stream 12 curated Afro-fusion, deep-focus coding instrumentals, electronic mixes, and frontend engineering podcasts with real-time Web Audio synth playback and custom queueing.</p>
-          <div class="pb-banner-actions">
-            <button type="button" class="pb-btn-lime" onclick="selectTrack(0)">&#9654; Play Featured</button>
-            <button type="button" class="pb-btn-ghost" onclick="shufflePlay()">&#8645; Shuffle Mix</button>
-          </div>
-        </div>
-        <div class="pb-eq-box">
-          <div class="pb-eq" id="eqBars"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-          <small id="eqLabel">READY TO STREAM</small>
-        </div>
-      </section>
-
-      <!-- TRACKS & QUEUE -->
-      <section class="pb-content-grid">
-        <div>
-          <div class="pb-sec-head">
-            <h2 id="sectionHeading">Trending Tracks &amp; Episodes</h2>
-            <span id="resultCount" class="pb-muted">12 tracks</span>
-          </div>
-          <div class="pb-grid" id="trackGrid"></div>
-        </div>
-
-        <aside class="pb-queue-panel">
-          <div class="pb-sec-head">
-            <h2>Up Next Queue</h2>
-            <button type="button" class="pb-clear" onclick="resetQueue()">Reset</button>
-          </div>
-          <div class="pb-queue" id="queueList"></div>
-        </aside>
-      </section>
-    </main>
+<body class="bg-[#0b0a14] text-white antialiased pb-28">
+  <!-- TOP BANNER -->
+  <div class="bg-gradient-to-r from-indigo-600 via-fuchsia-600 to-rose-600 text-white text-[11px] font-mono tracking-wider text-center py-2 px-4">
+    WEB AUDIO API SYNTH ENGINE &bull; LIVE CANVAS VISUALIZER &bull; 16 PLAYABLE TRACKS &amp; PODCASTS
   </div>
 
-  <!-- STICKY AUDIO PLAYER -->
-  <footer class="pb-player">
-    <div class="pb-player-inner">
-      <div class="pb-now">
-        <div class="pb-art-mini" id="nowArt"></div>
-        <div>
-          <strong id="nowTitle">Lagos Midnight Groove</strong>
-          <span id="nowArtist">Kora Collective &bull; Afrobeats</span>
-        </div>
-        <button type="button" class="pb-like-now" id="likeNowBtn" onclick="toggleLikeCurrent()" aria-label="Like current track">&#9829;</button>
-      </div>
-      <div class="pb-center">
-        <div class="pb-controls">
-          <button type="button" class="pb-ctrl" id="shufBtn" onclick="toggleShuffle()" title="Shuffle">&#8645;</button>
-          <button type="button" class="pb-ctrl" onclick="stepTrack(-1)" title="Previous">&#9664;&#9664;</button>
-          <button type="button" class="pb-play" id="playBtn" onclick="togglePlay()">&#9654;</button>
-          <button type="button" class="pb-ctrl" onclick="stepTrack(1)" title="Next">&#9654;&#9654;</button>
-          <button type="button" class="pb-ctrl" id="repBtn" onclick="toggleRepeat()" title="Repeat">&#8635;</button>
-        </div>
-        <div class="pb-scrubber">
-          <span id="curTime">0:00</span>
-          <input type="range" id="seekBar" min="0" max="100" value="0" oninput="seekTo(this.value)" />
-          <span id="totTime">3:42</span>
-        </div>
-      </div>
-      <div class="pb-vol">
-        <span>Vol</span>
-        <input type="range" id="volBar" min="0" max="100" value="40" oninput="setVolume(this.value)" />
+  <!-- STICKY HEADER -->
+  <header class="sticky top-0 z-30 bg-[#0b0a14]/90 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-3 sm:px-5 py-3 flex items-center justify-between gap-2">
+      <a href="#discover" class="flex items-center gap-2 shrink-0">
+        <span class="w-8 h-8 rounded-xl bg-[#18122b] border border-fuchsia-500/40 grid place-items-center">
+          <svg width="18" height="18" viewBox="0 0 48 48" fill="none">
+            <rect x="8" y="22" width="5" height="16" rx="2.5" fill="#38BDF8"/>
+            <rect x="17" y="12" width="5" height="26" rx="2.5" fill="#A855F7"/>
+            <rect x="26" y="16" width="5" height="22" rx="2.5" fill="#EC4899"/>
+            <rect x="35" y="10" width="5" height="28" rx="2.5" fill="#F43F5E"/>
+          </svg>
+        </span>
+        <span class="font-extrabold text-lg sm:text-xl tracking-tight">PULSE<span class="text-fuchsia-400">BEAT</span></span>
+      </a>
+
+      <nav aria-label="Pulse Beat sections" class="hidden lg:flex items-center gap-1 bg-white/5 p-1 rounded-full border border-white/10">
+        <a href="#discover" class="text-xs font-semibold text-zinc-300 hover:text-white hover:bg-white/10 px-3.5 py-1.5 rounded-full transition">Discover</a>
+        <a href="#tracks" class="text-xs font-semibold text-zinc-300 hover:text-white hover:bg-white/10 px-3.5 py-1.5 rounded-full transition">Tracks</a>
+        <a href="#playlists" class="text-xs font-semibold text-zinc-300 hover:text-white hover:bg-white/10 px-3.5 py-1.5 rounded-full transition">Playlists</a>
+        <a href="#podcasts" class="text-xs font-semibold text-zinc-300 hover:text-white hover:bg-white/10 px-3.5 py-1.5 rounded-full transition">Podcasts</a>
+      </nav>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <a href="https://david-ui-portfolio.vercel.app/" onclick="return closeToPortfolio(event)" class="whitespace-nowrap text-[11px] sm:text-xs font-semibold text-zinc-300 hover:text-white px-2.5 sm:px-3 py-1.5 rounded-full border border-white/15 transition">
+          &larr; Portfolio
+        </a>
+        <button type="button" onclick="openQueue()" class="whitespace-nowrap bg-fuchsia-600 hover:bg-fuchsia-500 text-white text-[11px] sm:text-xs font-bold px-3 sm:px-4 py-1.5 sm:py-2 rounded-full inline-flex items-center gap-1.5 transition">
+          <span>Queue</span>
+          <span id="queueCount" class="bg-black/30 px-1.5 py-0.5 rounded-full text-[10px]">4</span>
+        </button>
       </div>
     </div>
-  </footer>
 
-  <div class="pb-toast" id="pbToast"></div>
-  <script src="app.js"></script>
+    <!-- MOBILE NAV STRIP -->
+    <div class="lg:hidden border-t border-white/10 bg-[#0b0a14] overflow-x-auto">
+      <div class="max-w-6xl mx-auto px-3 py-2 flex items-center gap-2 whitespace-nowrap">
+        <a href="#discover" class="text-[11px] font-semibold text-zinc-200 bg-white/5 border border-white/10 px-3 py-1 rounded-full">Discover</a>
+        <a href="#tracks" class="text-[11px] font-semibold text-zinc-200 bg-white/5 border border-white/10 px-3 py-1 rounded-full">Tracks</a>
+        <a href="#playlists" class="text-[11px] font-semibold text-zinc-200 bg-white/5 border border-white/10 px-3 py-1 rounded-full">Playlists</a>
+        <a href="#podcasts" class="text-[11px] font-semibold text-zinc-200 bg-white/5 border border-white/10 px-3 py-1 rounded-full">Podcasts</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-5 py-8 space-y-14">
+    <!-- 1. HERO + LIVE AUDIO CANVAS -->
+    <section id="discover" class="scroll-mt-28">
+      <div class="bg-gradient-to-br from-[#1b1535] via-[#131026] to-[#1a0f24] border border-white/10 rounded-3xl p-6 sm:p-10 grid lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7">
+          <span class="inline-block font-mono text-[11px] text-fuchsia-400 tracking-[0.16em] uppercase bg-white/5 border border-white/10 px-3 py-1 rounded-full">
+            LOSSLESS SYNTH STREAMING &bull; STUDIO EDITION
+          </span>
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.08] mt-4 mb-4">
+            Feel Every Frequency in Real Time.
+          </h1>
+          <p class="text-sm text-zinc-400 max-w-xl leading-relaxed mb-6">
+            Stream 16 original Web Audio API grooves, deep-focus lo-fi beats, and engineering podcasts. Click any track to toggle live playback, watch the real-time FFT canvas visualizer, and curate your Up Next queue.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <button type="button" onclick="toggleTrack(1)" class="bg-fuchsia-600 hover:bg-fuchsia-500 text-white text-xs font-bold px-5 py-3 rounded-full transition">
+              &#9654; Play Featured Track
+            </button>
+            <a href="#tracks" class="bg-white text-slate-950 hover:bg-zinc-200 text-xs font-bold px-5 py-3 rounded-full transition">
+              Browse 16 Tracks &darr;
+            </a>
+            <a href="#playlists" class="border border-white/20 hover:border-fuchsia-400 text-xs font-semibold px-5 py-3 rounded-full transition">
+              Editorial Playlists
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-black/40 border border-white/10 rounded-2xl p-5 space-y-4">
+          <div class="flex justify-between items-center text-xs">
+            <span class="font-mono text-sky-400 uppercase tracking-wider">Live Spectrum Visualizer</span>
+            <span id="vizStatus" class="font-mono text-[10px] px-2.5 py-0.5 rounded-full bg-white/10 text-zinc-300">STANDBY</span>
+          </div>
+          <canvas id="eqCanvas" width="420" height="140" class="w-full h-36 rounded-xl bg-black/50 border border-white/5"></canvas>
+          <div class="flex items-center justify-between text-xs text-zinc-400">
+            <span id="heroNowPlaying" class="truncate font-semibold text-white">Select any track to start audio</span>
+            <span id="heroBpm" class="font-mono text-fuchsia-400 shrink-0 ml-2">118 BPM</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. CURATED PLAYLISTS -->
+    <section id="playlists" class="scroll-mt-28">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-5">
+        <div>
+          <span class="font-mono text-[11px] font-bold text-fuchsia-400 uppercase tracking-[0.16em]">01 / EDITORIAL MIXES</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">One-Click Mood Playlists</h2>
+        </div>
+        <span class="text-xs text-zinc-400">Loads the full playlist into your Up Next Queue</span>
+      </div>
+      <div id="playlistsGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+    </section>
+
+    <!-- 3. 16-TRACK INTERACTIVE LIBRARY -->
+    <section id="tracks" class="scroll-mt-28">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-5">
+        <div>
+          <span class="font-mono text-[11px] font-bold text-fuchsia-400 uppercase tracking-[0.16em]">02 / PLAYABLE CATALOG</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">Studio Tracks <span id="trackCount" class="text-base font-normal text-zinc-400">(16 shown)</span></h2>
+        </div>
+        <button id="likedToggleBtn" type="button" onclick="toggleLikedFilter()" class="px-4 py-2 rounded-full text-xs font-bold border border-white/15 bg-white/5 hover:border-fuchsia-400 transition">
+          Liked Tracks (3)
+        </button>
+      </div>
+
+      <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 mb-5 flex flex-wrap items-center justify-between gap-3">
+        <div id="genrePills" class="flex flex-wrap gap-2"></div>
+        <input id="trackSearch" type="search" placeholder="Search artist, title, genre..." class="w-full sm:w-60 bg-black/40 border border-white/15 rounded-full px-4 py-1.5 text-xs text-white outline-none focus:border-fuchsia-500" />
+      </div>
+
+      <div id="tracksGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+    </section>
+
+    <!-- 4. FEATURED ENGINEERING & DESIGN PODCASTS -->
+    <section id="podcasts" class="scroll-mt-28">
+      <div class="mb-5">
+        <span class="font-mono text-[11px] font-bold text-sky-400 uppercase tracking-[0.16em]">03 / ORIGINAL SHOWS</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">Creator &amp; Engineering Podcasts</h2>
+      </div>
+      <div id="podcastsGrid" class="grid md:grid-cols-3 gap-5"></div>
+    </section>
+  </main>
+
+  <!-- STICKY BOTTOM AUDIO PLAYER BAR -->
+  <div class="fixed bottom-0 inset-x-0 z-40 bg-[#131122]/95 backdrop-blur-lg border-t border-white/15">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap sm:flex-nowrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0 flex-1">
+        <img id="playerArt" src="https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?auto=format&fit=crop&w=200&q=80" alt="Track cover" class="w-11 h-11 rounded-lg object-cover shrink-0" />
+        <div class="min-w-0">
+          <div id="playerTitle" class="text-xs font-bold truncate">Lagos Midnight Groove</div>
+          <div id="playerArtist" class="text-[11px] text-zinc-400 truncate">Kaelo &bull; Afrobeats</div>
+        </div>
+      </div>
+
+      <div class="flex flex-col items-center gap-1.5 w-full sm:w-96">
+        <div class="flex items-center gap-4">
+          <button type="button" onclick="prevTrack()" aria-label="Previous track" class="text-zinc-300 hover:text-white text-sm">&#9198;</button>
+          <button id="mainPlayBtn" type="button" onclick="toggleCurrent()" class="w-9 h-9 rounded-full bg-white text-slate-950 font-bold grid place-items-center hover:scale-105 transition">&#9654;</button>
+          <button type="button" onclick="nextTrack()" aria-label="Next track" class="text-zinc-300 hover:text-white text-sm">&#9197;</button>
+        </div>
+        <div class="w-full flex items-center gap-2 text-[10px] font-mono text-zinc-400">
+          <span id="timeCur">0:00</span>
+          <input id="scrubber" type="range" min="0" max="100" value="0" oninput="seekProgress(this.value)" class="flex-1 accent-fuchsia-500 h-1 cursor-pointer" />
+          <span id="timeDur">3:24</span>
+        </div>
+      </div>
+
+      <div class="hidden md:flex items-center gap-2.5 shrink-0">
+        <span class="text-xs text-zinc-400">Vol</span>
+        <input id="volSlider" type="range" min="0" max="100" value="65" oninput="setVolume(this.value)" class="w-20 accent-sky-400 h-1 cursor-pointer" />
+        <button type="button" onclick="openQueue()" class="text-xs font-semibold bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-full">Queue</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUEUE DRAWER -->
+  <div id="queueDrawer" class="hidden fixed inset-0 z-50 bg-black/60 flex justify-end" onclick="closeQueue()">
+    <aside class="w-full max-w-md bg-[#131122] border-l border-white/15 h-full p-6 flex flex-col overflow-y-auto" onclick="event.stopPropagation()">
+      <div class="flex justify-between items-center pb-4 border-b border-white/10">
+        <h2 class="text-xl font-extrabold">Up Next Queue</h2>
+        <button type="button" onclick="closeQueue()" class="text-2xl text-zinc-400">&times;</button>
+      </div>
+      <div id="queueList" class="divide-y divide-white/10 mt-3"></div>
+    </aside>
+  </div>
+
+  <div id="toast" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-[60] pointer-events-none bg-fuchsia-600 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-xl whitespace-nowrap"></div>
+
+  <script>
+    const TRACKS = [
+      { id: 1, title: 'Lagos Midnight Groove', artist: 'Kaelo', genre: 'Afrobeats', bpm: 114, dur: '3:24', notes: [220, 261.6, 329.6, 392], img: 'https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?auto=format&fit=crop&w=600&q=80' },
+      { id: 2, title: 'Neon Rain on Shibuya', artist: 'Sora Synth', genre: 'Synthwave', bpm: 108, dur: '4:05', notes: [196, 246.9, 293.7, 392], img: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=80' },
+      { id: 3, title: 'Compiler Coffee Loops', artist: 'LoFi Architect', genre: 'Lo-Fi Focus', bpm: 84, dur: '2:58', notes: [174.6, 220, 261.6, 329.6], img: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=600&q=80' },
+      { id: 4, title: 'Berlin Warehouse 04', artist: 'MIRA', genre: 'Deep House', bpm: 124, dur: '5:12', notes: [146.8, 220, 261.6, 293.7], img: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=600&q=80' },
+      { id: 5, title: 'Golden Hour Eko', artist: 'Temson', genre: 'Afrobeats', bpm: 112, dur: '3:18', notes: [246.9, 293.7, 369.9, 440], img: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=600&q=80' },
+      { id: 6, title: 'Midnight TypeScript', artist: 'DevBeats', genre: 'Lo-Fi Focus', bpm: 80, dur: '3:42', notes: [164.8, 196, 246.9, 329.6], img: 'https://images.unsplash.com/photo-1518609878373-06d740f60d8b?auto=format&fit=crop&w=600&q=80' },
+      { id: 7, title: 'Chrome Horizon Drive', artist: 'Vektor 88', genre: 'Synthwave', bpm: 118, dur: '3:51', notes: [220, 277.2, 329.6, 440], img: 'https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=600&q=80' },
+      { id: 8, title: 'Ibiza Velvet Sunset', artist: 'Solstice', genre: 'Deep House', bpm: 122, dur: '4:44', notes: [196, 233.1, 293.7, 349.2], img: 'https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=600&q=80' },
+      { id: 9, title: 'Abuja Skyline Bounce', artist: 'NairaWave', genre: 'Afrobeats', bpm: 116, dur: '3:09', notes: [261.6, 329.6, 392, 493.9], img: 'https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=600&q=80' },
+      { id: 10, title: 'Rainy Studio Desk', artist: 'CloudTape', genre: 'Lo-Fi Focus', bpm: 78, dur: '2:49', notes: [174.6, 207.7, 261.6, 311.1], img: 'https://images.unsplash.com/photo-1487180144351-b8472da7d491?auto=format&fit=crop&w=600&q=80' },
+      { id: 11, title: 'Analog Pulse 1984', artist: 'Kaset', genre: 'Synthwave', bpm: 110, dur: '4:18', notes: [196, 246.9, 329.6, 392], img: 'https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=600&q=80' },
+      { id: 12, title: 'Submerged Bassline', artist: 'Nocturne', genre: 'Deep House', bpm: 126, dur: '5:01', notes: [130.8, 164.8, 196, 261.6], img: 'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=600&q=80' },
+      { id: 13, title: 'Palm Wine Acoustic', artist: 'Ayo Vibe', genre: 'Afrobeats', bpm: 104, dur: '3:35', notes: [220, 261.6, 329.6, 440], img: 'https://images.unsplash.com/photo-1465847899084-d164df4dedc6?auto=format&fit=crop&w=600&q=80' },
+      { id: 14, title: 'Design Systems FM #42', artist: 'UI Guild', genre: 'Tech Podcasts', bpm: 92, dur: '28:14', notes: [185, 220, 277.2, 329.6], img: 'https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=600&q=80' },
+      { id: 15, title: 'Next.js 15 Deep Dive', artist: 'Frontend Radio', genre: 'Tech Podcasts', bpm: 96, dur: '34:20', notes: [196, 246.9, 293.7, 369.9], img: 'https://images.unsplash.com/photo-1478737270239-2f02b77fc618?auto=format&fit=crop&w=600&q=80' },
+      { id: 16, title: 'Scaling Web Audio Apps', artist: 'Sound & Code', genre: 'Tech Podcasts', bpm: 90, dur: '22:45', notes: [174.6, 220, 261.6, 349.2], img: 'https://images.unsplash.com/photo-1589903308904-1010c2294adc?auto=format&fit=crop&w=600&q=80' }
+    ];
+
+    const PLAYLISTS = [
+      { title: 'Deep Code Focus', sub: '4 Lo-Fi & Ambient tracks', ids: [3, 6, 10, 2], grad: 'from-indigo-600 to-sky-600' },
+      { title: 'Lagos After Dark', sub: '4 Afrobeats & Groove hits', ids: [1, 5, 9, 13], grad: 'from-rose-600 to-amber-600' },
+      { title: 'Synthwave Night Drive', sub: '4 Analog 80s cuts', ids: [2, 7, 11, 4], grad: 'from-fuchsia-600 to-purple-700' },
+      { title: 'Engineering Audio', sub: '3 Curated tech podcasts', ids: [14, 15, 16], grad: 'from-emerald-600 to-teal-700' }
+    ];
+
+    let activeGenre = 'All';
+    let onlyLiked = false;
+    let liked = [1, 2, 3];
+    let queue = [1, 2, 3, 4];
+    let currentId = 1;
+    let isPlaying = false;
+    let progress = 0;
+    let audioCtx = null;
+    let gainNode = null;
+    let stepTimer = null;
+    let progressTimer = null;
+    let noteStep = 0;
+    let volume = 0.65;
+
+    function closeToPortfolio(e) {
+      if (window.opener && !window.opener.closed) {
+        e.preventDefault();
+        try { window.opener.focus(); } catch {}
+        window.close();
+        return false;
+      }
+      return true;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window._pt);
+      window._pt = setTimeout(() => t.classList.add('hidden'), 2400);
+    }
+
+    function ensureAudio() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AC();
+        gainNode = audioCtx.createGain();
+        gainNode.gain.value = volume * 0.16;
+        gainNode.connect(audioCtx.destination);
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    function playSynthPulse(freq) {
+      if (!audioCtx || !gainNode) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const env = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, now);
+      env.gain.setValueAtTime(0.001, now);
+      env.gain.exponentialRampToValueAtTime(0.45, now + 0.03);
+      env.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+      osc.connect(env);
+      env.connect(gainNode);
+      osc.start(now);
+      osc.stop(now + 0.38);
+    }
+
+    function startAudioLoop() {
+      stopAudioLoop();
+      ensureAudio();
+      const track = TRACKS.find((t) => t.id === currentId) || TRACKS[0];
+      const intervalMs = Math.round((60 / track.bpm) * 1000 / 2);
+      noteStep = 0;
+      playSynthPulse(track.notes[0]);
+      stepTimer = setInterval(() => {
+        noteStep = (noteStep + 1) % track.notes.length;
+        playSynthPulse(track.notes[noteStep]);
+      }, intervalMs);
+      progressTimer = setInterval(() => {
+        progress = (progress + 1) % 101;
+        document.getElementById('scrubber').value = progress;
+        const secs = Math.floor(progress * 2);
+        document.getElementById('timeCur').textContent = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`;
+      }, 600);
+    }
+
+    function stopAudioLoop() {
+      clearInterval(stepTimer);
+      clearInterval(progressTimer);
+    }
+
+    function toggleTrack(id) {
+      if (currentId === id && isPlaying) {
+        isPlaying = false;
+        stopAudioLoop();
+      } else {
+        currentId = id;
+        isPlaying = true;
+        progress = 0;
+        if (!queue.includes(id)) queue.push(id);
+        startAudioLoop();
+      }
+      syncPlayerUI();
+      renderTracks();
+      renderQueue();
+    }
+
+    function toggleCurrent() { toggleTrack(currentId); }
+
+    function nextTrack() {
+      const idx = queue.indexOf(currentId);
+      const nextId = queue[(idx + 1) % queue.length] || 1;
+      currentId = nextId;
+      isPlaying = true;
+      progress = 0;
+      startAudioLoop();
+      syncPlayerUI();
+      renderTracks();
+      renderQueue();
+    }
+
+    function prevTrack() {
+      const idx = queue.indexOf(currentId);
+      const prevId = queue[(idx - 1 + queue.length) % queue.length] || 1;
+      currentId = prevId;
+      isPlaying = true;
+      progress = 0;
+      startAudioLoop();
+      syncPlayerUI();
+      renderTracks();
+      renderQueue();
+    }
+
+    function seekProgress(v) { progress = Number(v); }
+    function setVolume(v) {
+      volume = Number(v) / 100;
+      if (gainNode) gainNode.gain.value = volume * 0.16;
+    }
+
+    function syncPlayerUI() {
+      const t = TRACKS.find((x) => x.id === currentId) || TRACKS[0];
+      document.getElementById('playerArt').src = t.img;
+      document.getElementById('playerTitle').textContent = t.title;
+      document.getElementById('playerArtist').textContent = `${t.artist} • ${t.genre}`;
+      document.getElementById('timeDur').textContent = t.dur;
+      document.getElementById('mainPlayBtn').innerHTML = isPlaying ? '&#10074;&#10074;' : '&#9654;';
+      document.getElementById('heroNowPlaying').textContent = `${isPlaying ? 'Playing:' : 'Paused:'} ${t.title} — ${t.artist}`;
+      document.getElementById('heroBpm').textContent = `${t.bpm} BPM`;
+      const vs = document.getElementById('vizStatus');
+      vs.textContent = isPlaying ? 'LIVE AUDIO' : 'STANDBY';
+      vs.className = isPlaying
+        ? 'font-mono text-[10px] px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400'
+        : 'font-mono text-[10px] px-2.5 py-0.5 rounded-full bg-white/10 text-zinc-300';
+      document.getElementById('queueCount').textContent = queue.length;
+    }
+
+    function addToQueue(id) {
+      if (!queue.includes(id)) queue.push(id);
+      document.getElementById('queueCount').textContent = queue.length;
+      renderQueue();
+      showToast('Added track to Up Next Queue');
+    }
+
+    function loadPlaylist(ids, title) {
+      queue = [...ids];
+      currentId = ids[0];
+      isPlaying = true;
+      progress = 0;
+      startAudioLoop();
+      syncPlayerUI();
+      renderTracks();
+      renderQueue();
+      showToast(`Playing playlist: ${title}`);
+    }
+
+    function toggleLike(id) {
+      if (liked.includes(id)) liked = liked.filter((x) => x !== id);
+      else liked.push(id);
+      renderTracks();
+    }
+
+    function toggleLikedFilter() { onlyLiked = !onlyLiked; renderTracks(); }
+
+    function renderGenres() {
+      const genres = ['All', 'Afrobeats', 'Lo-Fi Focus', 'Synthwave', 'Deep House', 'Tech Podcasts'];
+      document.getElementById('genrePills').innerHTML = genres.map((g) => `
+        <button type="button" onclick="activeGenre='${g}'; renderGenres(); renderTracks();" class="px-3.5 py-1.5 rounded-full text-xs font-bold border transition ${
+          activeGenre === g ? 'bg-fuchsia-600 text-white border-fuchsia-600' : 'bg-white/5 text-zinc-300 border-white/10 hover:border-white/40'
+        }">${g}</button>
+      `).join('');
+    }
+
+    function renderTracks() {
+      const q = document.getElementById('trackSearch').value.trim().toLowerCase();
+      const btn = document.getElementById('likedToggleBtn');
+      btn.textContent = onlyLiked ? `Showing Liked (${liked.length})` : `Liked Tracks (${liked.length})`;
+      btn.className = onlyLiked
+        ? 'px-4 py-2 rounded-full text-xs font-bold border border-fuchsia-500 bg-fuchsia-600 text-white transition'
+        : 'px-4 py-2 rounded-full text-xs font-bold border border-white/15 bg-white/5 hover:border-fuchsia-400 transition';
+
+      const list = TRACKS.filter((t) => {
+        const gOk = activeGenre === 'All' || t.genre === activeGenre;
+        const lOk = !onlyLiked || liked.includes(t.id);
+        const qOk = !q || `${t.title} ${t.artist} ${t.genre}`.toLowerCase().includes(q);
+        return gOk && lOk && qOk;
+      });
+      document.getElementById('trackCount').textContent = `(${list.length} shown)`;
+      document.getElementById('tracksGrid').innerHTML = list.map((t) => {
+        const playingThis = currentId === t.id && isPlaying;
+        const isLiked = liked.includes(t.id);
+        return `
+          <article class="bg-white/5 border ${playingThis ? 'border-fuchsia-500' : 'border-white/10'} rounded-2xl overflow-hidden flex flex-col hover:bg-white/[0.08] transition">
+            <div class="relative h-44 overflow-hidden">
+              <img src="${t.img}" alt="${t.title}" class="w-full h-full object-cover" />
+              <span class="absolute top-2.5 left-2.5 bg-black/75 text-sky-300 font-mono text-[10px] px-2.5 py-0.5 rounded-full">${t.genre}</span>
+              <button type="button" onclick="toggleLike(${t.id})" aria-label="Like track" class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-black/70 grid place-items-center text-sm ${isLiked ? 'text-rose-400' : 'text-zinc-300'}">${isLiked ? '♥' : '♡'}</button>
+              <button type="button" onclick="toggleTrack(${t.id})" aria-label="Play or pause ${t.title}" class="absolute bottom-3 right-3 w-10 h-10 rounded-full ${playingThis ? 'bg-fuchsia-500 text-white' : 'bg-white text-slate-950'} font-bold grid place-items-center shadow-lg hover:scale-105 transition">
+                ${playingThis ? '&#10074;&#10074;' : '&#9654;'}
+              </button>
+            </div>
+            <div class="p-4 flex flex-col flex-1 justify-between">
+              <div>
+                <div class="font-bold text-sm truncate">${t.title}</div>
+                <div class="text-xs text-zinc-400 mt-0.5">${t.artist} &bull; ${t.dur}</div>
+              </div>
+              <div class="flex justify-between items-center mt-3 pt-2.5 border-t border-white/10 text-[11px]">
+                <span class="font-mono text-zinc-400">${t.bpm} BPM</span>
+                <button type="button" onclick="addToQueue(${t.id})" class="text-fuchsia-400 hover:text-white font-semibold">+ Queue</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderPlaylistsAndPodcasts() {
+      document.getElementById('playlistsGrid').innerHTML = PLAYLISTS.map((p) => `
+        <button type="button" onclick="loadPlaylist([${p.ids.join(',')}], '${p.title}')" class="text-left bg-gradient-to-br ${p.grad} rounded-2xl p-5 hover:scale-[1.02] transition shadow-lg">
+          <div class="font-mono text-[10px] text-white/80 uppercase tracking-wider">CURATED MIX</div>
+          <div class="text-lg font-extrabold mt-1">${p.title}</div>
+          <div class="text-xs text-white/85 mt-1">${p.sub}</div>
+          <div class="mt-4 inline-block bg-black/30 px-3 py-1 rounded-full text-[11px] font-bold">&#9654; Play Mix</div>
+        </button>
+      `).join('');
+
+      const pods = TRACKS.filter((t) => t.genre === 'Tech Podcasts');
+      document.getElementById('podcastsGrid').innerHTML = pods.map((p) => `
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-5 flex gap-4 items-center">
+          <img src="${p.img}" alt="${p.title}" class="w-16 h-16 rounded-xl object-cover shrink-0" />
+          <div class="min-w-0 flex-1">
+            <div class="font-mono text-[10px] text-sky-400">EPISODE &bull; ${p.dur}</div>
+            <div class="font-bold text-sm truncate mt-0.5">${p.title}</div>
+            <div class="text-xs text-zinc-400">${p.artist}</div>
+            <button type="button" onclick="toggleTrack(${p.id})" class="mt-2 text-xs font-bold text-fuchsia-400 hover:text-white">
+              ${currentId === p.id && isPlaying ? 'Pause Episode' : 'Listen Now →'}
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openQueue() { renderQueue(); document.getElementById('queueDrawer').classList.remove('hidden'); }
+    function closeQueue() { document.getElementById('queueDrawer').classList.add('hidden'); }
+
+    function renderQueue() {
+      document.getElementById('queueList').innerHTML = queue.map((id) => {
+        const t = TRACKS.find((x) => x.id === id);
+        if (!t) return '';
+        return `
+          <div class="py-3 flex items-center gap-3">
+            <img src="${t.img}" alt="${t.title}" class="w-11 h-11 rounded-lg object-cover" />
+            <div class="flex-1 min-w-0">
+              <div class="text-xs font-bold truncate ${id === currentId ? 'text-fuchsia-400' : ''}">${t.title}</div>
+              <div class="text-[11px] text-zinc-400">${t.artist} &bull; ${t.dur}</div>
+            </div>
+            <button type="button" onclick="toggleTrack(${t.id})" class="text-xs font-bold bg-white/10 px-2.5 py-1 rounded-lg">${id === currentId && isPlaying ? 'Pause' : 'Play'}</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Animated Canvas Equalizer
+    const canvas = document.getElementById('eqCanvas');
+    const ctx = canvas.getContext('2d');
+    const bars = Array.from({ length: 28 }, (_, i) => 12 + (i % 5) * 6);
+    function drawViz() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const w = canvas.width / bars.length;
+      bars.forEach((h, i) => {
+        const target = isPlaying ? 18 + Math.random() * 105 : 10 + Math.sin(Date.now() / 500 + i * 0.5) * 6;
+        bars[i] += (target - bars[i]) * 0.18;
+        const grad = ctx.createLinearGradient(0, canvas.height, 0, canvas.height - bars[i]);
+        grad.addColorStop(0, '#38bdf8');
+        grad.addColorStop(0.5, '#a855f7');
+        grad.addColorStop(1, '#f43f5e');
+        ctx.fillStyle = grad;
+        ctx.fillRect(i * w + 3, canvas.height - bars[i], w - 6, bars[i]);
+      });
+      requestAnimationFrame(drawViz);
+    }
+
+    document.getElementById('trackSearch').addEventListener('input', renderTracks);
+    renderGenres();
+    renderTracks();
+    renderPlaylistsAndPodcasts();
+    syncPlayerUI();
+    drawViz();
+  </script>
 </body>
 </html>
