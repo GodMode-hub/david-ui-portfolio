@@ -36,7 +36,7 @@
       <nav id="desktopNav" aria-label="Pulse Beat pages" class="hidden lg:flex items-center gap-1 bg-white/5 p-1 rounded-full border border-white/10"></nav>
 
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <a href="https://david-ui-portfolio.vercel.app/" onclick="return closeToPortfolio(event)" class="whitespace-nowrap text-[11px] sm:text-xs font-semibold text-zinc-300 hover:text-white px-2.5 sm:px-3 py-1.5 rounded-full border border-white/15 transition">
+        <a href="https://david-ui-portfolio.vercel.app/" onclick="return closeToPortfolio(event)" class="portfolio-only-link hidden whitespace-nowrap text-[11px] sm:text-xs font-semibold text-zinc-300 hover:text-white px-2.5 sm:px-3 py-1.5 rounded-full border border-white/15 transition">
           &larr; Portfolio
         </a>
         <button type="button" onclick="openQueue()" class="whitespace-nowrap bg-fuchsia-600 hover:bg-fuchsia-500 text-white text-[11px] sm:text-xs font-bold px-3 sm:px-4 py-1.5 sm:py-2 rounded-full inline-flex items-center gap-1.5 transition">
@@ -185,7 +185,12 @@
         return;
       }
       currentPage = (ev.state && ev.state.page) || 'home';
-      renderNav();
+      if (new URLSearchParams(window.location.search).get('from') === 'portfolio' || sessionStorage.getItem('from_portfolio') === '1') {
+      sessionStorage.setItem('from_portfolio', '1');
+      document.querySelectorAll('.portfolio-only-link').forEach((el) => el.classList.remove('hidden'));
+    }
+
+    renderNav();
       renderPage();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
@@ -202,7 +207,12 @@
       if (pageId === currentPage) return;
       currentPage = pageId;
       history.pushState({ page: pageId }, '');
-      renderNav();
+      if (new URLSearchParams(window.location.search).get('from') === 'portfolio' || sessionStorage.getItem('from_portfolio') === '1') {
+      sessionStorage.setItem('from_portfolio', '1');
+      document.querySelectorAll('.portfolio-only-link').forEach((el) => el.classList.remove('hidden'));
+    }
+
+    renderNav();
       renderPage();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -608,6 +618,11 @@
         });
       }
       requestAnimationFrame(drawVizLoop);
+    }
+
+    if (new URLSearchParams(window.location.search).get('from') === 'portfolio' || sessionStorage.getItem('from_portfolio') === '1') {
+      sessionStorage.setItem('from_portfolio', '1');
+      document.querySelectorAll('.portfolio-only-link').forEach((el) => el.classList.remove('hidden'));
     }
 
     renderNav();

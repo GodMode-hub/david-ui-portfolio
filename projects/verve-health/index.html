@@ -39,7 +39,7 @@
       </nav>
 
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <a href="https://david-ui-portfolio.vercel.app/" onclick="return closeToPortfolio(event)" class="whitespace-nowrap text-[11px] sm:text-xs font-semibold text-slate-600 hover:text-emerald-950 px-2.5 sm:px-3 py-1.5 rounded-full border border-slate-200 transition">
+        <a href="https://david-ui-portfolio.vercel.app/" onclick="return closeToPortfolio(event)" class="portfolio-only-link hidden whitespace-nowrap text-[11px] sm:text-xs font-semibold text-slate-600 hover:text-emerald-950 px-2.5 sm:px-3 py-1.5 rounded-full border border-slate-200 transition">
           &larr; Portfolio
         </a>
         <button type="button" onclick="openApptDrawer()" class="whitespace-nowrap bg-emerald-700 hover:bg-emerald-600 text-white text-[11px] sm:text-xs font-bold px-3 sm:px-4 py-1.5 sm:py-2 rounded-full inline-flex items-center gap-1.5 transition">
@@ -170,7 +170,7 @@
   <footer class="border-t border-emerald-100 bg-white mt-16">
     <div class="max-w-6xl mx-auto px-5 py-8 flex flex-wrap justify-between items-center gap-4 text-xs text-slate-500">
       <span>&copy; 2026 VERVE Health Portal &bull; Engineered by David Odemilin</span>
-      <a href="https://david-ui-portfolio.vercel.app/" onclick="return closeToPortfolio(event)" class="text-emerald-700 font-bold">&larr; Return to Portfolio</a>
+      <a href="https://david-ui-portfolio.vercel.app/" onclick="return closeToPortfolio(event)" class="portfolio-only-link hidden text-emerald-700 font-bold">&larr; Return to Portfolio</a>
     </div>
   </footer>
 
@@ -501,6 +501,11 @@
         if (window.opener && !window.opener.closed) { try { window.opener.focus(); } catch {} window.close(); }
       }
     });
+
+    if (new URLSearchParams(window.location.search).get('from') === 'portfolio' || sessionStorage.getItem('from_portfolio') === '1') {
+      sessionStorage.setItem('from_portfolio', '1');
+      document.querySelectorAll('.portfolio-only-link').forEach((el) => el.classList.remove('hidden'));
+    }
 
     document.getElementById('docSearch').addEventListener('input', renderDocs);
     renderSpecPills();

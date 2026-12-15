@@ -301,8 +301,19 @@ setInterval(() => {
 
 renderAll();
 
-/* Close tab on browser Back / phone Back / Escape when opened from portfolio */
+/* Show Portfolio button ONLY when launched from portfolio + close tab on Back/Escape */
 (function initPortfolioTabClose() {
+  var fromP = new URLSearchParams(window.location.search).get('from') === 'portfolio' || sessionStorage.getItem('from_portfolio') === '1';
+  if (fromP) sessionStorage.setItem('from_portfolio', '1');
+  document.querySelectorAll('a').forEach(function (a) {
+    if (a.textContent && a.textContent.indexOf('Portfolio') !== -1) {
+      if (!fromP) {
+        a.style.display = 'none';
+      } else {
+        a.href = 'https://david-ui-portfolio.vercel.app/';
+      }
+    }
+  });
   if (window.opener && !window.opener.closed && history.length <= 2) {
     history.replaceState({ portfolioSentinel: true }, '');
     history.pushState({ active: true }, '');

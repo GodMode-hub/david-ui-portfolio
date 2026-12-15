@@ -43,7 +43,7 @@
       </nav>
 
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <a href="https://david-ui-portfolio.vercel.app/" onclick="return closeToPortfolio(event)" class="whitespace-nowrap text-[11px] sm:text-xs font-semibold text-slate-600 hover:text-slate-950 px-2.5 sm:px-3 py-1.5 rounded-full border border-slate-200 transition">
+        <a href="https://david-ui-portfolio.vercel.app/" onclick="return closeToPortfolio(event)" class="portfolio-only-link hidden whitespace-nowrap text-[11px] sm:text-xs font-semibold text-slate-600 hover:text-slate-950 px-2.5 sm:px-3 py-1.5 rounded-full border border-slate-200 transition">
           &larr; Portfolio
         </a>
         <button type="button" onclick="openDispatchModal()" class="whitespace-nowrap bg-slate-950 hover:bg-sky-600 text-white text-[11px] sm:text-xs font-bold px-3 sm:px-4 py-1.5 sm:py-2 rounded-full transition">
@@ -241,7 +241,7 @@
       <div class="flex gap-4">
         <a href="#shipments" class="hover:text-slate-950">Manifest</a>
         <a href="#corridors" class="hover:text-slate-950">Corridors</a>
-        <a href="https://david-ui-portfolio.vercel.app/" onclick="return closeToPortfolio(event)" class="text-sky-600 font-bold">&larr; Back to Portfolio</a>
+        <a href="https://david-ui-portfolio.vercel.app/" onclick="return closeToPortfolio(event)" class="portfolio-only-link hidden text-sky-600 font-bold">&larr; Back to Portfolio</a>
       </div>
     </div>
   </footer>
@@ -536,7 +536,12 @@
     function filterByCorridor(q) {
       document.getElementById('searchInput').value = q;
       activeMode = 'All';
-      renderModes();
+      if (new URLSearchParams(window.location.search).get('from') === 'portfolio' || sessionStorage.getItem('from_portfolio') === '1') {
+      sessionStorage.setItem('from_portfolio', '1');
+      document.querySelectorAll('.portfolio-only-link').forEach((el) => el.classList.remove('hidden'));
+    }
+
+    renderModes();
       renderShipments();
       navigate('shipments');
       showToast(`Filtered manifest by corridor: ${q}`);
@@ -684,6 +689,11 @@
         if (window.opener && !window.opener.closed) { try { window.opener.focus(); } catch {} window.close(); }
       }
     });
+
+    if (new URLSearchParams(window.location.search).get('from') === 'portfolio' || sessionStorage.getItem('from_portfolio') === '1') {
+      sessionStorage.setItem('from_portfolio', '1');
+      document.querySelectorAll('.portfolio-only-link').forEach((el) => el.classList.remove('hidden'));
+    }
 
     renderModes();
     renderShipments();
