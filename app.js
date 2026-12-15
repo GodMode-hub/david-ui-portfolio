@@ -160,7 +160,7 @@ const blogPosts = [
     meta: 'React & JavaScript (ES6+) • 2 min read',
     title: 'How I Architect Modular React & ES6+ Interfaces',
     html: `
-      <p>Across my two years of production frontend work at <strong>Praci Limited</strong> and my independent builds—like <strong>VELOURA</strong>, <strong>VINCE TRADE</strong>, and <strong>SOLACE</strong>—the biggest difference between a fragile prototype and a maintainable product comes down to how state and UI boundaries are drawn from day one.</p>
+      <p>Across my 4+ years of production frontend work—including <strong>Praci Limited</strong>, <strong>Homadil Realtor</strong>, and my independent flagship builds—the biggest difference between a fragile prototype and a maintainable product comes down to how state and UI boundaries are drawn from day one.</p>
 
       <h4>1. Separate Data Ownership from Presentation</h4>
       <p>Before writing JSX or DOM templates, I map every screen into two clear buckets: <strong>stateful containers</strong> (which own API data, filters, cart totals, or active asset tickers) and <strong>pure presentational components</strong> (which simply render props and emit intent callbacks). When a product card or order book row has zero hidden side effects, reusing it on a modal, mobile drawer, or checkout summary takes minutes instead of hours.</p>
