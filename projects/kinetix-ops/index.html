@@ -33,13 +33,13 @@
         <span class="font-extrabold text-lg sm:text-xl tracking-tight">KINETIX<span class="hidden sm:inline font-mono text-[10px] text-sky-600 ml-1.5 tracking-widest">OPS</span></span>
       </a>
 
-      <nav aria-label="Kinetix sections" class="hidden lg:flex items-center gap-1 bg-slate-100 p-1 rounded-full border border-slate-200">
-        <a href="#overview" class="text-xs font-semibold text-slate-600 hover:text-slate-950 hover:bg-white px-3.5 py-1.5 rounded-full transition">Overview</a>
-        <a href="#shipments" class="text-xs font-semibold text-slate-600 hover:text-slate-950 hover:bg-white px-3.5 py-1.5 rounded-full transition">Shipments</a>
-        <a href="#corridors" class="text-xs font-semibold text-slate-600 hover:text-slate-950 hover:bg-white px-3.5 py-1.5 rounded-full transition">Corridors</a>
-        <a href="#carriers" class="text-xs font-semibold text-slate-600 hover:text-slate-950 hover:bg-white px-3.5 py-1.5 rounded-full transition">Carriers</a>
-        <a href="#analytics" class="text-xs font-semibold text-slate-600 hover:text-slate-950 hover:bg-white px-3.5 py-1.5 rounded-full transition">Analytics</a>
-        <a href="#faq" class="text-xs font-semibold text-slate-600 hover:text-slate-950 hover:bg-white px-3.5 py-1.5 rounded-full transition">SLA &amp; FAQ</a>
+      <nav aria-label="Kinetix pages" class="hidden lg:flex items-center gap-1 bg-slate-100 p-1 rounded-full border border-slate-200">
+        <button type="button" data-nav="overview" onclick="navigate('overview')" class="text-xs font-semibold px-3.5 py-1.5 rounded-full transition">Overview</button>
+        <button type="button" data-nav="shipments" onclick="navigate('shipments')" class="text-xs font-semibold px-3.5 py-1.5 rounded-full transition">Shipments</button>
+        <button type="button" data-nav="corridors" onclick="navigate('corridors')" class="text-xs font-semibold px-3.5 py-1.5 rounded-full transition">Corridors</button>
+        <button type="button" data-nav="carriers" onclick="navigate('carriers')" class="text-xs font-semibold px-3.5 py-1.5 rounded-full transition">Carriers</button>
+        <button type="button" data-nav="analytics" onclick="navigate('analytics')" class="text-xs font-semibold px-3.5 py-1.5 rounded-full transition">Analytics</button>
+        <button type="button" data-nav="faq" onclick="navigate('faq')" class="text-xs font-semibold px-3.5 py-1.5 rounded-full transition">SLA &amp; FAQ</button>
       </nav>
 
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
@@ -52,15 +52,15 @@
       </div>
     </div>
 
-    <!-- MOBILE SECTION NAV STRIP -->
+    <!-- MOBILE PAGE NAV STRIP -->
     <div class="lg:hidden border-t border-slate-200/80 bg-white overflow-x-auto">
       <div class="max-w-6xl mx-auto px-3 py-2 flex items-center gap-2 whitespace-nowrap">
-        <a href="#overview" class="text-[11px] font-semibold text-slate-700 bg-slate-50 border border-slate-200 px-3 py-1 rounded-full">Overview</a>
-        <a href="#shipments" class="text-[11px] font-semibold text-slate-700 bg-slate-50 border border-slate-200 px-3 py-1 rounded-full">Shipments</a>
-        <a href="#corridors" class="text-[11px] font-semibold text-slate-700 bg-slate-50 border border-slate-200 px-3 py-1 rounded-full">Corridors</a>
-        <a href="#carriers" class="text-[11px] font-semibold text-slate-700 bg-slate-50 border border-slate-200 px-3 py-1 rounded-full">Carriers</a>
-        <a href="#analytics" class="text-[11px] font-semibold text-slate-700 bg-slate-50 border border-slate-200 px-3 py-1 rounded-full">Analytics</a>
-        <a href="#faq" class="text-[11px] font-semibold text-slate-700 bg-slate-50 border border-slate-200 px-3 py-1 rounded-full">SLA &amp; FAQ</a>
+        <button type="button" data-nav="overview" onclick="navigate('overview')" class="text-[11px] font-semibold px-3 py-1 rounded-full border">Overview</button>
+        <button type="button" data-nav="shipments" onclick="navigate('shipments')" class="text-[11px] font-semibold px-3 py-1 rounded-full border">Shipments</button>
+        <button type="button" data-nav="corridors" onclick="navigate('corridors')" class="text-[11px] font-semibold px-3 py-1 rounded-full border">Corridors</button>
+        <button type="button" data-nav="carriers" onclick="navigate('carriers')" class="text-[11px] font-semibold px-3 py-1 rounded-full border">Carriers</button>
+        <button type="button" data-nav="analytics" onclick="navigate('analytics')" class="text-[11px] font-semibold px-3 py-1 rounded-full border">Analytics</button>
+        <button type="button" data-nav="faq" onclick="navigate('faq')" class="text-[11px] font-semibold px-3 py-1 rounded-full border">SLA &amp; FAQ</button>
       </div>
     </div>
   </header>
@@ -80,15 +80,15 @@
             Orchestrate ocean containers, cold-chain air cargo, and customs clearances across 42 ports. Inspect live IoT sensor telemetry, advance milestones, and dispatch new freight orders with instant state updates.
           </p>
           <div class="flex flex-wrap gap-3">
-            <a href="#shipments" class="bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-extrabold px-5 py-3 rounded-full transition">
-              Inspect Active Shipments &darr;
-            </a>
+            <button type="button" onclick="navigate('shipments')" class="bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-extrabold px-5 py-3 rounded-full transition">
+              Open Active Shipments (16) &rarr;
+            </button>
             <button type="button" onclick="openDispatchModal()" class="bg-white text-slate-950 hover:bg-slate-100 text-xs font-bold px-5 py-3 rounded-full transition">
               + Create New Dispatch
             </button>
-            <a href="#corridors" class="border border-slate-700 hover:border-sky-400 text-xs font-semibold px-5 py-3 rounded-full transition">
-              Trade Corridors
-            </a>
+            <button type="button" onclick="navigate('corridors')" class="border border-slate-700 hover:border-sky-400 text-xs font-semibold px-5 py-3 rounded-full transition">
+              Trade Corridors &rarr;
+            </button>
           </div>
         </div>
 
@@ -538,7 +538,7 @@
       activeMode = 'All';
       renderModes();
       renderShipments();
-      document.getElementById('shipments').scrollIntoView({ behavior: 'smooth' });
+      navigate('shipments');
       showToast(`Filtered manifest by corridor: ${q}`);
     }
 
@@ -633,12 +633,65 @@
     document.getElementById('searchInput').addEventListener('input', renderShipments);
     document.getElementById('statusFilter').addEventListener('change', renderShipments);
 
+    // Multi-Page Router + Browser Back / Escape Tab-Close
+    const PAGE_IDS = ['overview', 'shipments', 'corridors', 'carriers', 'analytics', 'faq'];
+    let currentPage = 'overview';
+
+    function applyPage(id) {
+      currentPage = PAGE_IDS.includes(id) ? id : 'overview';
+      PAGE_IDS.forEach((pid) => {
+        const el = document.getElementById(pid);
+        if (!el) return;
+        const show = pid === currentPage || (currentPage === 'overview' && pid === 'shipments');
+        el.classList.toggle('hidden', !show);
+      });
+      document.querySelectorAll('[data-nav]').forEach((btn) => {
+        const active = btn.dataset.nav === currentPage;
+        btn.classList.toggle('bg-slate-950', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('border-slate-950', active);
+        btn.classList.toggle('text-slate-600', !active);
+      });
+    }
+
+    function navigate(id) {
+      if (id === currentPage) return;
+      history.pushState({ page: id }, '');
+      applyPage(id);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    if (window.opener && !window.opener.closed) {
+      history.replaceState({ rootSentinel: true }, '');
+      history.pushState({ page: 'overview' }, '');
+    } else {
+      history.replaceState({ page: 'overview' }, '');
+    }
+
+    window.addEventListener('popstate', (ev) => {
+      if (ev.state && ev.state.rootSentinel) {
+        if (window.opener && !window.opener.closed) { try { window.opener.focus(); } catch {} window.close(); }
+        return;
+      }
+      applyPage((ev.state && ev.state.page) || 'overview');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (!document.getElementById('inspectorModal').classList.contains('hidden')) { closeInspector(); return; }
+        if (!document.getElementById('dispatchModal').classList.contains('hidden')) { closeDispatchModal(); return; }
+        if (window.opener && !window.opener.closed) { try { window.opener.focus(); } catch {} window.close(); }
+      }
+    });
+
     renderModes();
     renderShipments();
     renderCorridors();
     renderCarriers();
     renderActivity();
     renderFaqs();
+    applyPage('overview');
   </script>
 </body>
 </html>

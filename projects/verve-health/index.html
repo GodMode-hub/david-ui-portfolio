@@ -30,12 +30,12 @@
         <span class="font-extrabold text-lg sm:text-xl tracking-tight text-emerald-950">VERVE<span class="hidden sm:inline text-[11px] font-semibold text-emerald-600 ml-1">HEALTH</span></span>
       </a>
 
-      <nav aria-label="Verve sections" class="hidden lg:flex items-center gap-1 bg-emerald-50/70 p-1 rounded-full border border-emerald-100">
-        <a href="#hub" class="text-xs font-semibold text-slate-600 hover:text-emerald-950 hover:bg-white px-3.5 py-1.5 rounded-full transition">Care Hub</a>
-        <a href="#specialists" class="text-xs font-semibold text-slate-600 hover:text-emerald-950 hover:bg-white px-3.5 py-1.5 rounded-full transition">Specialists</a>
-        <a href="#labs" class="text-xs font-semibold text-slate-600 hover:text-emerald-950 hover:bg-white px-3.5 py-1.5 rounded-full transition">Lab Results</a>
-        <a href="#prescriptions" class="text-xs font-semibold text-slate-600 hover:text-emerald-950 hover:bg-white px-3.5 py-1.5 rounded-full transition">Prescriptions</a>
-        <a href="#faq" class="text-xs font-semibold text-slate-600 hover:text-emerald-950 hover:bg-white px-3.5 py-1.5 rounded-full transition">FAQ</a>
+      <nav aria-label="Verve pages" class="hidden lg:flex items-center gap-1 bg-emerald-50/70 p-1 rounded-full border border-emerald-100">
+        <button type="button" data-nav="hub" onclick="navigate('hub')" class="text-xs font-semibold px-3.5 py-1.5 rounded-full transition">Care Hub</button>
+        <button type="button" data-nav="specialists" onclick="navigate('specialists')" class="text-xs font-semibold px-3.5 py-1.5 rounded-full transition">Specialists</button>
+        <button type="button" data-nav="labs" onclick="navigate('labs')" class="text-xs font-semibold px-3.5 py-1.5 rounded-full transition">Lab Results</button>
+        <button type="button" data-nav="prescriptions" onclick="navigate('prescriptions')" class="text-xs font-semibold px-3.5 py-1.5 rounded-full transition">Prescriptions</button>
+        <button type="button" data-nav="faq" onclick="navigate('faq')" class="text-xs font-semibold px-3.5 py-1.5 rounded-full transition">FAQ</button>
       </nav>
 
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
@@ -52,11 +52,11 @@
     <!-- MOBILE NAV STRIP -->
     <div class="lg:hidden border-t border-emerald-100 bg-white overflow-x-auto">
       <div class="max-w-6xl mx-auto px-3 py-2 flex items-center gap-2 whitespace-nowrap">
-        <a href="#hub" class="text-[11px] font-semibold text-emerald-900 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">Care Hub</a>
-        <a href="#specialists" class="text-[11px] font-semibold text-emerald-900 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">Specialists</a>
-        <a href="#labs" class="text-[11px] font-semibold text-emerald-900 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">Lab Results</a>
-        <a href="#prescriptions" class="text-[11px] font-semibold text-emerald-900 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">Prescriptions</a>
-        <a href="#faq" class="text-[11px] font-semibold text-emerald-900 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">FAQ</a>
+        <button type="button" data-nav="hub" onclick="navigate('hub')" class="text-[11px] font-semibold px-3 py-1 rounded-full border">Care Hub</button>
+        <button type="button" data-nav="specialists" onclick="navigate('specialists')" class="text-[11px] font-semibold px-3 py-1 rounded-full border">Specialists</button>
+        <button type="button" data-nav="labs" onclick="navigate('labs')" class="text-[11px] font-semibold px-3 py-1 rounded-full border">Lab Results</button>
+        <button type="button" data-nav="prescriptions" onclick="navigate('prescriptions')" class="text-[11px] font-semibold px-3 py-1 rounded-full border">Prescriptions</button>
+        <button type="button" data-nav="faq" onclick="navigate('faq')" class="text-[11px] font-semibold px-3 py-1 rounded-full border">FAQ</button>
       </div>
     </div>
   </header>
@@ -76,15 +76,15 @@
             Book same-day HD video consultations with 12 board-certified specialists, track daily biometric vitals, review lab biomarkers, and request 1-click pharmacy refills.
           </p>
           <div class="flex flex-wrap gap-3">
-            <a href="#specialists" class="bg-emerald-400 hover:bg-emerald-300 text-emerald-950 text-xs font-extrabold px-5 py-3 rounded-full transition">
-              Find a Specialist (12) &darr;
-            </a>
+            <button type="button" onclick="navigate('specialists')" class="bg-emerald-400 hover:bg-emerald-300 text-emerald-950 text-xs font-extrabold px-5 py-3 rounded-full transition">
+              Find a Specialist (12) &rarr;
+            </button>
             <button type="button" onclick="openVitalsModal()" class="bg-white text-emerald-950 hover:bg-emerald-50 text-xs font-bold px-5 py-3 rounded-full transition">
               + Log Today&apos;s Vitals
             </button>
-            <a href="#labs" class="border border-emerald-700 hover:border-emerald-400 text-xs font-semibold px-5 py-3 rounded-full transition">
-              View Lab Results
-            </a>
+            <button type="button" onclick="navigate('labs')" class="border border-emerald-700 hover:border-emerald-400 text-xs font-semibold px-5 py-3 rounded-full transition">
+              View Lab Results &rarr;
+            </button>
           </div>
         </div>
 
@@ -449,11 +449,65 @@
       `).join('');
     }
 
+    // Multi-Page Router + Browser Back / Escape Tab-Close
+    const PAGE_IDS = ['hub', 'specialists', 'labs', 'prescriptions', 'faq'];
+    let currentPage = 'hub';
+
+    function applyPage(id) {
+      currentPage = PAGE_IDS.includes(id) ? id : 'hub';
+      PAGE_IDS.forEach((pid) => {
+        const el = document.getElementById(pid);
+        if (!el) return;
+        const show = pid === currentPage || (currentPage === 'hub' && pid === 'specialists');
+        el.classList.toggle('hidden', !show);
+      });
+      document.querySelectorAll('[data-nav]').forEach((btn) => {
+        const active = btn.dataset.nav === currentPage;
+        btn.classList.toggle('bg-emerald-700', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('border-emerald-700', active);
+        btn.classList.toggle('text-slate-600', !active);
+      });
+    }
+
+    function navigate(id) {
+      if (id === currentPage) return;
+      history.pushState({ page: id }, '');
+      applyPage(id);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    if (window.opener && !window.opener.closed) {
+      history.replaceState({ rootSentinel: true }, '');
+      history.pushState({ page: 'hub' }, '');
+    } else {
+      history.replaceState({ page: 'hub' }, '');
+    }
+
+    window.addEventListener('popstate', (ev) => {
+      if (ev.state && ev.state.rootSentinel) {
+        if (window.opener && !window.opener.closed) { try { window.opener.focus(); } catch {} window.close(); }
+        return;
+      }
+      applyPage((ev.state && ev.state.page) || 'hub');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (!document.getElementById('consultModal').classList.contains('hidden')) { closeConsult(); return; }
+        if (!document.getElementById('vitalsModal').classList.contains('hidden')) { closeVitalsModal(); return; }
+        if (!document.getElementById('apptDrawer').classList.contains('hidden')) { closeApptDrawer(); return; }
+        if (window.opener && !window.opener.closed) { try { window.opener.focus(); } catch {} window.close(); }
+      }
+    });
+
     document.getElementById('docSearch').addEventListener('input', renderDocs);
     renderSpecPills();
     renderDocs();
     renderLabsAndRx();
     renderFaqs();
+    applyPage('hub');
   </script>
 </body>
 </html>

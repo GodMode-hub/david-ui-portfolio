@@ -366,3 +366,23 @@ renderFeed();
 renderBookmarks();
 renderInsights();
 renderPrompts();
+
+/* Close tab on browser Back / phone Back / Escape when opened from portfolio */
+(function initPortfolioTabClose() {
+  if (window.opener && !window.opener.closed && history.length <= 2) {
+    history.replaceState({ portfolioSentinel: true }, '');
+    history.pushState({ active: true }, '');
+    window.addEventListener('popstate', function (ev) {
+      if (ev.state && ev.state.portfolioSentinel) {
+        try { window.opener.focus(); } catch {}
+        window.close();
+      }
+    });
+  }
+  window.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && window.opener && !window.opener.closed) {
+      try { window.opener.focus(); } catch {}
+      window.close();
+    }
+  });
+})();
