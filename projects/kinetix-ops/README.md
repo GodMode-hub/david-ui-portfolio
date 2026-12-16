@@ -1,15 +1,15 @@
-# KINETIX — Global Freight & Fleet Dispatch OS
+# KINETIX Ops — Enterprise Freight & Logistics Command Center
 
-A modern, light-mode enterprise logistics and supply chain web application engineered by **David Odemilin (`@GodMode-hub`)**.
+Live Demo: https://kinetix-ops.vercel.app
 
-**Live Demo:** [https://david-ui-portfolio.vercel.app/projects/kinetix-ops/](https://david-ui-portfolio.vercel.app/projects/kinetix-ops/)  
-**Portfolio:** [https://david-ui-portfolio.vercel.app/](https://david-ui-portfolio.vercel.app/)
+## Overview
+A multi-view enterprise logistics operations dashboard inspired by Flexport's control tower. Built to demonstrate dense data tables, real-time filtering, stateful modal workflows, and client-side CSV export without external table dependencies.
 
-## Features
-- **Instant Freight Quote Estimator**: Live rate calculator across global trade lanes, Air/Ocean/Cold-Chain modes, and cargo weights.
-- **10 Active Global Corridors**: Searchable and filterable shipment manifest with persistent `localStorage` state.
-- **Live Telemetry Inspector**: 4-stage customs & checkpoint progression, container temperature readouts, and one-click status advancement.
-- **Dispatch & Export**: Create new dispatches via modal and export the live manifest to CSV.
+## Key Features
+- **Multi-View Navigation:** Dedicated views for Overview, Active Shipments (16 records), Global Trade Corridors, Verified Carriers, Fleet Analytics, and Enterprise SLA FAQ backed by the History API.
+- **Telemetry Inspector:** Click any shipment row to inspect IoT sensor temperature, milestone progress, and advance checkpoints interactively.
+- **Dispatch Workflow & CSV Export:** Create new shipments via the dispatch modal or export the active manifest to CSV.
 
-## Tech Stack
-- Semantic HTML5, Modern CSS3 (CSS Grid, Flexbox, Custom Properties), Vanilla ES6+ JavaScript
+## Roadmap / Next Steps
+- Connect shipment updates to a WebSocket / Server-Sent Events feed for multi-operator sync.
+- Add Mapbox GL corridor polylines with live vessel AIS coordinates.

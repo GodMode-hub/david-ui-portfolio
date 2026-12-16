@@ -1,12 +1,13 @@
-# SOLACE — Mindful Daily Journal & Reflection Sanctuary
+# SOLACE — Mindful Daily Journal & Sanctuary
 
-A warm editorial reflection and journaling web application built by **David Odemilin (`@GodMode-hub`)**.
+Live Demo: https://solace-journal-sigma.vercel.app
 
-## Features
-- **Multi-View Navigation**: Switch between Daily Feed, Insights & Mood Analytics, Prompts Library, and Bookmarks.
-- **Live Composer & Prompt Generator**: Write entries with mood tags, live word counting, and one-click reflection prompts.
-- **Search, Mood Filtering & Bookmarks**: Filter entries by mood, search by keyword, bookmark favorites, and persist state in `localStorage`.
-- **Markdown Export**: Download your entire journal as a formatted `.md` file.
+## Overview
+A calm, botanical multi-page journaling web app (`index.html`, `insights.html`, `prompts.html`, `bookmarks.html`, `auth.html`) built for distraction-free daily reflection.
 
-## Setup
-Open `index.html` in any modern browser.
+## Key Features
+- **Ambient Sanctuary Switcher:** Switch cover photography between Studio, Lake, and Forest moods.
+- **Structured Reflections:** Mood companion prompts, photo-attached entries, emotional rhythm analytics, saved passages, and 1-click Markdown (`.md`) export.
+
+## Roadmap / Next Steps
+- Add optional client-side encryption (Web Crypto API) for private cloud sync.

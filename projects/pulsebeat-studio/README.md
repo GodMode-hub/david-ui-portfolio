@@ -1,14 +1,15 @@
-# PULSE BEAT — Interactive Music & Podcast Streaming Studio
+# PULSE BEAT — Web Audio Streaming & Podcast Studio
 
-A vibrant, responsive audio streaming web application powered by the Web Audio API, built by **David Odemilin (`@GodMode-hub`)**.
+Live Demo: https://pulsebeat-studio.vercel.app
 
-**Live Demo:** [https://david-ui-portfolio.vercel.app/projects/pulsebeat-studio/](https://david-ui-portfolio.vercel.app/projects/pulsebeat-studio/)  
-**Portfolio:** [https://david-ui-portfolio.vercel.app/](https://david-ui-portfolio.vercel.app/)
+## Overview
+A multi-page audio streaming web application built with the native **Web Audio API** and an **HTML5 Canvas** spectrum visualizer.
 
-## Features
-- **Web Audio API Playback**: Real synthesized multi-oscillator studio audio previews with live scrubber, volume control, shuffle, repeat, and animated equalizer bars.
-- **12 Tracks & Tech Podcasts**: Live search across titles, artists, albums, and genres plus curated playlists and persistent Liked Tracks (`localStorage`).
-- **Interactive Queue & Controls**: One-click track play/pause toggle on cards and queue items, plus custom `+ Queue` building.
+## Key Features
+- **Persistent Playback Across Pages:** Navigate freely between Home, Discover (Rising Artists + New Release Radar), Library (Liked Songs + Custom Playlist Creator), Playlists, and Podcasts without interrupting audio playback.
+- **Native Synth Engine:** Generates tempo-synced musical grooves using `AudioContext` oscillators and gain envelopes unlocked cleanly on first user gesture.
+- **Queue & Controls:** Play/pause toggle on every card, progress scrubber, volume slider, and slide-over Up Next queue drawer.
 
-## Tech Stack
-- Semantic HTML5, Modern CSS3 (CSS Grid, Flexbox, Animations), Vanilla ES6+ JavaScript, Web Audio API
+## Roadmap / Next Steps
+- Swap the procedural synth preview engine for HLS/AAC audio streams via `HTMLAudioElement` + `AnalyserNode`.
+- Persist custom user playlists to IndexedDB.

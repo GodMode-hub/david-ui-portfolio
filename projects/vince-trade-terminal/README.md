@@ -1,12 +1,13 @@
 # VINCE TRADE — Multi-Asset Execution Terminal
 
-A dark-mode crypto and equities trading terminal built by **David Odemilin (`@GodMode-hub`)**.
+Live Demo: https://vince-trade-terminal.vercel.app
 
-## Features
-- **Multi-View Navigation**: Switch between the Execution Terminal, Markets Overview, and Portfolio & PnL tracker.
-- **Multi-Asset Switching**: Trade `BTC/USDT`, `ETH/USDT`, `SOL/USDT`, `AAPL/USD`, and `NVDA/USD` with live-simulated price ticks.
-- **Interactive Order Book**: Click any Bid or Ask price level to auto-fill your Limit order price.
-- **Market & Limit Order Execution**: Buy Long or Sell Short with balance validation, quick-fill percentage presets, and live execution history.
+## Overview
+A 3-pane dark-mode trading desk spanning multiple HTML views (`index.html`, `markets.html`, `portfolio.html`, `auth.html`) with live simulated market ticks, Area/Candlestick charting, clickable order book depth, and execution history.
 
-## Setup
-Open `index.html` in any modern browser.
+## Key Features
+- **Responsive 3-Pane Trading Layout:** Watchlist, interactive chart canvas, clickable order book bids/asks wired directly to Limit order pricing, and real-time balance validation.
+- **Multi-Page Navigation:** Full Markets screener, Portfolio holdings breakdown, and Trader Login flow.
+
+## Roadmap / Next Steps
+- Connect live Binance/Coinbase WebSocket depth streams for real-time L2 order book updates.

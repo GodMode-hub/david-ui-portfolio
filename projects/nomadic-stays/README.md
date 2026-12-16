@@ -1,15 +1,15 @@
-# NOMADIC — Verified Rentals, Short-Lets & Direct Agent Chat
+# NOMADIC — Architectural Stays & Curated Travel Booking
 
-A warm, editorial renter-to-agent housing marketplace web application built by **David Odemilin (`@GodMode-hub`)**.
+Live Demo: https://nomadic-stays.vercel.app
 
-**Live Demo:** [https://david-ui-portfolio.vercel.app/projects/nomadic-stays/](https://david-ui-portfolio.vercel.app/projects/nomadic-stays/)  
-**Portfolio:** [https://david-ui-portfolio.vercel.app/](https://david-ui-portfolio.vercel.app/)
+## Overview
+An editorial travel booking platform showcasing 14 vetted global properties, dynamic multi-night pricing calculations, direct host messaging, and a persistent trips drawer.
 
-## Features
-- **Rent / Short-Let / Buy Switcher**: Dynamic pricing and lease calculations across 12 curated global properties.
-- **Live Search & Multi-Filters**: Filter by city, district, amenities, home type, duration, sort order, and saved wishlist.
-- **Direct Live Agent Chat Drawer**: Message the assigned housing agent with quick-reply inspection/negotiation chips and instant responses.
-- **Price Agreement & Booking Flow**: Itemized rent/escrow breakdown with required price agreement before booking, plus a **+ List Property** modal for landlords and agents.
+## Key Features
+- **Dedicated Pages:** Stays catalog, Regional Destinations, Local Concierge Experiences, Verified Guest Reviews, and Support FAQ.
+- **Dynamic Price Calculator:** Calculates nightly rates and concierge fees live inside the booking modal and appends confirmed reservations to the Trips drawer.
+- **Direct Host Chat:** Interactive host messaging modal with simulated concierge responses.
 
-## Tech Stack
-- Semantic HTML5, Modern CSS3 (CSS Grid, Flexbox), Vanilla ES6+ JavaScript (`localStorage` persistence)
+## Roadmap / Next Steps
+- Integrate real availability calendars and Stripe PaymentIntent authorization holds.
+- Persist host chat threads via Supabase Realtime.

@@ -427,6 +427,7 @@
     }
     function closeBooking() { document.getElementById('bookingModal').classList.add('hidden'); }
 
+    // Flat cleaning/concierge fee applied per stay; recalculates live as night count changes
     function recalcBooking() {
       if (!currentBooking) return;
       const nights = Math.max(1, Number(document.getElementById('bkNights').value) || 1);
@@ -463,6 +464,7 @@
     }
     function closeChat() { document.getElementById('chatModal').classList.add('hidden'); }
 
+    // TODO: replace simulated concierge reply with WebSocket / Supabase Realtime thread
     function sendChatMsg(e) {
       e.preventDefault();
       const input = document.getElementById('chatInput');

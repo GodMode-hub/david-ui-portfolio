@@ -375,6 +375,7 @@
     function openVitalsModal() { document.getElementById('vitalsModal').classList.remove('hidden'); }
     function closeVitalsModal() { document.getElementById('vitalsModal').classList.add('hidden'); }
 
+    // Update biometric summary cards in place without full page re-render
     function saveVitals(e) {
       e.preventDefault();
       document.getElementById('vHr').textContent = document.getElementById('inHr').value + ' bpm';
@@ -428,6 +429,7 @@
       `).join('');
     }
 
+    // TODO: dispatch refill authorization to pharmacy FHIR endpoint once backend is connected
     function requestRefill(id) {
       const rx = prescriptions.find((x) => x.id === id);
       if (!rx || rx.requested) return;
