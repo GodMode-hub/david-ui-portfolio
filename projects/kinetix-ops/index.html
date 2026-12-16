@@ -638,7 +638,7 @@
     document.getElementById('searchInput').addEventListener('input', renderShipments);
     document.getElementById('statusFilter').addEventListener('change', renderShipments);
 
-    // Multi-Page Router + Browser Back / Escape Tab-Close
+    // Client-side view router with History API support so Back steps through views before closing the tab
     const PAGE_IDS = ['overview', 'shipments', 'corridors', 'carriers', 'analytics', 'faq'];
     let currentPage = 'overview';
 

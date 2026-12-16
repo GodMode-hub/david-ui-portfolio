@@ -171,7 +171,7 @@
       return false;
     }
 
-    // Browser Back / Phone Back / Escape tab-close when opened from portfolio
+    // Push a sentinel history entry when opened from the portfolio so mobile/browser Back closes the tab cleanly
     if (window.opener && !window.opener.closed) {
       history.replaceState({ rootSentinel: true }, '');
       history.pushState({ page: 'home' }, '');
@@ -225,6 +225,7 @@
       window._pt = setTimeout(() => t.classList.add('hidden'), 2400);
     }
 
+    // Lazily initialize Web Audio on first user interaction so browser autoplay policies don't block playback
     function ensureAudio() {
       if (!audioCtx) {
         const AC = window.AudioContext || window.webkitAudioContext;

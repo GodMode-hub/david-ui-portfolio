@@ -1,25 +1,40 @@
-# DAVID.UI — David Odemilin Portfolio
+# David Odemilin — Frontend Engineering Portfolio
 
-A modern, responsive Frontend Developer & Web Designer portfolio for **David Odemilin (`@GodMode-hub`)**, engineered with 2026 UI/UX aesthetics, obsidian-and-gold visual hierarchy, and interactive case studies.
+Personal portfolio and project hub for **David Odemilin** (`@GodMode-hub`), Frontend Software Engineer & UI/UX Designer based in Abuja, Nigeria.
 
-**Live Portfolio:** [https://david-ui-portfolio.vercel.app/](https://david-ui-portfolio.vercel.app/)
+**Live Site:** https://david-ui-portfolio.vercel.app/
 
-## Highlights
-- **Recruiter Quick-Scan Sidebar & Hero**: Features role positioning, *Open to Remote Opportunities* status, and direct clickable links for GitHub, Discord, and Email.
-- **About & Frontend Tech Stack Matrix**: Highlights 4+ years of experience (Praci Limited, Homadil Realtor, Torbita Limited, Aptech, and freelance builds), B.Eng. in Computer Engineering, and core frontend stack.
-- **Interactive Resume**: 2-page ATS-friendly CV with one-click **Print / Save PDF** export.
-- **Portfolio Case Studies**: Category-filtered showcase linking to 7 live interactive web applications (**KINETIX**, **NOMADIC**, **PULSEBEAT**, **VERVE**, **VELOURA**, **VINCE TRADE**, and **SOLACE**).
-- **Design & Code Notes**: Full-length technical articles with a live scroll reading-progress bar and article navigation.
-- **Direct Contact & Hiring CTA**: Validated inquiry form plus instant email, Discord, and GitHub actions.
+## Featured Projects (All Live on Vercel)
 
-## Setup & Local Preview
-1. Clone this repository:
-   ```bash
-   git clone https://github.com/GodMode-hub/david-ui-portfolio.git
-   ```
-2. Open `index.html` in any modern browser, or serve the parent `Portfolio` directory with a local static server so relative links to sibling showcase apps resolve seamlessly.
+| Project | Stack | Focus | Live Demo |
+| :--- | :--- | :--- | :--- |
+| **VELOURA** | Next.js 15 App Router, TypeScript, Tailwind CSS | Luxury fashion storefront with SSR/SSG product pages, JSON-LD SEO, Lookbook bundles, persistent cart | https://veloura-nextjs.vercel.app |
+| **AURALIS** | Next.js 15 App Router, TypeScript, Tailwind CSS | Minimalist hardware eCommerce with side-by-side spec comparator, workstation bundles, and SEO | https://auralis-store-psi.vercel.app |
+| **KINETIX** | HTML5, Tailwind CSS, Vanilla ES6+ | Enterprise logistics command center with 16 shipments, telemetry inspector, checkpoint progression, CSV export | https://kinetix-ops.vercel.app |
+| **NOMADIC** | HTML5, Tailwind CSS, Vanilla ES6+ | Architectural stays booking platform with multi-night price calculator, live host chat, and trips drawer | https://nomadic-stays.vercel.app |
+| **PULSE BEAT** | Web Audio API, HTML5 Canvas, Tailwind CSS | Multi-page audio studio (Discover, Library, Playlists, Podcasts) with live synth playback & FFT visualizer | https://pulsebeat-studio.vercel.app |
+| **VERVE** | HTML5, Tailwind CSS, Accessible UI | Telehealth portal with 12 specialists, biometric vitals logging, video visit booking, and pharmacy refills | https://verve-health.vercel.app |
+| **VINCE TRADE** | Multi-page HTML/CSS/JS | 3-pane multi-asset execution terminal with Area/Candlestick charts and clickable order book depth | https://vince-trade-terminal.vercel.app |
+| **SOLACE** | Multi-page HTML/CSS/JS | Mindful daily journal with ambient cover switcher, mood analytics, and Markdown export | https://solace-journal-sigma.vercel.app |
 
-## Tech Stack
-- Semantic HTML5
-- Modern CSS3 (Custom Properties, CSS Grid, Flexbox, Glassmorphism)
-- Vanilla ES6+ JavaScript (accessible modals, hash routing, zero dependencies)
+## Engineering Notes & Trade-offs
+
+- **Zero-framework core portfolio:** The main portfolio intentionally runs on semantic HTML5, custom CSS variables, and vanilla JavaScript (`app.js`) so initial paint stays instant without a bundler overhead.
+- **Context-aware project launches:** Projects launched from the portfolio append `?from=portfolio` and persist the flag in `sessionStorage`, showing a `← Portfolio` return control and wiring a `popstate` sentinel so Back/Escape closes the tab cleanly. When opened directly via their standalone Vercel URLs, they behave as completely independent web apps.
+- **Performance:** Scroll-spy highlighting is throttled via `requestAnimationFrame` with passive listeners, and section reveal animations use `IntersectionObserver` so they unobserve after first paint.
+- **ATS-Friendly Resume:** Includes both an interactive HTML resume view (`resume.html`) and pre-generated 1-page PDF/DOCX downloads for recruiter compatibility.
+
+## Running Locally
+
+No build step is required for the static portfolio:
+
+```bash
+# Serve locally with any static server (e.g., VS Code Live Server or npx serve)
+npx serve .
+```
+
+## Contact
+
+- **Email:** davidodemilin96@gmail.com
+- **GitHub:** https://github.com/GodMode-hub
+- **Location:** Abuja, Nigeria (Open to Remote & Relocation)

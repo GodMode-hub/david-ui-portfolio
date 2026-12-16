@@ -1,4 +1,8 @@
-/* Liquid Glass Cursor Spotlight */
+/*
+ * Cursor spotlight effect for bento tiles.
+ * Updates CSS custom properties relative to each card so the radial glow tracks the pointer
+ * without triggering layout recalculations.
+ */
 document.querySelectorAll('.bento-tile').forEach((tile) => {
   tile.addEventListener('mousemove', (e) => {
     const rect = tile.getBoundingClientRect();
@@ -7,7 +11,10 @@ document.querySelectorAll('.bento-tile').forEach((tile) => {
   });
 });
 
-/* Topbar Active Section Scroll-Spy */
+/*
+ * Active-section scroll-spy for both desktop topbar and mobile strip.
+ * Keeps the active pill centered in the horizontal mobile nav when scrolling.
+ */
 const sectionIds = ['overview', 'work', 'experience', 'notes', 'contact'];
 const navLinks = Array.from(document.querySelectorAll('.top-nav a[data-section], .mobile-nav-strip a[data-section]'));
 
@@ -33,6 +40,7 @@ function updateActiveSectionFromScroll() {
     .filter(Boolean);
   if (!sections.length) return;
 
+  // Snap to the last section when scrolled near the footer so short contact blocks still activate
   const scrollY = window.scrollY;
   const nearBottom = window.innerHeight + scrollY >= document.documentElement.scrollHeight - 40;
   if (nearBottom) {
@@ -40,6 +48,7 @@ function updateActiveSectionFromScroll() {
     return;
   }
 
+  // Offset by header height (~150px) so the active state switches right as a section clears the sticky bar
   const triggerLine = scrollY + 150;
   let current = sections[0].id;
   for (const sec of sections) {
@@ -50,6 +59,7 @@ function updateActiveSectionFromScroll() {
   setActiveNav(current);
 }
 
+// Throttle scroll-spy updates to one per animation frame to avoid jank on high-refresh displays
 let scrollTicking = false;
 window.addEventListener(
   'scroll',
